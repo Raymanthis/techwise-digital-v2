@@ -1,35 +1,31 @@
-import { Award, BarChart3, Calendar, Check, ChevronLeft, ChevronRight, Clock, Cloud, MapPin, Monitor, Quote, Search as SearchIcon, ShieldCheck, Star, Wrench, Workflow, Users } from 'lucide-react'
+import { Award, BarChart3, Check, ChevronLeft, ChevronRight, Clock, Cloud, MapPin, Monitor, Search as SearchIcon, ShieldCheck, Star, Wrench, Workflow, Users } from 'lucide-react'
 import Link from 'next/link'
 
 import { LinkedinIcon } from '@/components/icons/Social'
+import { ArticleCard, CaseStudyCard, CourseCard, FamilyCard, TestimonialCard } from '@/components/patterns/Cards'
+import { ProblemList } from '@/components/patterns/ProblemList'
+import { SectionHead } from '@/components/patterns/SectionHead'
+import { StatementBand } from '@/components/patterns/StatementBand'
+import { StepsRow } from '@/components/patterns/StepsRow'
 import { ActionLink, Button, ButtonLink, Prompt } from '@/components/ui/Button'
 import { AccordionWithMedia, Rail } from '@/components/ui/interactive'
-import { Eyebrow, LevelTag, Seats, Tag } from '@/components/ui/Tag'
+import { Eyebrow, Seats } from '@/components/ui/Tag'
 
 import { COURSES, img, slug } from '../data'
 import { SgSection } from '../Section'
 
 export function StatementPattern() {
   return (
-    <section className="surface-paper" id="p-statement" aria-label="Statement band">
-      <div className="wrap section text-center">
-        <Eyebrow>Trusted by Manchester businesses</Eyebrow>
-        <p className="mt-8 text-statement font-display max-w-[30ch] mx-auto">
-          For ten years TechWise has helped small and mid-sized UK businesses get more from Microsoft — the right tools, set up to fit how the team already works, and looked after once they’re live.
-        </p>
-        <ul className="mt-14 flex flex-wrap justify-center gap-x-16 gap-y-6">
-          {[[Award, 'Microsoft partner'], [Star, '4.9 from 38 reviews'], [Clock, 'Since 2016']].map(([I, t]) => {
-            const Icon = I as typeof Award
-            return (
-              <li key={t as string} className="grid justify-items-center gap-3 text-[13px] font-medium">
-                <Icon size={18} strokeWidth={1.75} aria-hidden />
-                {t as string}
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-    </section>
+    <StatementBand
+      id="p-statement"
+      heading="Trusted by Manchester businesses"
+      statement="For ten years TechWise has helped small and mid-sized UK businesses get more from Microsoft — the right tools, set up to fit how the team already works, and looked after once they’re live."
+      items={[
+        { icon: Award, text: 'Microsoft partner' },
+        { icon: Star, text: '4.9 from 38 reviews' },
+        { icon: Clock, text: 'Since 2016' },
+      ]}
+    />
   )
 }
 
@@ -107,26 +103,18 @@ export function PrinciplesPattern() {
   return (
     <section className="surface-white" id="p-principles" aria-label="Principles row">
       <div className="wrap section">
-        <div className="flex items-end justify-between gap-8">
-          <div>
-            <Eyebrow>How we work</Eyebrow>
-            <h2 className="mt-5 text-h2 max-w-[18ch]">The steps behind every project we deliver.</h2>
-          </div>
-          <div className="hidden sm:flex gap-1.5">
-            <button type="button" className="sq-btn" aria-label="Previous" disabled><ChevronLeft /></button>
-            <button type="button" className="sq-btn" aria-label="Next"><ChevronRight /></button>
-          </div>
-        </div>
-        <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(([Icon, t, d], i) => (
-            <li key={t}>
-              <span className="icon-tile"><Icon aria-hidden /></span>
-              <p className="mt-6 caps-micro muted">Step {i + 1}</p>
-              <h3 className="mt-2 text-h4">{t}</h3>
-              <p className="mt-3 text-[14px] muted leading-relaxed">{d}</p>
-            </li>
-          ))}
-        </ol>
+        <SectionHead
+          eyebrow="How we work"
+          heading="The steps behind every project we deliver."
+          className="mb-16"
+          aside={
+            <div className="hidden sm:flex gap-1.5">
+              <button type="button" className="sq-btn" aria-label="Previous" disabled><ChevronLeft /></button>
+              <button type="button" className="sq-btn" aria-label="Next"><ChevronRight /></button>
+            </div>
+          }
+        />
+        <StepsRow items={steps.map(([Icon, title, body], i) => ({ key: title, icon: <Icon />, label: `Step ${i + 1}`, title, body }))} />
       </div>
     </section>
   )
@@ -144,19 +132,14 @@ export function CardsSection() {
         ].map(([Icon, t, d, links], i) => {
           const I = Icon as typeof Monitor
           return (
-            <article key={t as string} className={`card p-6 ${i === 1 ? 'is-hover' : ''}`}>
-              <div className="flex items-start justify-between">
-                <span className="icon-tile"><I aria-hidden /></span>
-                <span className="card-chip prompt bg-paper-200"><ChevronRight size={14} strokeWidth={2.4} aria-hidden /></span>
-              </div>
-              <h3 className="mt-10 text-h4">{t as string}</h3>
-              <p className="mt-2 text-[14px] muted">{d as string}</p>
-              <ul className="mt-6 grid gap-1 border-t hairline pt-4">
-                {(links as string[]).map((l) => (
-                  <li key={l}><ActionLink href="#">{l}</ActionLink></li>
-                ))}
-              </ul>
-            </article>
+            <FamilyCard
+              key={t as string}
+              icon={<I aria-hidden />}
+              title={t as string}
+              line={d as string}
+              links={(links as string[]).map((l) => ({ label: l, href: `#${slug(l)}` }))}
+              state={i === 1 ? 'hover' : undefined}
+            />
           )
         })}
       </div>
@@ -165,21 +148,23 @@ export function CardsSection() {
         {COURSES.map((c, i) => {
           const full = c.booked >= c.capacity
           return (
-            <article key={c.title} className={`card p-6 ${i === 0 ? 'is-hover' : ''}`}>
-              <div className="flex flex-wrap gap-2"><Tag>{c.topic}</Tag><LevelTag level={c.level} /></div>
-              <h3 className="mt-6 text-h4 min-h-[2.5em]">{c.title}</h3>
-              <dl className="mt-5 grid grid-cols-2 gap-y-2 text-[14px]">
-                <dt className="muted inline-flex items-center gap-2"><Calendar size={14} aria-hidden />Next date</dt><dd className="font-medium">{c.date}</dd>
-                <dt className="muted inline-flex items-center gap-2"><Clock size={14} aria-hidden />Duration</dt><dd className="font-medium">{c.days}, live online</dd>
-              </dl>
-              <div className="mt-6 pt-5 border-t hairline flex items-end justify-between gap-4">
-                <Seats capacity={c.capacity} booked={c.booked} />
-                <p className="text-h3 font-display tabular-nums">{c.price}</p>
-              </div>
-              <div className="mt-6">
-                {full ? <Button variant="outline" size="sm">Join the waitlist</Button> : <Button size="sm">Enrol now</Button>}
-              </div>
-            </article>
+            <CourseCard
+              key={c.title}
+              state={i === 0 ? 'hover' : undefined}
+              labels={{ nextDate: 'Next date', duration: 'Duration' }}
+              course={{
+                title: c.title,
+                href: `/training/${c.slug}`,
+                topic: c.topic,
+                level: { value: c.level, label: c.level },
+                date: { label: c.date, iso: c.date },
+                duration: `${c.days}, live online`,
+                seats: { capacity: c.capacity, taken: c.booked },
+                price: c.price,
+                priceNote: '+ VAT',
+                cta: full ? { label: 'Join the waitlist', href: '#', variant: 'outline' } : { label: 'Enrol now', href: '#', variant: 'primary' },
+              }}
+            />
           )
         })}
       </div>
@@ -189,14 +174,7 @@ export function CardsSection() {
           ['training', 'Copilot', 'Is your business ready for Copilot? A checklist.', '12 Nov 2026', '6 min'],
           ['workshop', 'Power Apps', 'Power Apps or the spreadsheet? How to tell.', '29 Oct 2026', '5 min'],
         ].map(([p, topic, title, date, read]) => (
-          <article key={title} className="card overflow-hidden">
-            <div className="photo aspect-[3/2]"><img src={img(p)} alt="" /></div>
-            <div className="p-6">
-              <Tag>{topic}</Tag>
-              <h3 className="mt-4 text-h4"><Link href="#" className="after:absolute after:inset-0">{title}</Link></h3>
-              <p className="mt-4 caps-micro muted">{date} · {read} read</p>
-            </div>
-          </article>
+          <ArticleCard key={title} title={title} href="#" image={{ src: img(p), alt: '' }} topic={topic} meta={`${date} · ${read} read`} />
         ))}
         {[
           ['portrait-1', 'Amy Chen', 'Power Platform consultant'],
@@ -216,29 +194,24 @@ export function CardsSection() {
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-12">
-        <article className="card card--ink overflow-hidden lg:col-span-7 grid sm:grid-cols-2">
-          <div className="photo min-h-64"><img src={img('dashboard')} alt="" /></div>
-          <div className="p-7 flex flex-col">
-            <div className="flex gap-2"><Tag tone="accent">Case study</Tag><Tag>Insurance</Tag></div>
-            <p className="mt-8 font-display text-[64px] leading-none tracking-[-0.04em] text-accent tabular-nums">−34%</p>
-            <p className="mt-2 text-[14px] text-on-dark-muted">time to quote, six months after go-live</p>
-            <h3 className="mt-8 text-h4">A Manchester insurance broker moves quoting into Dynamics 365.</h3>
-            <div className="mt-auto pt-6"><ActionLink href="#" className="text-on-dark">Read the case study</ActionLink></div>
-          </div>
-        </article>
-        <figure className="card p-8 lg:col-span-5 flex flex-col">
-          <Quote size={22} className="text-accent-ink" aria-hidden />
-          <blockquote className="mt-6 text-h4 font-display leading-snug">
-            “They spent a day watching how we actually work before suggesting anything. The app they built replaced four spreadsheets and nobody wants to go back.”
-          </blockquote>
-          <figcaption className="mt-auto pt-8 flex items-center gap-4">
-            <span className="photo w-12 h-12 shrink-0"><img src={img('portrait-3')} alt="" /></span>
-            <span>
-              <span className="block text-[15px] font-medium">Operations director</span>
-              <span className="block text-[13px] muted">A Stockport manufacturer</span>
-            </span>
-          </figcaption>
-        </figure>
+        <CaseStudyCard
+          className="lg:col-span-7"
+          data={{
+            title: 'A Manchester insurance broker moves quoting into Dynamics 365.',
+            href: '#',
+            image: { src: img('dashboard'), alt: '' },
+            tags: [{ label: 'Case study', tone: 'accent' }, { label: 'Insurance' }],
+            result: { figure: '−34%', label: 'time to quote, six months after go-live' },
+            actionLabel: 'Read the case study',
+          }}
+        />
+        <TestimonialCard
+          className="lg:col-span-5"
+          quote="They spent a day watching how we actually work before suggesting anything. The app they built replaced four spreadsheets and nobody wants to go back."
+          role="Operations director"
+          company="A Stockport manufacturer"
+          portrait={{ src: img('portrait-3'), alt: '' }}
+        />
       </div>
     </SgSection>
   )
@@ -346,17 +319,7 @@ export function ProblemsPattern() {
   ]
   return (
     <SgSection id="problems" n="14 · Problem rows" title="Problems we solve." tone="white" lead="Short pain first, the fix second (PRD brand voice). Each row links to the service or platform that solves it.">
-      <ul className="border-t hairline">
-        {rows.map(([p, fix]) => (
-          <li key={p}>
-            <Link href="#" className="group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_220px_auto] gap-6 items-center py-6 border-b hairline hover:bg-paper-100 transition-colors -mx-4 px-4">
-              <span className="text-h3 font-display">{p}</span>
-              <span className="hidden md:inline-flex items-center gap-2 caps-micro muted"><Workflow size={14} aria-hidden />{fix}</span>
-              <Prompt className="bg-paper-200 group-hover:bg-ink-900 group-hover:text-accent" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ProblemList items={rows.map(([p, fix]) => ({ key: p, statement: p, href: '#', fix, icon: <Workflow size={14} aria-hidden /> }))} />
       <div className="mt-6 flex items-center gap-2 text-[13px] muted"><MapPin size={14} aria-hidden /> Problem rows reuse the prompt chip; hover a row.</div>
     </SgSection>
   )
