@@ -3,6 +3,7 @@ import type { CollectionConfig, FieldHook } from 'payload'
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, seedMetaFields, seoField, slugField } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 const WORDS_PER_MINUTE = 220
 
@@ -42,6 +43,7 @@ export const Articles: CollectionConfig = {
     delete: adminOnly,
   },
   versions: { drafts: { autosave: false }, maxPerDoc: 50 },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField('title'),
