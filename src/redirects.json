@@ -1,0 +1,22 @@
+[
+  {
+    "from": "/index.html",
+    "to": "/",
+    "status": 301
+  },
+  {
+    "from": "/maintenance.html",
+    "to": "/",
+    "status": 301
+  },
+  {
+    "from": "/team",
+    "to": "/about#team",
+    "status": 301
+  },
+  {
+    "from": "/training.html",
+    "to": "/training",
+    "status": 301
+  }
+]
