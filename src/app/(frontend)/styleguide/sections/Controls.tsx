@@ -7,7 +7,7 @@ import { Accordion, Segmented, Switch } from '@/components/ui/interactive'
 import { Select } from '@/components/ui/Select'
 import { Eyebrow, LevelTag, Seats, Tag } from '@/components/ui/Tag'
 
-import { HEARD_OPTIONS, INTEREST_OPTIONS, SORT_OPTIONS, TEAM_SIZE_OPTIONS, TOPIC_OPTIONS } from '../data'
+import { demoSeatsText, HEARD_OPTIONS, INTEREST_OPTIONS, SORT_OPTIONS, TEAM_SIZE_OPTIONS, TOPIC_OPTIONS } from '../data'
 import { SgSection, Spec } from '../Section'
 
 const STATES = [
@@ -158,9 +158,9 @@ export function TagsSection() {
         </Spec>
         <Spec label="Seat meter · open / nearly full / full">
           <div className="grid gap-5">
-            <Seats capacity={12} booked={6} />
-            <Seats capacity={12} booked={10} />
-            <Seats capacity={10} booked={10} />
+            <Seats capacity={12} booked={6} text={demoSeatsText(12, 6)} />
+            <Seats capacity={12} booked={10} text={demoSeatsText(12, 10)} />
+            <Seats capacity={10} booked={10} text={demoSeatsText(10, 10)} />
           </div>
         </Spec>
         <Spec label="Editor-only sample badge (staging, signed in)">

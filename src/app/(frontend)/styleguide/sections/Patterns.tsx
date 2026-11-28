@@ -11,7 +11,7 @@ import { ActionLink, Button, ButtonLink, Prompt } from '@/components/ui/Button'
 import { AccordionWithMedia, Rail } from '@/components/ui/interactive'
 import { Eyebrow, Seats } from '@/components/ui/Tag'
 
-import { COURSES, img, slug } from '../data'
+import { COURSES, demoSeatsText, img, slug } from '../data'
 import { SgSection } from '../Section'
 
 export function StatementPattern() {
@@ -268,7 +268,7 @@ export function TrainingSection() {
                   </div>
                   <div>
                     <p className="text-[15px] font-medium">{s.day} · {s.time}</p>
-                    <div className="mt-2"><Seats capacity={s.cap} booked={s.booked} /></div>
+                    <div className="mt-2"><Seats capacity={s.cap} booked={s.booked} text={demoSeatsText(s.cap, s.booked)} /></div>
                   </div>
                   {full ? <Button variant="outline" size="sm">Join waitlist</Button> : <Button size="sm">Book this date</Button>}
                 </li>
