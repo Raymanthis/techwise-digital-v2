@@ -213,9 +213,14 @@ export const redirectRowSchema = z.object({
   status: z.coerce.number().int(),
 })
 
-export const linkMapRowSchema = z.object({
-  link_text: z.string().min(1),
-  old_href: z.string(),
-  suggested_new_url: z.string().startsWith('/'),
-  status: z.coerce.number().int(),
-})
+export const linkMapRowSchema = z
+  .object({
+    link_text: z.string().min(1),
+    old_href: z.string(),
+    suggested_new_url: z.string(),
+    status: z.string(),
+  })
+  .refine((row) => row.status !== '301' || row.suggested_new_url.startsWith('/'), {
+    path: ['suggested_new_url'],
+    message: 'a 301 row must point at a path that starts with "/"',
+  })
