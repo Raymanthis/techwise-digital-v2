@@ -2,25 +2,28 @@ import type { Metadata } from 'next'
 
 import { ActionLink } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Tag'
-import { siteHeader } from '@/lib/view/site'
+import { siteCopy } from '@/lib/view/site'
 
-export const metadata: Metadata = { title: 'Page not found', robots: { index: false } }
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await siteCopy()
+  return { ...(copy.notFound?.heading ? { title: copy.notFound.heading } : {}), robots: { index: false } }
+}
 
-/** 404 inside the site chrome: a plain heading and the four main sections from the menu as a way back in. */
+/** 404 inside the site chrome: heading, one line and the links set in Site copy as a way back in. */
 export default async function NotFound() {
-  const header = await siteHeader()
-  const sections = (header.nav ?? []).filter((n) => n.megaKind && n.megaKind !== 'none')
+  const nf = (await siteCopy()).notFound ?? {}
+  const links = (nf.links ?? []).filter((l) => l.label && l.href)
   return (
     <section className="surface-paper">
       <div className="wrap section min-h-[60svh] grid content-center">
-        <Eyebrow>404</Eyebrow>
-        <h1 className="mt-5 text-h1 max-w-[16ch]">This page isn’t here.</h1>
-        <p className="mt-5 text-lead muted max-w-[46ch]">It may have moved when the site was rebuilt. These are good places to pick up from.</p>
-        {sections.length > 0 && (
+        {nf.eyebrow && <Eyebrow>{nf.eyebrow}</Eyebrow>}
+        {nf.heading && <h1 className="mt-5 text-h1 max-w-[16ch]">{nf.heading}</h1>}
+        {nf.body && <p className="mt-5 text-lead muted max-w-[46ch]">{nf.body}</p>}
+        {links.length > 0 && (
           <ul className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:gap-x-8">
-            {sections.map((s) => (
-              <li key={s.href}>
-                <ActionLink href={s.href}>{s.label}</ActionLink>
+            {links.map((l) => (
+              <li key={l.href}>
+                <ActionLink href={l.href}>{l.label}</ActionLink>
               </li>
             ))}
           </ul>
