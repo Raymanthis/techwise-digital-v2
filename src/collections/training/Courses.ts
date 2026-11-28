@@ -4,11 +4,11 @@ import { adminOnly, contentOrTraining } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, sampleFields, seedMetaFields, seoField, slugField } from '../../fields'
 
-const textList = (name: string, label: string, description?: string): Field => ({
+const textList = (name: string, label: string, defaultValue?: { text: string }[]): Field => ({
   name,
   type: 'array',
   label,
-  admin: description ? { description } : undefined,
+  defaultValue,
   fields: [{ name: 'text', type: 'text', required: true }],
 })
 
@@ -105,15 +105,12 @@ export const Courses: CollectionConfig = {
       ],
     },
     textList('prerequisites', 'Prerequisites'),
-    {
-      ...textList('included', "What's included"),
-      defaultValue: [
-        { text: 'Live instructor-led training' },
-        { text: 'Course materials' },
-        { text: 'Certificate of completion' },
-        { text: 'Post-training support' },
-      ],
-    },
+    textList('included', "What's included", [
+      { text: 'Live instructor-led training' },
+      { text: 'Course materials' },
+      { text: 'Certificate of completion' },
+      { text: 'Post-training support' },
+    ]),
     {
       name: 'related',
       type: 'relationship',
