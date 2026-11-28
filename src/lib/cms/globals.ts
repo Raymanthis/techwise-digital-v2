@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { FactSheet, Footer, Header, HowWeWork, SeoDefault, Switch } from '../../payload-types'
+import type { FactSheet, Footer, Header, HowWeWork, SeoDefault, SiteCopy, Switch } from '../../payload-types'
 import { getCms } from './client'
 import { publicFacts, type PublicFacts } from './facts'
 import { readOptions } from './mode'
@@ -40,4 +40,10 @@ export async function getSwitches(): Promise<Switch> {
 export async function getSeoDefaults(): Promise<SeoDefault> {
   const payload = await getCms()
   return payload.findGlobal({ slug: 'seo-defaults', depth: 1, ...readOptions() })
+}
+
+/** The words the site's built-in parts use: cookie notice, newsletter, 404, loaders, card labels. */
+export async function getSiteCopy(): Promise<SiteCopy> {
+  const payload = await getCms()
+  return payload.findGlobal({ slug: 'site-copy', depth: 0, ...readOptions() })
 }
