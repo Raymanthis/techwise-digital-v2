@@ -10,7 +10,13 @@ List the systems and spreadsheets in use today: accounting software, stock sheet
 
 ## 3. How much history should we bring across?
 
-Moving data is often the slowest part. You rarely need everything. Typical choices are opening balances, current customers and suppliers, open orders and stock levels, with older history kept in the old system for reference. Ask your partner what they will migrate, who cleans the data, and how you will check it is right.
+Moving data is often the slowest part, and you rarely need everything. A typical set is:
+
+- Opening balances.
+- Current customers and suppliers.
+- Open orders and stock levels.
+
+Older history can stay in the old system for reference. Ask your partner what they will migrate, who cleans the data, and how you will check it is right.
 
 ## 4. Standard or customised?
 
@@ -48,6 +54,12 @@ A new system needs looking after. Ask who you call when something breaks, what t
 
 ## A final check
 
-Before you sign, make sure you can answer these: What does success look like? Who owns the project on our side? What is in scope for the first release, and what waits? If any answer is vague, fix that first.
+Before you sign, make sure you can answer these:
+
+- What does success look like?
+- Who owns the project on our side?
+- What is in scope for the first release, and what waits?
+
+If any answer is vague, fix that first.
 
 If you would like help weighing Business Central against what you have today, [book a call](/contact#book). We will tell you what we see, including when it is not the right fit.
