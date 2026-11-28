@@ -11,6 +11,7 @@ import { adminOnly, isStaff, trainingStaff, trainingStaffField } from '../../acc
 import { publicRead } from '../../access/visibility'
 import { sampleFields, seedMetaFields } from '../../fields'
 import { seatsTaken } from '../../lib/booking/seats'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 const ZONE = 'Europe/London'
 
@@ -112,7 +113,7 @@ export const Sessions: CollectionConfig = {
     delete: adminOnly,
   },
   versions: { maxPerDoc: 50 },
-  hooks: { beforeChange: [setTitle], afterRead: [addVirtualSeatFields] },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete], beforeChange: [setTitle], afterRead: [addVirtualSeatFields] },
   fields: [
     {
       name: 'title',
