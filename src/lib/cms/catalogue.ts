@@ -4,7 +4,7 @@ import type { Where } from 'payload'
 
 import type { Industry, Page, Platform, Problem, Service } from '../../payload-types'
 import { getCms } from './client'
-import { readOptions } from './mode'
+import { publishedOnly, readOptions } from './mode'
 
 type ServiceGroup = NonNullable<Service['group']>
 type ServiceNeed = NonNullable<Service['needs']>[number]
@@ -17,7 +17,7 @@ export async function listServices(opts: { group?: ServiceGroup; needs?: Service
   if (opts.needs) and.push({ needs: { equals: opts.needs } })
   const { docs } = await payload.find({
     collection: 'services',
-    where: and.length ? { and } : undefined,
+    where: publishedOnly(and.length ? { and } : undefined),
     sort: 'order',
     limit: 100,
     pagination: false,
@@ -32,6 +32,7 @@ export async function listPlatforms(): Promise<Platform[]> {
   const payload = await getCms()
   const { docs } = await payload.find({
     collection: 'platforms',
+    where: publishedOnly(),
     sort: 'order',
     limit: 100,
     pagination: false,
@@ -45,6 +46,7 @@ export async function listIndustries(): Promise<Industry[]> {
   const payload = await getCms()
   const { docs } = await payload.find({
     collection: 'industries',
+    where: publishedOnly(),
     sort: 'order',
     limit: 100,
     pagination: false,
@@ -95,7 +97,7 @@ export async function getPageByPath(path: string): Promise<Page | null> {
   const normalised = path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}`
   const { docs } = await payload.find({
     collection: 'pages',
-    where: { path: { equals: normalised } },
+    where: publishedOnly({ path: { equals: normalised } }),
     limit: 1,
     depth: 2,
     ...readOptions(),
