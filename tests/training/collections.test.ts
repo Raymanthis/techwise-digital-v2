@@ -65,7 +65,7 @@ before(async () => {
       durationLabel: '2-hour workshop',
       basePrice: 45000,
       summary: 'A test course.',
-    },
+    } as never,
   })
   courseId = course.id
   const session = await payload.create({
@@ -76,7 +76,7 @@ before(async () => {
       endsAt: future(30.1),
       capacity: 5,
       joiningLink: 'https://example.com/join/secret',
-    },
+    } as never,
   })
   sessionId = session.id
 })
@@ -102,7 +102,7 @@ describe('sessions', () => {
   })
 
   it('stores a Europe/London timezone beside each date', async () => {
-    const session = (await payload.findByID({ collection: 'sessions', id: sessionId })) as Record<string, unknown>
+    const session = (await payload.findByID({ collection: 'sessions', id: sessionId })) as unknown as Record<string, unknown>
     assert.equal(session.startsAt_tz, 'Europe/London')
     assert.equal(session.endsAt_tz, 'Europe/London')
   })
@@ -111,7 +111,7 @@ describe('sessions', () => {
     await assert.rejects(
       payload.create({
         collection: 'sessions',
-        data: { course: courseId, startsAt: future(10), endsAt: future(9), capacity: 3 },
+        data: { course: courseId, startsAt: future(10), endsAt: future(9), capacity: 3 } as never,
       }),
     )
   })
@@ -201,7 +201,7 @@ describe('bookings CSV export', () => {
   it('returns a header row and one row per booking for training staff', async () => {
     const other = await payload.create({
       collection: 'sessions',
-      data: { course: courseId, startsAt: future(40), endsAt: future(40.1), capacity: 4 },
+      data: { course: courseId, startsAt: future(40), endsAt: future(40.1), capacity: 4 } as never,
     })
     await payload.create({
       collection: 'bookings',
