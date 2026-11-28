@@ -20,7 +20,7 @@ const subRM = (cb: () => void) => {
  * pre-paint script chose to play it, and CSS lifts it at 1.9 s even if the page is slow to start. `inline` is the
  * style guide demo.
  */
-export function FirstLoad({ inline = false, onDone }: { inline?: boolean; onDone?: () => void }) {
+export function FirstLoad({ skipLabel, inline = false, onDone }: { skipLabel?: string; inline?: boolean; onDone?: () => void }) {
   const [phase, setPhase] = useState<'draw' | 'type' | 'lift' | 'gone'>('draw')
   const word = 'TechWise Digital'
   const [typed, setChars] = useState(0)
@@ -82,15 +82,17 @@ export function FirstLoad({ inline = false, onDone }: { inline?: boolean; onDone
           <span className="fl-caret" />
         </span>
       </div>
-      <button type="button" tabIndex={-1} className="absolute bottom-6 right-6 caps-micro text-on-dark-muted hover:text-on-dark" onClick={() => setPhase('lift')}>
-        Skip
-      </button>
+      {skipLabel && (
+        <button type="button" tabIndex={-1} className="absolute bottom-6 right-6 caps-micro text-on-dark-muted hover:text-on-dark" onClick={() => setPhase('lift')}>
+          {skipLabel}
+        </button>
+      )}
     </div>
   )
 }
 
 /** Navigation preloader: a 2 px accent bar + three squares and the destination name. */
-export function NavLoader({ destination, progress = 0.62, inline = false }: { destination: string; progress?: number; inline?: boolean }) {
+export function NavLoader({ destination, label, progress = 0.62, inline = false }: { destination: string; label?: string; progress?: number; inline?: boolean }) {
   return (
     <div className={`${inline ? 'absolute' : 'fixed'} inset-x-0 top-0 z-[70] pointer-events-none`} role="status" aria-live="polite">
       <div className="progress-bar" style={{ transform: `scaleX(${progress})`, transition: 'transform 600ms var(--ease-out)' }} />
@@ -100,7 +102,7 @@ export function NavLoader({ destination, progress = 0.62, inline = false }: { de
           <i />
           <i />
         </span>
-        <span className="caps-micro">Loading — {destination}</span>
+        <span className="caps-micro">{label ? `${label} — ${destination}` : destination}</span>
       </div>
     </div>
   )
@@ -119,7 +121,7 @@ const linkName = (a: HTMLAnchorElement): string => {
  * - when the page changes it lands at the top and focus moves to the new `<h1>`, so keyboard and screen-reader
  *   users start at the page's title.
  */
-export function NavProgress() {
+export function NavProgress({ label }: { label?: string }) {
   const pathname = usePathname()
   const [pending, setPending] = useState<string | null>(null)
   const [progress, setProgress] = useState(0.2)
@@ -161,5 +163,5 @@ export function NavProgress() {
     }
   }, [pathname])
 
-  return pending ? <NavLoader destination={pending} progress={progress} /> : null
+  return pending ? <NavLoader destination={pending} label={label} progress={progress} /> : null
 }
