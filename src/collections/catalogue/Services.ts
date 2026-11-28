@@ -1,28 +1,8 @@
-import type { CollectionConfig, FieldHook, TextField } from 'payload'
+import type { CollectionConfig } from 'payload'
 
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, seedMetaFields, seoField, slugField } from '../../fields'
-
-/**
- * Services drop "&" from their slug (taxonomy URLs such as /services/software-development-integrations),
- * whereas the shared slugify turns it into "and". Only the generation differs; validation is the shared one.
- */
-const generateServiceSlug: FieldHook = ({ value, data, siblingData }) => {
-  if (typeof value === 'string' && value.trim().length > 0) return value
-  const from = (siblingData?.title ?? data?.title) as unknown
-  if (typeof from !== 'string') return value
-  return from
-    .toLowerCase()
-    .replace(/&/g, ' ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
-const serviceSlug: TextField = {
-  ...(slugField('title') as TextField),
-  hooks: { beforeValidate: [generateServiceSlug] },
-}
 
 export const Services: CollectionConfig = {
   slug: 'services',
@@ -40,7 +20,7 @@ export const Services: CollectionConfig = {
   versions: { drafts: { autosave: false }, maxPerDoc: 50 },
   fields: [
     { name: 'title', type: 'text', required: true },
-    serviceSlug,
+    slugField('title'),
     {
       name: 'group',
       type: 'select',
