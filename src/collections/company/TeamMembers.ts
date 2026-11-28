@@ -3,6 +3,7 @@ import type { CollectionConfig, TextFieldSingleValidation } from 'payload'
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, sampleFields, seedMetaFields, slugField } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 const validateLinkedIn: TextFieldSingleValidation = (value) => {
   if (typeof value !== 'string' || value.length === 0) return true
@@ -31,6 +32,7 @@ export const TeamMembers: CollectionConfig = {
     update: contentEditors,
     delete: adminOnly,
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'name', type: 'text', required: true },
     slugField('name'),
