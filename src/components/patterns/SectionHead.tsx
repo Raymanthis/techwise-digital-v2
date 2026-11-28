@@ -19,6 +19,7 @@ export function SectionHead({
   action,
   aside,
   id,
+  size = 'title',
   className = '',
 }: {
   heading: string
@@ -30,6 +31,8 @@ export function SectionHead({
   action?: { label: string; href: string } | null
   aside?: ReactNode
   id?: string
+  /** `statement`: a long, sentence-length heading set smaller and wider. */
+  size?: 'title' | 'statement'
   className?: string
 }) {
   const right = aside ?? (action ? <ActionLink href={action.href}>{action.label}</ActionLink> : null)
@@ -46,7 +49,7 @@ export function SectionHead({
         ) : (
           <>
             {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
-            <h2 id={id} className="text-h2 max-w-[20ch]">
+            <h2 id={id} className={size === 'statement' ? 'text-h3 max-w-[32ch]' : 'text-h2 max-w-[20ch]'}>
               {heading}
             </h2>
             {intro && <p className="mt-5 muted max-w-[52ch]">{intro}</p>}
