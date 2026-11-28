@@ -1,4 +1,4 @@
-import type { Access } from 'payload'
+import type { Access, Where } from 'payload'
 
 import { isStaging } from '../lib/site-mode'
 import { isStaff } from './roles'
@@ -15,15 +15,20 @@ export const HIDDEN_UNTIL_REAL = [
 /**
  * Read access for public content.
  * - Signed-in staff: everything.
- * - Anonymous, 'default': everything (Payload's own draft rules still apply).
- * - Anonymous, 'hiddenUntilReal': everything in staging; only real records in live.
+ * - Anonymous in staging: everything (staging shows drafts and samples by owner decision).
+ * - Anonymous in live: only published records when `opts.drafts` is set, and only real records
+ *   (`isSample` false) for 'hiddenUntilReal'. With neither constraint, everything.
  */
-export function publicRead(collection: 'default' | 'hiddenUntilReal'): Access {
+export function publicRead(collection: 'default' | 'hiddenUntilReal', opts: { drafts?: boolean } = {}): Access {
   return ({ req: { user } }) => {
     if (isStaff(user)) return true
-    if (collection === 'default') return true
     if (isStaging()) return true
-    return { isSample: { equals: false } }
+    const constraints: Where[] = []
+    if (opts.drafts) constraints.push({ _status: { equals: 'published' } })
+    if (collection === 'hiddenUntilReal') constraints.push({ isSample: { equals: false } })
+    if (constraints.length === 0) return true
+    if (constraints.length === 1) return constraints[0]
+    return { and: constraints }
   }
 }
 
