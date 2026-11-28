@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, sampleFields, seedMetaFields } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
@@ -19,6 +20,7 @@ export const Testimonials: CollectionConfig = {
     update: contentEditors,
     delete: adminOnly,
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'quote', type: 'textarea', required: true, maxLength: 300, admin: { description: 'Up to 300 characters.' } },
     { name: 'name', type: 'text', admin: { description: 'Optional. Leave empty to keep the person anonymous.' } },
