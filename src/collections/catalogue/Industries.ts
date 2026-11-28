@@ -73,6 +73,7 @@ export const Industries: CollectionConfig = {
     { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true },
     { name: 'platforms', type: 'relationship', relationTo: 'platforms', hasMany: true },
     { name: 'faqs', type: 'relationship', relationTo: 'faqs', hasMany: true },
+    { name: 'caseStudies', type: 'relationship', relationTo: 'case-studies', hasMany: true },
     { name: 'order', type: 'number', admin: { position: 'sidebar' } },
     seoField(),
     provenanceField(),
