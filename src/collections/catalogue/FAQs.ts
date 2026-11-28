@@ -14,7 +14,7 @@ export const FAQs: CollectionConfig = {
     defaultColumns: ['question', 'scope', 'order', 'updatedAt'],
   },
   access: {
-    read: publicRead('default'),
+    read: publicRead('default', { drafts: true }),
     create: contentEditors,
     update: contentEditors,
     delete: adminOnly,
