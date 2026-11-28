@@ -7,9 +7,11 @@ import { Header, type HeaderData, type MegaData, type NavItem } from '@/componen
 import { FirstLoad, NavProgress } from '@/components/chrome/Loaders'
 import { RevealObserver } from '@/components/chrome/Reveal'
 import type { MegaMenu, PublicFacts } from '@/lib/cms'
-import type { Footer as FooterGlobal, Header as HeaderGlobal } from '@/payload-types'
+import type { Footer as FooterGlobal, Header as HeaderGlobal, SiteCopy } from '@/payload-types'
+import { cookieCopy, newsletterCopy } from '@/lib/view/chrome-copy'
+import { label } from '@/lib/view/copy'
 import { toImage } from '@/lib/view/image'
-import { siteFacts, siteFooter, siteHeader, siteIndustries, siteMegaMenus, sitePage, sitePlatforms, siteServices, siteSwitches } from '@/lib/view/site'
+import { siteCopy, siteFacts, siteFooter, siteHeader, siteIndustries, siteMegaMenus, sitePage, sitePlatforms, siteServices, siteSwitches } from '@/lib/view/site'
 
 /** Crawlers and link-preview fetchers never get the first-load screen in the HTML at all. */
 const BOT_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|whatsapp|telegram|lighthouse|pagespeed|headlesschrome|preview/i
@@ -34,7 +36,7 @@ function toMega(menu: MegaMenu): MegaData {
   }
 }
 
-async function headerData(header: HeaderGlobal, megas: MegaMenu[], facts: PublicFacts): Promise<HeaderData> {
+async function headerData(header: HeaderGlobal, megas: MegaMenu[], facts: PublicFacts, copy: SiteCopy): Promise<HeaderData> {
   const searchPage = await sitePage('/search')
   const nav: NavItem[] = (header.nav ?? []).map((item) => {
     const kind = item.megaKind && item.megaKind !== 'none' ? item.megaKind : null
@@ -56,10 +58,16 @@ async function headerData(header: HeaderGlobal, megas: MegaMenu[], facts: Public
     nav,
     ...(header.cta?.label && header.cta.href ? { cta: { label: header.cta.label, href: header.cta.href } } : {}),
     ...(searchPage ? { search: { href: '/search', label: searchPage.title } } : {}),
+    labels: {
+      ...(label(copy.labels?.homeLink) ? { home: copy.labels!.homeLink! } : {}),
+      ...(label(copy.labels?.openMenu) ? { openMenu: copy.labels!.openMenu! } : {}),
+      ...(label(copy.labels?.closeMenu) ? { closeMenu: copy.labels!.closeMenu! } : {}),
+      ...(label(copy.labels?.menu) ? { menu: copy.labels!.menu! } : {}),
+    },
   }
 }
 
-async function footerData(footer: FooterGlobal, facts: PublicFacts): Promise<FooterData> {
+async function footerData(footer: FooterGlobal, facts: PublicFacts, copy: SiteCopy): Promise<FooterData> {
   const columns: FooterData['columns'] = []
   for (const column of footer.columns ?? []) {
     const limit = column.limit ?? undefined
@@ -73,8 +81,9 @@ async function footerData(footer: FooterGlobal, facts: PublicFacts): Promise<Foo
   }
   return {
     ...(footer.newsletter?.heading
-      ? { newsletter: { heading: footer.newsletter.heading, ...(footer.newsletter.eyebrow ? { eyebrow: footer.newsletter.eyebrow } : {}) } }
+      ? { newsletter: { heading: footer.newsletter.heading, form: newsletterCopy(copy), ...(footer.newsletter.eyebrow ? { eyebrow: footer.newsletter.eyebrow } : {}) } }
       : {}),
+    ...(label(copy.labels?.homeLink) ? { homeLabel: copy.labels!.homeLink! } : {}),
     ...(facts.workingLine ? { positioning: facts.workingLine } : {}),
     ...(facts.tradingAddress ? { address: facts.tradingAddress } : {}),
     ...(facts.phoneMain ? { phone: facts.phoneMain } : {}),
@@ -93,31 +102,34 @@ async function footerData(footer: FooterGlobal, facts: PublicFacts): Promise<Foo
  * cookie notice, first-load screen and the navigation loader. All words and links come from the CMS.
  */
 export async function SiteChrome({ children }: { children: ReactNode }) {
-  const [header, megas, facts, footer, switches, requestHeaders] = await Promise.all([
+  const [header, megas, facts, footer, switches, copy, requestHeaders] = await Promise.all([
     siteHeader(),
     siteMegaMenus(),
     siteFacts(),
     siteFooter(),
     siteSwitches(),
+    siteCopy(),
     headers(),
   ])
-  const [headerProps, footerProps] = await Promise.all([headerData(header, megas, facts), footerData(footer, facts)])
+  const [headerProps, footerProps] = await Promise.all([headerData(header, megas, facts, copy), footerData(footer, facts, copy)])
   const isBot = BOT_UA.test(requestHeaders.get('user-agent') ?? '')
 
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
+      {label(copy.labels?.skipToContent) && (
+        <a href="#main" className="skip-link">
+          {copy.labels!.skipToContent}
+        </a>
+      )}
       <Header data={headerProps} />
       <div className="header-spacer" aria-hidden />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>
       <Footer data={footerProps} />
-      <CookieConsent />
-      {switches.firstLoadScreen && !isBot && <FirstLoad />}
-      <NavProgress />
+      <CookieConsent copy={cookieCopy(copy)} />
+      {switches.firstLoadScreen && !isBot && <FirstLoad skipLabel={label(copy.loaders?.skip)} />}
+      <NavProgress label={label(copy.loaders?.loading)} />
       <RevealObserver />
     </>
   )
