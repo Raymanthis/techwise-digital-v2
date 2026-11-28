@@ -10,7 +10,7 @@ export const CaseStudies: CollectionConfig = {
   admin: {
     group: 'Company',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'client', 'sectorSlug', 'isSample', 'updatedAt'],
+    defaultColumns: ['title', 'client', 'sector', 'isSample', 'updatedAt'],
   },
   versions: { drafts: { autosave: false }, maxPerDoc: 50 },
   access: {
@@ -41,13 +41,7 @@ export const CaseStudies: CollectionConfig = {
       defaultValue: false,
       label: 'Client has approved this case study',
     },
-    {
-      // TODO (post-merge): replace with a relationship to `industries`.
-      name: 'sectorSlug',
-      type: 'text',
-      label: 'Sector (slug)',
-      admin: { description: 'Slug of the industry page. Will become a link to the industry once those pages exist.' },
-    },
+    { name: 'sector', type: 'relationship', relationTo: 'industries' },
     { name: 'challenge', type: 'textarea' },
     { name: 'approach', type: 'textarea' },
     { name: 'solution', type: 'textarea' },
@@ -74,22 +68,8 @@ export const CaseStudies: CollectionConfig = {
         { name: 'role', type: 'text', admin: { description: 'Who said it, for example "Operations director".' } },
       ],
     },
-    {
-      // TODO (post-merge): replace with a relationship to `platforms`.
-      name: 'platformSlugs',
-      type: 'text',
-      hasMany: true,
-      label: 'Platforms (slugs)',
-      admin: { description: 'Slugs of the platform pages used.' },
-    },
-    {
-      // TODO (post-merge): replace with a relationship to `services`.
-      name: 'serviceSlugs',
-      type: 'text',
-      hasMany: true,
-      label: 'Services (slugs)',
-      admin: { description: 'Slugs of the services provided.' },
-    },
+    { name: 'platforms', type: 'relationship', relationTo: 'platforms', hasMany: true },
+    { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true },
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'duration', type: 'text', admin: { description: 'For example "6 weeks".' } },
     seoField(),
