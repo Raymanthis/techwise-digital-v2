@@ -21,8 +21,22 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 export default buildConfig({
   admin: {
     user: 'users',
-    components: { beforeDashboard: ['/components/admin/SampleDashboard'] },
-    meta: { titleSuffix: ' — TechWise Digital' },
+    theme: 'light',
+    components: {
+      beforeDashboard: ['/components/admin/SampleDashboard'],
+      beforeLogin: ['/components/admin/LoginIntro'],
+      afterLogin: ['/components/admin/LoginHelp'],
+      beforeNavLinks: ['/components/admin/NavBrand'],
+      providers: ['/components/admin/AuthShell'],
+      graphics: {
+        Logo: '/components/admin/AdminLogo',
+        Icon: '/components/admin/AdminIcon',
+      },
+    },
+    meta: {
+      titleSuffix: ' — TechWise Digital',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }],
+    },
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Users, Media, ...catalogueCollections, ...trainingCollections, ...companyCollections],
