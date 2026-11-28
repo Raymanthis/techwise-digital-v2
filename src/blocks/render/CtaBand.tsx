@@ -1,19 +1,21 @@
 import { ButtonLink } from '@/components/ui/Button'
 import { Picture } from '@/components/ui/Picture'
+import { Eyebrow } from '@/components/ui/Tag'
+import { toImage } from '@/lib/view/image'
 import type { CtaBandBlock as CtaBandData } from '@/payload-types'
 
-import { cta, imageOfLinkedPage } from './shared'
+import { cta } from './shared'
 
 /**
- * Closing call to action over a full-bleed photo with the hero scrim: heading, one line, primary + ghost buttons.
- * The block has no image of its own, so it shows the photo of the page its main button leads to (Contact).
- * Without a photo it stays a photo-less band on paper rather than ink, so it never meets the ink footer.
+ * Closing call to action over the block's full-bleed photo with the hero scrim: optional eyebrow, heading, one
+ * line, primary + ghost buttons. Without a photo the band is drawn on paper — never ink, which would run into the
+ * ink footer.
  */
-export async function CtaBandBlock({ block }: { block: CtaBandData }) {
+export function CtaBandBlock({ block }: { block: CtaBandData }) {
   const primary = cta(block.primaryCta)
   const secondary = cta(block.secondaryCta)
   if (!block.heading && !primary) return null
-  const image = await imageOfLinkedPage(primary?.href ?? secondary?.href)
+  const image = toImage(block.image, 'hero')
   const headingId = block.id ? `cta-${block.id}` : undefined
 
   return (
@@ -25,6 +27,7 @@ export async function CtaBandBlock({ block }: { block: CtaBandData }) {
       )}
       <div className="relative z-10 wrap py-[clamp(6rem,4rem+8vw,11rem)]" data-reveal>
         <div className="max-w-[640px]">
+          {block.eyebrow && <Eyebrow className="mb-6">{block.eyebrow}</Eyebrow>}
           {block.heading && (
             <h2 id={headingId} className="text-h1 max-w-[16ch]">
               {block.heading}
