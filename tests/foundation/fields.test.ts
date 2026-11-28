@@ -9,8 +9,8 @@ import { slugField, slugify, validateSlug } from '../../src/fields/slug'
 type Validate = (value: unknown, options: unknown) => unknown
 
 describe('slug field', () => {
-  it('slugify lowercases, replaces & with and, and collapses punctuation', () => {
-    assert.equal(slugify('Mobile & Web Apps!'), 'mobile-and-web-apps')
+  it('slugify lowercases, treats & as a separator, and collapses punctuation', () => {
+    assert.equal(slugify('Mobile & Web Apps!'), 'mobile-web-apps')
     assert.equal(slugify('  Power  Platform  '), 'power-platform')
   })
 
@@ -22,7 +22,7 @@ describe('slug field', () => {
       data: { title: 'AI & Automation' },
       siblingData: { title: 'AI & Automation' },
     } as unknown as Parameters<FieldHook>[0])
-    assert.equal(out, 'ai-and-automation')
+    assert.equal(out, 'ai-automation')
   })
 
   it('keeps an existing slug', async () => {
