@@ -69,6 +69,27 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    services: Service;
+    platforms: Platform;
+    industries: Industry;
+    problems: Problem;
+    faqs: Faq;
+    topics: Topic;
+    articles: Article;
+    pages: Page;
+    courses: Course;
+    sessions: Session;
+    bookings: Booking;
+    waitlist: Waitlist;
+    'support-tiers': SupportTier;
+    'webhook-events': WebhookEvent;
+    'team-members': TeamMember;
+    'case-studies': CaseStudy;
+    testimonials: Testimonial;
+    certifications: Certification;
+    roles: Role;
+    'private-files': PrivateFile;
+    'form-submissions': FormSubmission;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +99,27 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    platforms: PlatformsSelect<false> | PlatformsSelect<true>;
+    industries: IndustriesSelect<false> | IndustriesSelect<true>;
+    problems: ProblemsSelect<false> | ProblemsSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
+    topics: TopicsSelect<false> | TopicsSelect<true>;
+    articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    courses: CoursesSelect<false> | CoursesSelect<true>;
+    sessions: SessionsSelect<false> | SessionsSelect<true>;
+    bookings: BookingsSelect<false> | BookingsSelect<true>;
+    waitlist: WaitlistSelect<false> | WaitlistSelect<true>;
+    'support-tiers': SupportTiersSelect<false> | SupportTiersSelect<true>;
+    'webhook-events': WebhookEventsSelect<false> | WebhookEventsSelect<true>;
+    'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    certifications: CertificationsSelect<false> | CertificationsSelect<true>;
+    roles: RolesSelect<false> | RolesSelect<true>;
+    'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
+    'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +129,22 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    header: Header;
+    footer: Footer;
+    'fact-sheet': FactSheet;
+    'how-we-work': HowWeWork;
+    switches: Switch;
+    'seo-defaults': SeoDefault;
+  };
+  globalsSelect: {
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+    'fact-sheet': FactSheetSelect<false> | FactSheetSelect<true>;
+    'how-we-work': HowWeWorkSelect<false> | HowWeWorkSelect<true>;
+    switches: SwitchesSelect<false> | SwitchesSelect<true>;
+    'seo-defaults': SeoDefaultsSelect<false> | SeoDefaultsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -196,6 +252,1416 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  group?: ('consulting-delivery' | 'managed-services') | null;
+  needs?: ('build-new' | 'improve' | 'keep-running' | 'skill-up')[] | null;
+  /**
+   * The one-line outcome this service delivers.
+   */
+  outcome?: string | null;
+  /**
+   * Short line shown in the navigation. Up to 70 characters.
+   */
+  navSummary?: string | null;
+  /**
+   * The name of a Lucide icon, for example "Cloud" or "ShieldCheck".
+   */
+  icon?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * Three or four short statements a visitor will recognise.
+   */
+  isThisYou?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  deliverables?:
+    | {
+        title: string;
+        line?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Exactly three steps.
+   */
+  deliverySteps?:
+    | {
+        title: string;
+        body?: string | null;
+        duration?: string | null;
+        /**
+         * The duration is only shown on the site once this is ticked.
+         */
+        durationConfirmed?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  engagementOptions?:
+    | {
+        title: string;
+        body?: string | null;
+        cta?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * For example "Next.js".
+   */
+  technologies?: string[] | null;
+  platforms?: (number | Platform)[] | null;
+  industries?: (number | Industry)[] | null;
+  faqs?: (number | Faq)[] | null;
+  /**
+   * The support tiers offered with this managed service.
+   */
+  supportTiers?: (number | SupportTier)[] | null;
+  caseStudies?: (number | CaseStudy)[] | null;
+  courses?: (number | Course)[] | null;
+  order?: number | null;
+  seo?: {
+    /**
+     * Up to 60 characters.
+     */
+    title?: string | null;
+    /**
+     * 150 to 160 characters.
+     */
+    description?: string | null;
+    focusPhrase?: string | null;
+    image?: (number | null) | Media;
+  };
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "platforms".
+ */
+export interface Platform {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  family?: ('modern-work' | 'business-applications' | 'cloud-development') | null;
+  /**
+   * The one-line outcome this platform delivers.
+   */
+  outcome?: string | null;
+  /**
+   * Short line shown in the navigation. Up to 70 characters.
+   */
+  navSummary?: string | null;
+  /**
+   * The name of a Lucide icon, for example "Cloud" or "ShieldCheck".
+   */
+  icon?: string | null;
+  image?: (number | null) | Media;
+  uses?:
+    | {
+        problem: string;
+        line?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  whatWeDo?:
+    | {
+        verb: 'implement' | 'migrate' | 'build' | 'support' | 'train';
+        line?: string | null;
+        service?: (number | null) | Service;
+        id?: string | null;
+      }[]
+    | null;
+  whereToStart?: {
+    title?: string | null;
+    body?: string | null;
+    ctaLabel?: string | null;
+  };
+  /**
+   * Set when this platform sits under another, for example Power Apps under Power Platform.
+   */
+  parent?: (number | null) | Platform;
+  /**
+   * Related products covered on this page, for example "Power Automate".
+   */
+  alsoCovers?: string[] | null;
+  services?: (number | Service)[] | null;
+  faqs?: (number | Faq)[] | null;
+  courses?: (number | Course)[] | null;
+  articles?: (number | Article)[] | null;
+  order?: number | null;
+  seo?: {
+    /**
+     * Up to 60 characters.
+     */
+    title?: string | null;
+    /**
+     * 150 to 160 characters.
+     */
+    description?: string | null;
+    focusPhrase?: string | null;
+    image?: (number | null) | Media;
+  };
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Tags that say where this answer applies, for example "training" or "booking".
+   */
+  scope?: string[] | null;
+  order?: number | null;
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses".
+ */
+export interface Course {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  topic: 'ai' | 'power-platform' | 'azure' | 'microsoft-365';
+  level: 'beginner' | 'intermediate' | 'advanced';
+  format: 'live-online' | 'on-site';
+  /**
+   * For example "2-hour workshop" or "5 days".
+   */
+  durationLabel: string;
+  /**
+   * In pence, excluding VAT. £450.00 is entered as 45000.
+   */
+  basePrice: number;
+  /**
+   * While ticked, the course cannot be booked on the live site.
+   */
+  priceIsSample?: boolean | null;
+  summary: string;
+  whoFor?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  outcomes?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  outline?:
+    | {
+        label: string;
+        items?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  prerequisites?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  included?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Other courses to suggest on this course page.
+   */
+  related?: (number | Course)[] | null;
+  /**
+   * Only team members marked as trainers are listed.
+   */
+  trainer?: (number | null) | TeamMember;
+  faqs?: (number | Faq)[] | null;
+  image?: (number | null) | Media;
+  seo?: {
+    /**
+     * Up to 60 characters.
+     */
+    title?: string | null;
+    /**
+     * 150 to 160 characters.
+     */
+    description?: string | null;
+    focusPhrase?: string | null;
+    image?: (number | null) | Media;
+  };
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  /**
+   * Invented for staging. Untick only when this record is real (PRD: 'This is real').
+   */
+  isSample?: boolean | null;
+  sampleNote?: string | null;
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members".
+ */
+export interface TeamMember {
+  id: number;
+  name: string;
+  /**
+   * Generated from the name when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  /**
+   * Job title, for example "Microsoft 365 consultant".
+   */
+  role: string;
+  /**
+   * Up to 400 characters.
+   */
+  bio?: string | null;
+  photo?: (number | null) | Media;
+  /**
+   * Full LinkedIn address.
+   */
+  linkedin?: string | null;
+  /**
+   * Short topics, one per entry.
+   */
+  expertise?: string[] | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  isTrainer?: boolean | null;
+  /**
+   * Shown on training pages.
+   */
+  trainerBio?: string | null;
+  /**
+   * Invented for staging. Untick only when this record is real (PRD: 'This is real').
+   */
+  isSample?: boolean | null;
+  sampleNote?: string | null;
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles".
+ */
+export interface Article {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  topic: number | Topic;
+  platforms?: (number | Platform)[] | null;
+  authorName?: string | null;
+  /**
+   * Optional. Pick a team member to credit as the author instead of the name above.
+   */
+  authorMember?: (number | null) | TeamMember;
+  publishedAt?: string | null;
+  /**
+   * Up to 200 characters.
+   */
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  image?: (number | null) | Media;
+  /**
+   * Minutes, worked out from the body at 220 words a minute.
+   */
+  readingTime?: number | null;
+  relatedService?: (number | null) | Service;
+  relatedCourse?: (number | null) | Course;
+  seo?: {
+    /**
+     * Up to 60 characters.
+     */
+    title?: string | null;
+    /**
+     * 150 to 160 characters.
+     */
+    description?: string | null;
+    focusPhrase?: string | null;
+    image?: (number | null) | Media;
+  };
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics".
+ */
+export interface Topic {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "industries".
+ */
+export interface Industry {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  group?: ('financial-professional' | 'commerce-industry' | 'public-social') | null;
+  summary?: string | null;
+  /**
+   * The name of a Lucide icon, for example "Landmark" or "Stethoscope".
+   */
+  icon?: string | null;
+  image?: (number | null) | Media;
+  challenges?:
+    | {
+        title: string;
+        body?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown on the page labelled "Example scenario".
+   */
+  scenarios?:
+    | {
+        title: string;
+        body?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  compliance?:
+    | {
+        label: string;
+        body?: string | null;
+        /**
+         * Untick once the client has confirmed this wording.
+         */
+        requiresClientReview?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  services?: (number | Service)[] | null;
+  platforms?: (number | Platform)[] | null;
+  faqs?: (number | Faq)[] | null;
+  caseStudies?: (number | CaseStudy)[] | null;
+  order?: number | null;
+  seo?: {
+    /**
+     * Up to 60 characters.
+     */
+    title?: string | null;
+    /**
+     * 150 to 160 characters.
+     */
+    description?: string | null;
+    focusPhrase?: string | null;
+    image?: (number | null) | Media;
+  };
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  /**
+   * How the client is described, for example "A Manchester insurance broker".
+   */
+  client: string;
+  /**
+   * Tick only if the client has agreed to be named publicly.
+   */
+  clientNamed?: boolean | null;
+  clientApproval?: boolean | null;
+  sector?: (number | null) | Industry;
+  challenge?: string | null;
+  approach?: string | null;
+  solution?: string | null;
+  results?:
+    | {
+        /**
+         * For example "42%" or "3 days".
+         */
+        figure: string;
+        label: string;
+        clientConfirmed?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  quote?: {
+    text?: string | null;
+    /**
+     * Who said it, for example "Operations director".
+     */
+    role?: string | null;
+  };
+  platforms?: (number | Platform)[] | null;
+  services?: (number | Service)[] | null;
+  image?: (number | null) | Media;
+  /**
+   * For example "6 weeks".
+   */
+  duration?: string | null;
+  seo?: {
+    /**
+     * Up to 60 characters.
+     */
+    title?: string | null;
+    /**
+     * 150 to 160 characters.
+     */
+    description?: string | null;
+    focusPhrase?: string | null;
+    image?: (number | null) | Media;
+  };
+  /**
+   * Invented for staging. Untick only when this record is real (PRD: 'This is real').
+   */
+  isSample?: boolean | null;
+  sampleNote?: string | null;
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-tiers".
+ */
+export interface SupportTier {
+  id: number;
+  name: string;
+  order?: number | null;
+  recommended?: boolean | null;
+  hoursOfCover?: string | null;
+  responseTargets?: {
+    p1?: string | null;
+    p2?: string | null;
+    p3?: string | null;
+  };
+  accountManagement?: boolean | null;
+  quarterlyReview?: boolean | null;
+  proactiveMonitoring?: boolean | null;
+  securityAudit?: boolean | null;
+  priceFrom?: string | null;
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  /**
+   * Invented for staging. Untick only when this record is real (PRD: 'This is real').
+   */
+  isSample?: boolean | null;
+  sampleNote?: string | null;
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "problems".
+ */
+export interface Problem {
+  id: number;
+  /**
+   * For example "Our sales team lives in spreadsheets."
+   */
+  statement: string;
+  fixService?: (number | null) | Service;
+  fixPlatform?: (number | null) | Platform;
+  industries?: (number | Industry)[] | null;
+  showOnHome?: boolean | null;
+  order?: number | null;
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  /**
+   * Nests this page under another, for example Training above Teams.
+   */
+  parent?: (number | null) | Page;
+  /**
+   * Worked out from the parent and the slug.
+   */
+  path?: string | null;
+  layout?:
+    | (
+        | HeroBlock
+        | ProofStripBlock
+        | FamilyCardsBlock
+        | ProblemRowsBlock
+        | ServiceAccordionBlock
+        | ProcessStepsBlock
+        | PlatformRowBlock
+        | IndustryRailBlock
+        | ProofBandBlock
+        | UpcomingSessionsBlock
+        | LatestArticlesBlock
+        | CtaBandBlock
+        | RichTextBlock
+        | MediaTextBlock
+        | FactsGridBlock
+        | TimelineBlock
+        | TeamGridBlock
+        | CertificationsStripBlock
+        | FaqBlock
+        | MapBlock
+        | FormEmbedBlock
+        | CollectionIndexBlock
+        | TiersTableBlock
+      )[]
+    | null;
+  seo?: {
+    /**
+     * Up to 60 characters.
+     */
+    title?: string | null;
+    /**
+     * 150 to 160 characters.
+     */
+    description?: string | null;
+    focusPhrase?: string | null;
+    image?: (number | null) | Media;
+  };
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock".
+ */
+export interface HeroBlock {
+  variant?: ('photo' | 'plain' | 'split') | null;
+  eyebrow?: string | null;
+  heading: string;
+  lead?: string | null;
+  primaryCta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  secondaryCta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  image?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProofStripBlock".
+ */
+export interface ProofStripBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'proofStrip';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FamilyCardsBlock".
+ */
+export interface FamilyCardsBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'familyCards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProblemRowsBlock".
+ */
+export interface ProblemRowsBlock {
+  heading?: string | null;
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'problemRows';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServiceAccordionBlock".
+ */
+export interface ServiceAccordionBlock {
+  heading?: string | null;
+  services?: (number | Service)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'serviceAccordion';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessStepsBlock".
+ */
+export interface ProcessStepsBlock {
+  heading?: string | null;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'processSteps';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PlatformRowBlock".
+ */
+export interface PlatformRowBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'platformRow';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IndustryRailBlock".
+ */
+export interface IndustryRailBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'industryRail';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProofBandBlock".
+ */
+export interface ProofBandBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'proofBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UpcomingSessionsBlock".
+ */
+export interface UpcomingSessionsBlock {
+  heading?: string | null;
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'upcomingSessions';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LatestArticlesBlock".
+ */
+export interface LatestArticlesBlock {
+  heading?: string | null;
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'latestArticles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaBandBlock".
+ */
+export interface CtaBandBlock {
+  heading?: string | null;
+  body?: string | null;
+  primaryCta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  secondaryCta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'ctaBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock".
+ */
+export interface RichTextBlock {
+  variant?: ('prose' | 'statement') | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaTextBlock".
+ */
+export interface MediaTextBlock {
+  heading?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  image?: (number | null) | Media;
+  imageSide?: ('left' | 'right') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediaText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FactsGridBlock".
+ */
+export interface FactsGridBlock {
+  heading?: string | null;
+  items?:
+    | {
+        title: string;
+        line?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'factsGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBlock".
+ */
+export interface TimelineBlock {
+  heading?: string | null;
+  items?:
+    | {
+        year: string;
+        title: string;
+        body?: string | null;
+        isSample?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'timeline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamGridBlock".
+ */
+export interface TeamGridBlock {
+  heading?: string | null;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'teamGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CertificationsStripBlock".
+ */
+export interface CertificationsStripBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'certificationsStrip';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock".
+ */
+export interface FaqBlock {
+  heading?: string | null;
+  faqs?: (number | Faq)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MapBlock".
+ */
+export interface MapBlock {
+  heading?: string | null;
+  showContact?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'map';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FormEmbedBlock".
+ */
+export interface FormEmbedBlock {
+  form: 'enquiry' | 'callback' | 'team-training' | 'register-interest';
+  heading?: string | null;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'formEmbed';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CollectionIndexBlock".
+ */
+export interface CollectionIndexBlock {
+  collection: 'services' | 'platforms' | 'industries' | 'case-studies' | 'articles' | 'roles';
+  heading?: string | null;
+  intro?: string | null;
+  showFilters?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'collectionIndex';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TiersTableBlock".
+ */
+export interface TiersTableBlock {
+  heading?: string | null;
+  tiers?: (number | SupportTier)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tiersTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sessions".
+ */
+export interface Session {
+  id: number;
+  /**
+   * Filled in automatically from the course and date.
+   */
+  title?: string | null;
+  course: number | Course;
+  startsAt: string;
+  startsAt_tz: 'Europe/London';
+  endsAt: string;
+  endsAt_tz: 'Europe/London';
+  capacity: number;
+  /**
+   * In pence, excluding VAT. Leave empty to use the course price.
+   */
+  priceOverride?: number | null;
+  status: 'scheduled' | 'cancelled';
+  /**
+   * Private. Sent to attendees by email; never shown on the website.
+   */
+  joiningLink?: string | null;
+  /**
+   * Unlisted £1 live test session; reachable only by a signed admin link
+   */
+  isTest?: boolean | null;
+  seatsTaken?: number | null;
+  seatsLeft?: number | null;
+  isPast?: boolean | null;
+  /**
+   * Invented for staging. Untick only when this record is real (PRD: 'This is real').
+   */
+  isSample?: boolean | null;
+  sampleNote?: string | null;
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Created by the website when someone books. Export a session as CSV from /api/bookings/export?session=<id>.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings".
+ */
+export interface Booking {
+  id: number;
+  session: number | Session;
+  buyer: {
+    name: string;
+    email: string;
+    phone?: string | null;
+    company?: string | null;
+    vatNumber?: string | null;
+    invoiceRequested?: boolean | null;
+  };
+  attendees: {
+    name: string;
+    email: string;
+    id?: string | null;
+  }[];
+  /**
+   * Set automatically from the number of attendees.
+   */
+  quantity?: number | null;
+  /**
+   * Total in pence.
+   */
+  amount?: number | null;
+  currency?: string | null;
+  termsAcceptedAt?: string | null;
+  termsVersion?: string | null;
+  status: 'held' | 'paid' | 'cancelled' | 'expired' | 'refunded' | 'partially-refunded';
+  holdExpiresAt?: string | null;
+  cancelToken?: string | null;
+  stripeCheckoutId?: string | null;
+  stripePaymentIntent?: string | null;
+  refunds?:
+    | {
+        /**
+         * In pence.
+         */
+        amount?: number | null;
+        attendeeIndex?: number | null;
+        at?: string | null;
+        stripeRefundId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  emailsSent?:
+    | {
+        kind?: string | null;
+        at?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "waitlist".
+ */
+export interface Waitlist {
+  id: number;
+  session: number | Session;
+  name: string;
+  email: string;
+  quantity?: number | null;
+  notifiedAt?: string | null;
+  claimToken?: string | null;
+  claimExpiresAt?: string | null;
+  status: 'waiting' | 'offered' | 'claimed' | 'lapsed';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Stripe events already handled, so a repeated delivery is never processed twice.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webhook-events".
+ */
+export interface WebhookEvent {
+  id: number;
+  eventId: string;
+  type?: string | null;
+  receivedAt?: string | null;
+  processedAt?: string | null;
+  result?: string | null;
+  payload?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  /**
+   * Up to 300 characters.
+   */
+  quote: string;
+  /**
+   * Optional. Leave empty to keep the person anonymous.
+   */
+  name?: string | null;
+  role?: string | null;
+  /**
+   * For example "A Cheshire accountancy firm".
+   */
+  companyDescriptor?: string | null;
+  sector?: (number | null) | Industry;
+  service?: (number | null) | Service;
+  /**
+   * Tick once the person has agreed to this wording being published.
+   */
+  approvedForPublication?: boolean | null;
+  /**
+   * Invented for staging. Untick only when this record is real (PRD: 'This is real').
+   */
+  isSample?: boolean | null;
+  sampleNote?: string | null;
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "certifications".
+ */
+export interface Certification {
+  id: number;
+  kind: 'partner-designation' | 'staff-certification' | 'award';
+  title: string;
+  /**
+   * Exam or designation code, for example "MS-102".
+   */
+  code?: string | null;
+  /**
+   * How many people hold it.
+   */
+  count?: number | null;
+  issuer?: string | null;
+  /**
+   * Address of the public proof, if there is one.
+   */
+  evidenceUrl?: string | null;
+  validUntil?: string | null;
+  /**
+   * Invented for staging. Untick only when this record is real (PRD: 'This is real').
+   */
+  isSample?: boolean | null;
+  sampleNote?: string | null;
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles".
+ */
+export interface Role {
+  id: number;
+  title: string;
+  /**
+   * Generated from the title when left empty. Changing it breaks existing links.
+   */
+  slug: string;
+  summary?: string | null;
+  responsibilities?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  requirements?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * For example "£32,000 to £38,000".
+   */
+  salaryRange?: string | null;
+  /**
+   * Show the salary range on the public page.
+   */
+  showSalary?: boolean | null;
+  location?: string | null;
+  hybrid?: boolean | null;
+  closingDate?: string | null;
+  status: 'open' | 'closed';
+  /**
+   * Invented for staging. Untick only when this record is real (PRD: 'This is real').
+   */
+  isSample?: boolean | null;
+  sampleNote?: string | null;
+  provenance?: {
+    origin?: ('existing' | 'new' | 'sample' | 'scenario') | null;
+    source?: string | null;
+    note?: string | null;
+  };
+  seedKey?: string | null;
+  seedHash?: string | null;
+  seededAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files".
+ */
+export interface PrivateFile {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions".
+ */
+export interface FormSubmission {
+  id: number;
+  type:
+    | 'enquiry'
+    | 'callback'
+    | 'team-training'
+    | 'register-interest'
+    | 'application'
+    | 'newsletter'
+    | 'waitlist'
+    | 'assistant-handoff';
+  name?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  company?: string | null;
+  interest?: string | null;
+  message?: string | null;
+  /**
+   * Any extra fields the form sent.
+   */
+  payload?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  pageUrl?: string | null;
+  consent?: {
+    privacy?: boolean | null;
+    newsletter?: boolean | null;
+  };
+  cv?: (number | null) | PrivateFile;
+  role?: (number | null) | Role;
+  status: 'new' | 'in-progress' | 'done' | 'spam';
+  /**
+   * The inbox this was sent to.
+   */
+  routedTo?: string | null;
+  ip?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -225,6 +1691,90 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'platforms';
+        value: number | Platform;
+      } | null)
+    | ({
+        relationTo: 'industries';
+        value: number | Industry;
+      } | null)
+    | ({
+        relationTo: 'problems';
+        value: number | Problem;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'topics';
+        value: number | Topic;
+      } | null)
+    | ({
+        relationTo: 'articles';
+        value: number | Article;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'courses';
+        value: number | Course;
+      } | null)
+    | ({
+        relationTo: 'sessions';
+        value: number | Session;
+      } | null)
+    | ({
+        relationTo: 'bookings';
+        value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'waitlist';
+        value: number | Waitlist;
+      } | null)
+    | ({
+        relationTo: 'support-tiers';
+        value: number | SupportTier;
+      } | null)
+    | ({
+        relationTo: 'webhook-events';
+        value: number | WebhookEvent;
+      } | null)
+    | ({
+        relationTo: 'team-members';
+        value: number | TeamMember;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: number | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'certifications';
+        value: number | Certification;
+      } | null)
+    | ({
+        relationTo: 'roles';
+        value: number | Role;
+      } | null)
+    | ({
+        relationTo: 'private-files';
+        value: number | PrivateFile;
+      } | null)
+    | ({
+        relationTo: 'form-submissions';
+        value: number | FormSubmission;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -351,6 +1901,1083 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  group?: T;
+  needs?: T;
+  outcome?: T;
+  navSummary?: T;
+  icon?: T;
+  image?: T;
+  isThisYou?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  deliverables?:
+    | T
+    | {
+        title?: T;
+        line?: T;
+        id?: T;
+      };
+  deliverySteps?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        duration?: T;
+        durationConfirmed?: T;
+        id?: T;
+      };
+  engagementOptions?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        cta?: T;
+        id?: T;
+      };
+  technologies?: T;
+  platforms?: T;
+  industries?: T;
+  faqs?: T;
+  supportTiers?: T;
+  caseStudies?: T;
+  courses?: T;
+  order?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        focusPhrase?: T;
+        image?: T;
+      };
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "platforms_select".
+ */
+export interface PlatformsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  family?: T;
+  outcome?: T;
+  navSummary?: T;
+  icon?: T;
+  image?: T;
+  uses?:
+    | T
+    | {
+        problem?: T;
+        line?: T;
+        id?: T;
+      };
+  whatWeDo?:
+    | T
+    | {
+        verb?: T;
+        line?: T;
+        service?: T;
+        id?: T;
+      };
+  whereToStart?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        ctaLabel?: T;
+      };
+  parent?: T;
+  alsoCovers?: T;
+  services?: T;
+  faqs?: T;
+  courses?: T;
+  articles?: T;
+  order?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        focusPhrase?: T;
+        image?: T;
+      };
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "industries_select".
+ */
+export interface IndustriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  group?: T;
+  summary?: T;
+  icon?: T;
+  image?: T;
+  challenges?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  scenarios?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  compliance?:
+    | T
+    | {
+        label?: T;
+        body?: T;
+        requiresClientReview?: T;
+        id?: T;
+      };
+  services?: T;
+  platforms?: T;
+  faqs?: T;
+  caseStudies?: T;
+  order?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        focusPhrase?: T;
+        image?: T;
+      };
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "problems_select".
+ */
+export interface ProblemsSelect<T extends boolean = true> {
+  statement?: T;
+  fixService?: T;
+  fixPlatform?: T;
+  industries?: T;
+  showOnHome?: T;
+  order?: T;
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  scope?: T;
+  order?: T;
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics_select".
+ */
+export interface TopicsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles_select".
+ */
+export interface ArticlesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  topic?: T;
+  platforms?: T;
+  authorName?: T;
+  authorMember?: T;
+  publishedAt?: T;
+  excerpt?: T;
+  body?: T;
+  image?: T;
+  readingTime?: T;
+  relatedService?: T;
+  relatedCourse?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        focusPhrase?: T;
+        image?: T;
+      };
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  parent?: T;
+  path?: T;
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        proofStrip?: T | ProofStripBlockSelect<T>;
+        familyCards?: T | FamilyCardsBlockSelect<T>;
+        problemRows?: T | ProblemRowsBlockSelect<T>;
+        serviceAccordion?: T | ServiceAccordionBlockSelect<T>;
+        processSteps?: T | ProcessStepsBlockSelect<T>;
+        platformRow?: T | PlatformRowBlockSelect<T>;
+        industryRail?: T | IndustryRailBlockSelect<T>;
+        proofBand?: T | ProofBandBlockSelect<T>;
+        upcomingSessions?: T | UpcomingSessionsBlockSelect<T>;
+        latestArticles?: T | LatestArticlesBlockSelect<T>;
+        ctaBand?: T | CtaBandBlockSelect<T>;
+        richText?: T | RichTextBlockSelect<T>;
+        mediaText?: T | MediaTextBlockSelect<T>;
+        factsGrid?: T | FactsGridBlockSelect<T>;
+        timeline?: T | TimelineBlockSelect<T>;
+        teamGrid?: T | TeamGridBlockSelect<T>;
+        certificationsStrip?: T | CertificationsStripBlockSelect<T>;
+        faq?: T | FaqBlockSelect<T>;
+        map?: T | MapBlockSelect<T>;
+        formEmbed?: T | FormEmbedBlockSelect<T>;
+        collectionIndex?: T | CollectionIndexBlockSelect<T>;
+        tiersTable?: T | TiersTableBlockSelect<T>;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        focusPhrase?: T;
+        image?: T;
+      };
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock_select".
+ */
+export interface HeroBlockSelect<T extends boolean = true> {
+  variant?: T;
+  eyebrow?: T;
+  heading?: T;
+  lead?: T;
+  primaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProofStripBlock_select".
+ */
+export interface ProofStripBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FamilyCardsBlock_select".
+ */
+export interface FamilyCardsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProblemRowsBlock_select".
+ */
+export interface ProblemRowsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServiceAccordionBlock_select".
+ */
+export interface ServiceAccordionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  services?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessStepsBlock_select".
+ */
+export interface ProcessStepsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PlatformRowBlock_select".
+ */
+export interface PlatformRowBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IndustryRailBlock_select".
+ */
+export interface IndustryRailBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProofBandBlock_select".
+ */
+export interface ProofBandBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UpcomingSessionsBlock_select".
+ */
+export interface UpcomingSessionsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LatestArticlesBlock_select".
+ */
+export interface LatestArticlesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaBandBlock_select".
+ */
+export interface CtaBandBlockSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  primaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock_select".
+ */
+export interface RichTextBlockSelect<T extends boolean = true> {
+  variant?: T;
+  content?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaTextBlock_select".
+ */
+export interface MediaTextBlockSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  image?: T;
+  imageSide?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FactsGridBlock_select".
+ */
+export interface FactsGridBlockSelect<T extends boolean = true> {
+  heading?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        line?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBlock_select".
+ */
+export interface TimelineBlockSelect<T extends boolean = true> {
+  heading?: T;
+  items?:
+    | T
+    | {
+        year?: T;
+        title?: T;
+        body?: T;
+        isSample?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamGridBlock_select".
+ */
+export interface TeamGridBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CertificationsStripBlock_select".
+ */
+export interface CertificationsStripBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock_select".
+ */
+export interface FaqBlockSelect<T extends boolean = true> {
+  heading?: T;
+  faqs?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MapBlock_select".
+ */
+export interface MapBlockSelect<T extends boolean = true> {
+  heading?: T;
+  showContact?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FormEmbedBlock_select".
+ */
+export interface FormEmbedBlockSelect<T extends boolean = true> {
+  form?: T;
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CollectionIndexBlock_select".
+ */
+export interface CollectionIndexBlockSelect<T extends boolean = true> {
+  collection?: T;
+  heading?: T;
+  intro?: T;
+  showFilters?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TiersTableBlock_select".
+ */
+export interface TiersTableBlockSelect<T extends boolean = true> {
+  heading?: T;
+  tiers?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses_select".
+ */
+export interface CoursesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  topic?: T;
+  level?: T;
+  format?: T;
+  durationLabel?: T;
+  basePrice?: T;
+  priceIsSample?: T;
+  summary?: T;
+  whoFor?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  outcomes?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  outline?:
+    | T
+    | {
+        label?: T;
+        items?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  prerequisites?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  included?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  related?: T;
+  trainer?: T;
+  faqs?: T;
+  image?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        focusPhrase?: T;
+        image?: T;
+      };
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  isSample?: T;
+  sampleNote?: T;
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sessions_select".
+ */
+export interface SessionsSelect<T extends boolean = true> {
+  title?: T;
+  course?: T;
+  startsAt?: T;
+  startsAt_tz?: T;
+  endsAt?: T;
+  endsAt_tz?: T;
+  capacity?: T;
+  priceOverride?: T;
+  status?: T;
+  joiningLink?: T;
+  isTest?: T;
+  seatsTaken?: T;
+  seatsLeft?: T;
+  isPast?: T;
+  isSample?: T;
+  sampleNote?: T;
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings_select".
+ */
+export interface BookingsSelect<T extends boolean = true> {
+  session?: T;
+  buyer?:
+    | T
+    | {
+        name?: T;
+        email?: T;
+        phone?: T;
+        company?: T;
+        vatNumber?: T;
+        invoiceRequested?: T;
+      };
+  attendees?:
+    | T
+    | {
+        name?: T;
+        email?: T;
+        id?: T;
+      };
+  quantity?: T;
+  amount?: T;
+  currency?: T;
+  termsAcceptedAt?: T;
+  termsVersion?: T;
+  status?: T;
+  holdExpiresAt?: T;
+  cancelToken?: T;
+  stripeCheckoutId?: T;
+  stripePaymentIntent?: T;
+  refunds?:
+    | T
+    | {
+        amount?: T;
+        attendeeIndex?: T;
+        at?: T;
+        stripeRefundId?: T;
+        id?: T;
+      };
+  emailsSent?:
+    | T
+    | {
+        kind?: T;
+        at?: T;
+        id?: T;
+      };
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "waitlist_select".
+ */
+export interface WaitlistSelect<T extends boolean = true> {
+  session?: T;
+  name?: T;
+  email?: T;
+  quantity?: T;
+  notifiedAt?: T;
+  claimToken?: T;
+  claimExpiresAt?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-tiers_select".
+ */
+export interface SupportTiersSelect<T extends boolean = true> {
+  name?: T;
+  order?: T;
+  recommended?: T;
+  hoursOfCover?: T;
+  responseTargets?:
+    | T
+    | {
+        p1?: T;
+        p2?: T;
+        p3?: T;
+      };
+  accountManagement?: T;
+  quarterlyReview?: T;
+  proactiveMonitoring?: T;
+  securityAudit?: T;
+  priceFrom?: T;
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  isSample?: T;
+  sampleNote?: T;
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webhook-events_select".
+ */
+export interface WebhookEventsSelect<T extends boolean = true> {
+  eventId?: T;
+  type?: T;
+  receivedAt?: T;
+  processedAt?: T;
+  result?: T;
+  payload?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members_select".
+ */
+export interface TeamMembersSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  role?: T;
+  bio?: T;
+  photo?: T;
+  linkedin?: T;
+  expertise?: T;
+  order?: T;
+  isTrainer?: T;
+  trainerBio?: T;
+  isSample?: T;
+  sampleNote?: T;
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  client?: T;
+  clientNamed?: T;
+  clientApproval?: T;
+  sector?: T;
+  challenge?: T;
+  approach?: T;
+  solution?: T;
+  results?:
+    | T
+    | {
+        figure?: T;
+        label?: T;
+        clientConfirmed?: T;
+        id?: T;
+      };
+  quote?:
+    | T
+    | {
+        text?: T;
+        role?: T;
+      };
+  platforms?: T;
+  services?: T;
+  image?: T;
+  duration?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        focusPhrase?: T;
+        image?: T;
+      };
+  isSample?: T;
+  sampleNote?: T;
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  quote?: T;
+  name?: T;
+  role?: T;
+  companyDescriptor?: T;
+  sector?: T;
+  service?: T;
+  approvedForPublication?: T;
+  isSample?: T;
+  sampleNote?: T;
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "certifications_select".
+ */
+export interface CertificationsSelect<T extends boolean = true> {
+  kind?: T;
+  title?: T;
+  code?: T;
+  count?: T;
+  issuer?: T;
+  evidenceUrl?: T;
+  validUntil?: T;
+  isSample?: T;
+  sampleNote?: T;
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles_select".
+ */
+export interface RolesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  summary?: T;
+  responsibilities?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  requirements?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  salaryRange?: T;
+  showSalary?: T;
+  location?: T;
+  hybrid?: T;
+  closingDate?: T;
+  status?: T;
+  isSample?: T;
+  sampleNote?: T;
+  provenance?:
+    | T
+    | {
+        origin?: T;
+        source?: T;
+        note?: T;
+      };
+  seedKey?: T;
+  seedHash?: T;
+  seededAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files_select".
+ */
+export interface PrivateFilesSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions_select".
+ */
+export interface FormSubmissionsSelect<T extends boolean = true> {
+  type?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  company?: T;
+  interest?: T;
+  message?: T;
+  payload?: T;
+  pageUrl?: T;
+  consent?:
+    | T
+    | {
+        privacy?: T;
+        newsletter?: T;
+      };
+  cv?: T;
+  role?: T;
+  status?: T;
+  routedTo?: T;
+  ip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -388,6 +3015,753 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  utility?: {
+    showPhone?: boolean | null;
+    showEmail?: boolean | null;
+    notice?: {
+      text?: string | null;
+      linkLabel?: string | null;
+      href?: string | null;
+    };
+    showLinkedIn?: boolean | null;
+  };
+  nav?:
+    | {
+        label: string;
+        href: string;
+        /**
+         * The link columns are built automatically from the pages themselves.
+         */
+        megaKind?: ('none' | 'services' | 'platforms' | 'industries' | 'training') | null;
+        mega?: {
+          introTitle?: string | null;
+          introLine?: string | null;
+          hubLabel?: string | null;
+          hubHref?: string | null;
+          featuredMode?: ('auto' | 'manual') | null;
+          featuredTitle?: string | null;
+          featuredHref?: string | null;
+          featuredImage?: (number | null) | Media;
+          featuredEyebrow?: string | null;
+          actionLabel?: string | null;
+          actionHref?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  cta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  newsletter?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+  };
+  columns?:
+    | {
+        title: string;
+        /**
+         * Services, platforms and industries fill themselves in from the pages.
+         */
+        source: 'services' | 'platforms' | 'industries' | 'company';
+        /**
+         * Most links to show.
+         */
+        limit?: number | null;
+        links?:
+          | {
+              label: string;
+              href: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  legalLinks?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fact-sheet".
+ */
+export interface FactSheet {
+  id: number;
+  /**
+   * Must be real before go-live.
+   */
+  registeredName?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  companyNumber?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  registeredOffice?: {
+    value?:
+      | {
+          line: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  phoneMain?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  phoneTraining?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  emailEnquiries?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  emailTraining?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  emailCareers?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  emailPrivacy?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Must be real before go-live.
+   */
+  legalLine?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Hidden on the live site until real.
+   */
+  partnerStatus?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Hidden on the live site until real.
+   */
+  partnerDesignations?: {
+    value?:
+      | {
+          title: string;
+          issuer?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Hidden on the live site until real.
+   */
+  reviews?: {
+    value?: {
+      /**
+       * For example "Google".
+       */
+      source?: string | null;
+      rating?: number | null;
+      count?: number | null;
+      asOf?: string | null;
+    };
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Hidden on the live site until real.
+   */
+  socials?: {
+    value?:
+      | {
+          network: string;
+          handle?: string | null;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Hidden on the live site until real.
+   */
+  teamSizeRange?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Hidden on the live site until real.
+   */
+  officeHours?: {
+    value?: string | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Hidden on the live site until real.
+   */
+  milestones?: {
+    value?:
+      | {
+          year: number;
+          title: string;
+          body?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Shown wherever it is used.
+   */
+  geo?: {
+    value?: {
+      lat?: number | null;
+      lng?: number | null;
+    };
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  /**
+   * Shown wherever it is used.
+   */
+  tradingAddress?: {
+    value?:
+      | {
+          line: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Untick once the value above is real.
+     */
+    isSample?: boolean | null;
+  };
+  foundedYear?: number | null;
+  tagline?: string | null;
+  /**
+   * The short line about how you work.
+   */
+  workingLine?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "how-we-work".
+ */
+export interface HowWeWork {
+  id: number;
+  /**
+   * Exactly three steps.
+   */
+  steps?:
+    | {
+        title: string;
+        summary?: string | null;
+        whatHappens?: string | null;
+        whatYouGet?: string | null;
+        howLong?: string | null;
+        whoIsInvolved?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  addOns?:
+    | {
+        title: string;
+        line?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  workingWithUs?:
+    | {
+        title: string;
+        body?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "switches".
+ */
+export interface Switch {
+  id: number;
+  firstLoadScreen?: boolean | null;
+  assistant?: boolean | null;
+  bookingOpen?: boolean | null;
+  /**
+   * Booking closes this many hours before a session starts.
+   */
+  bookingCutoffHours?: number | null;
+  showSalaryDefault?: boolean | null;
+  /**
+   * Staging uses the test inbox.
+   */
+  forms?: {
+    enquiryTo?: string | null;
+    trainingTo?: string | null;
+    careersTo?: string | null;
+    newsletterMode?: ('store' | 'provider') | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-defaults".
+ */
+export interface SeoDefault {
+  id: number;
+  siteName?: string | null;
+  /**
+   * Use %s where the page title goes, for example "%s | TechWise Digital".
+   */
+  titleTemplate?: string | null;
+  defaultDescription?: string | null;
+  shareCard?: {
+    headline?: string | null;
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  utility?:
+    | T
+    | {
+        showPhone?: T;
+        showEmail?: T;
+        notice?:
+          | T
+          | {
+              text?: T;
+              linkLabel?: T;
+              href?: T;
+            };
+        showLinkedIn?: T;
+      };
+  nav?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        megaKind?: T;
+        mega?:
+          | T
+          | {
+              introTitle?: T;
+              introLine?: T;
+              hubLabel?: T;
+              hubHref?: T;
+              featuredMode?: T;
+              featuredTitle?: T;
+              featuredHref?: T;
+              featuredImage?: T;
+              featuredEyebrow?: T;
+              actionLabel?: T;
+              actionHref?: T;
+            };
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  newsletter?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+      };
+  columns?:
+    | T
+    | {
+        title?: T;
+        source?: T;
+        limit?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  legalLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fact-sheet_select".
+ */
+export interface FactSheetSelect<T extends boolean = true> {
+  registeredName?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  companyNumber?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  registeredOffice?:
+    | T
+    | {
+        value?:
+          | T
+          | {
+              line?: T;
+              id?: T;
+            };
+        isSample?: T;
+      };
+  phoneMain?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  phoneTraining?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  emailEnquiries?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  emailTraining?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  emailCareers?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  emailPrivacy?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  legalLine?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  partnerStatus?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  partnerDesignations?:
+    | T
+    | {
+        value?:
+          | T
+          | {
+              title?: T;
+              issuer?: T;
+              id?: T;
+            };
+        isSample?: T;
+      };
+  reviews?:
+    | T
+    | {
+        value?:
+          | T
+          | {
+              source?: T;
+              rating?: T;
+              count?: T;
+              asOf?: T;
+            };
+        isSample?: T;
+      };
+  socials?:
+    | T
+    | {
+        value?:
+          | T
+          | {
+              network?: T;
+              handle?: T;
+              href?: T;
+              id?: T;
+            };
+        isSample?: T;
+      };
+  teamSizeRange?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  officeHours?:
+    | T
+    | {
+        value?: T;
+        isSample?: T;
+      };
+  milestones?:
+    | T
+    | {
+        value?:
+          | T
+          | {
+              year?: T;
+              title?: T;
+              body?: T;
+              id?: T;
+            };
+        isSample?: T;
+      };
+  geo?:
+    | T
+    | {
+        value?:
+          | T
+          | {
+              lat?: T;
+              lng?: T;
+            };
+        isSample?: T;
+      };
+  tradingAddress?:
+    | T
+    | {
+        value?:
+          | T
+          | {
+              line?: T;
+              id?: T;
+            };
+        isSample?: T;
+      };
+  foundedYear?: T;
+  tagline?: T;
+  workingLine?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "how-we-work_select".
+ */
+export interface HowWeWorkSelect<T extends boolean = true> {
+  steps?:
+    | T
+    | {
+        title?: T;
+        summary?: T;
+        whatHappens?: T;
+        whatYouGet?: T;
+        howLong?: T;
+        whoIsInvolved?: T;
+        id?: T;
+      };
+  addOns?:
+    | T
+    | {
+        title?: T;
+        line?: T;
+        id?: T;
+      };
+  workingWithUs?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "switches_select".
+ */
+export interface SwitchesSelect<T extends boolean = true> {
+  firstLoadScreen?: T;
+  assistant?: T;
+  bookingOpen?: T;
+  bookingCutoffHours?: T;
+  showSalaryDefault?: T;
+  forms?:
+    | T
+    | {
+        enquiryTo?: T;
+        trainingTo?: T;
+        careersTo?: T;
+        newsletterMode?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-defaults_select".
+ */
+export interface SeoDefaultsSelect<T extends boolean = true> {
+  siteName?: T;
+  titleTemplate?: T;
+  defaultDescription?: T;
+  shareCard?:
+    | T
+    | {
+        headline?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
