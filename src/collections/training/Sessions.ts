@@ -1,4 +1,10 @@
-import type { CollectionAfterReadHook, CollectionBeforeChangeHook, CollectionConfig, Payload } from 'payload'
+import type {
+  CollectionAfterReadHook,
+  CollectionBeforeChangeHook,
+  CollectionConfig,
+  NumberFieldSingleValidation,
+  Payload,
+} from 'payload'
 
 import { adminOnly, trainingStaff, trainingStaffField } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
@@ -36,6 +42,15 @@ export async function countSeatsTaken(
     req,
   })
   return seatsTaken(docs, new Date())
+}
+
+const validateCapacity: NumberFieldSingleValidation = async (value, { id, operation, req }) => {
+  if (typeof value !== 'number' || value < 1) return 'Capacity must be at least 1.'
+  if (operation === 'update' && id) {
+    const taken = await countSeatsTaken(req.payload, id, req)
+    if (value < taken) return `Capacity can't be lower than the ${taken} seats already taken`
+  }
+  return true
 }
 
 const addVirtualSeatFields: CollectionAfterReadHook = async ({ doc, req }) => {
@@ -138,14 +153,7 @@ export const Sessions: CollectionConfig = {
           type: 'number',
           required: true,
           min: 1,
-          validate: async (value, { id, operation, req }) => {
-            if (typeof value !== 'number' || value < 1) return 'Capacity must be at least 1.'
-            if (operation === 'update' && id) {
-              const taken = await countSeatsTaken(req.payload, id, req)
-              if (value < taken) return `Capacity can't be lower than the ${taken} seats already taken`
-            }
-            return true
-          },
+          validate: validateCapacity,
         },
         {
           name: 'priceOverride',
