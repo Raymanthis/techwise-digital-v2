@@ -1,6 +1,7 @@
 import { displayPath } from '../config'
 import { refMany, refOne, type SeedDoc } from '../core'
 import type { Inputs } from '../inputs'
+import { industryImageRef, serviceImageRef } from './media'
 
 /* Services, platforms and industries. Structure, titles, groups and slugs come from the live-site recon and
    proposed-ia.md; navigation summaries come from the approved style guide. The copy fields (outcome, deliverables,
@@ -260,6 +261,7 @@ export function buildTaxonomy(inputs: Inputs): { services: SeedDoc[]; platforms:
     refs: {
       platforms: refMany('platforms', s.platforms.map((p) => `platform:${p}`)),
       industries: refMany('industries', s.industries.map((i) => `industry:${i}`)),
+      ...(serviceImageRef(s.slug) ? { image: serviceImageRef(s.slug)! } : {}),
     },
   }))
 
@@ -287,6 +289,7 @@ export function buildTaxonomy(inputs: Inputs): { services: SeedDoc[]; platforms:
     refs: {
       services: refMany('services', (servicesByIndustry.get(i.slug) ?? []).map((s) => `service:${s}`)),
       platforms: refMany('platforms', (platformsByIndustry.get(i.slug) ?? []).map((p) => `platform:${p}`)),
+      ...(industryImageRef(i.slug) ? { image: industryImageRef(i.slug)! } : {}),
     },
   }))
 
