@@ -97,6 +97,8 @@ export const Platforms: CollectionConfig = {
     },
     { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true },
     { name: 'faqs', type: 'relationship', relationTo: 'faqs', hasMany: true },
+    { name: 'courses', type: 'relationship', relationTo: 'courses', hasMany: true },
+    { name: 'articles', type: 'relationship', relationTo: 'articles', hasMany: true },
     { name: 'order', type: 'number', admin: { position: 'sidebar' } },
     seoField(),
     provenanceField(),
