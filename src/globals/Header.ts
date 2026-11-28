@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { contentEditors } from '../access/roles'
+import { revalidateGlobalAfterChange } from '../lib/cms/revalidate'
 
 const megaVisible = (_: unknown, siblingData: { megaKind?: string }) =>
   Boolean(siblingData?.megaKind) && siblingData.megaKind !== 'none'
@@ -11,6 +12,7 @@ export const Header: GlobalConfig = {
   admin: { group: 'Site' },
   versions: { max: 50 },
   access: { read: () => true, update: contentEditors },
+  hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {
       name: 'utility',
