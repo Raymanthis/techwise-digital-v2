@@ -1,0 +1,137 @@
+/* Base layer: page defaults, focus, selection, layout helpers and the custom scrollbars (owner rule). */
+
+@layer base {
+  :root { --font-heading-face: var(--font-funnel-display); }
+  [data-type='mona'] { --font-heading-face: var(--font-mona); }
+  html {
+    background: var(--paper-100);
+    color: var(--ink-900);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-text);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+
+  :focus-visible {
+    outline: 2px solid var(--ink-900);
+    outline-offset: 2px;
+  }
+  .surface-ink :focus-visible,
+  .surface-photo :focus-visible {
+    outline-color: var(--accent);
+  }
+
+  /* iOS zooms when a field computes below 16px; never block pinch-zoom instead (skill 6c.3). */
+  @media (max-width: 1023px), (pointer: coarse) {
+    input, select, textarea { font-size: max(16px, 1em); }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--container-max) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section { padding-block: var(--section-y); }
+
+  /* Surfaces set inherited tone variables, so the nearest surface always wins (paper inside a photo hero, ink inside paper). */
+  html, .surface-paper, .surface-white {
+    --tone-muted: var(--ink-500);
+    --tone-mark: var(--ink-900);
+    --tone-line: var(--line);
+  }
+  .surface-ink, .surface-ink-950, .surface-photo {
+    --tone-muted: var(--on-dark-muted);
+    --tone-mark: var(--accent);
+    --tone-line: var(--line-dark);
+  }
+  .surface-paper { background: var(--paper-100); color: var(--ink-900); }
+  .surface-white { background: var(--color-white); color: var(--ink-900); }
+  .surface-ink { background: var(--ink-900); color: var(--on-dark); }
+  .surface-ink-950 { background: var(--ink-950); color: var(--on-dark); }
+
+  .muted { color: var(--tone-muted); }
+
+  .caps {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    font-weight: var(--text-label--font-weight);
+    text-transform: uppercase;
+  }
+  .caps-micro {
+    font-size: var(--text-micro);
+    line-height: var(--text-micro--line-height);
+    letter-spacing: var(--text-micro--letter-spacing);
+    font-weight: var(--text-micro--font-weight);
+    text-transform: uppercase;
+  }
+  .hairline { border-color: var(--tone-line); }
+
+  .prose-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--motion-fast) var(--ease-out), text-decoration-thickness var(--motion-fast) var(--ease-out);
+  }
+  .prose-link:hover { text-decoration-color: var(--accent-ink); text-decoration-thickness: 2px; }
+  .surface-ink .prose-link:hover { text-decoration-color: var(--accent); }
+}
+
+/* ------------------------------------------------------------------------------------------------
+   Scrollbars (owner rule, 2026-11-28). Chromium + Safari use ::-webkit-scrollbar. Firefox gets
+   scrollbar-color only inside @supports, because setting scrollbar-color in Chromium 121+ switches the
+   ::-webkit-scrollbar styling off.
+   Page: a square block thumb inset in a channel. .scroll-thin: 6px for panels. .scroll-none: hidden.
+   ------------------------------------------------------------------------------------------------ */
+html { --sb-track: var(--paper-200); --sb-thumb: var(--ink-600); --sb-thumb-hover: var(--ink-900); --sb-active: var(--accent-ink); }
+.surface-ink, .surface-ink-950, [data-scroll-tone='dark'] {
+  --sb-track: var(--ink-800); --sb-thumb: var(--ink-600); --sb-thumb-hover: var(--accent); --sb-active: var(--accent);
+}
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--sb-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  border: 3px solid var(--sb-track);
+  border-radius: 2px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); }
+::-webkit-scrollbar-thumb:active { background: var(--sb-active); }
+::-webkit-scrollbar-corner { background: var(--sb-track); }
+
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--sb-thumb) 55%, transparent);
+  border: 0;
+  border-radius: 1px;
+  min-height: 32px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover,
+.scroll-thin::-webkit-scrollbar-thumb:active { background: var(--sb-active); }
+
+.scroll-none { scrollbar-width: none; }
+.scroll-none::-webkit-scrollbar { display: none; }
+
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) transparent; }
+}
