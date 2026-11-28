@@ -23,6 +23,8 @@ export type SeedDoc = {
   data: Record<string, unknown>
   /** Relationship fields, by the seed keys of what they point at. */
   refs?: Record<string, Ref>
+  /** Seed as a draft instead of publishing (collections with drafts only). The default is published. */
+  draft?: boolean
   /** A local file to upload (media only). */
   filePath?: string
   /** Anything else that should change the hash, for example a file's checksum. */
@@ -341,7 +343,7 @@ export class Seeder {
 
     const { data, missing } = await this.prepare(seedDoc)
     const seededAt = new Date()
-    if (this.hasDrafts(collection)) data._status = 'published'
+    if (this.hasDrafts(collection)) data._status = seedDoc.draft ? 'draft' : 'published'
     if (!this.usesState(collection)) {
       data.seedKey = seedDoc.key
       data.seededAt = seededAt.toISOString()
@@ -453,7 +455,7 @@ export class Seeder {
           await this.payload.updateGlobal({ slug: item.collection as never, data: data as never, depth: 0, overrideAccess: true })
           if (complete) await this.stateSet(`global:${item.collection}`, item.hash, null, seededAt)
         } else {
-          if (this.hasDrafts(item.collection)) data._status = 'published'
+          if (this.hasDrafts(item.collection)) data._status = item.doc.draft ? 'draft' : 'published'
           if (!this.usesState(item.collection)) {
             data.seedKey = item.doc.key
             data.seededAt = seededAt.toISOString()
