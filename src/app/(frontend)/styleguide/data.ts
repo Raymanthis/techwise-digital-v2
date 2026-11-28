@@ -47,9 +47,9 @@ export const INDUSTRIES = {
 } as const
 
 export const COURSES = [
-  { title: 'Microsoft Power Platform Fundamentals', topic: 'Power Platform', level: 'Beginner' as const, days: '2 days', price: '£495', date: '14 Jan 2027', capacity: 12, booked: 6 },
-  { title: 'AI for Software & Web Development', topic: 'AI', level: 'Intermediate' as const, days: '1 day', price: '£295', date: '28 Jan 2027', capacity: 12, booked: 10 },
-  { title: 'Serverless Computing: Azure App Service', topic: 'Azure', level: 'Advanced' as const, days: '1 day', price: '£295', date: '11 Feb 2027', capacity: 10, booked: 10 },
+  { slug: 'power-platform-fundamentals', title: 'Microsoft Power Platform Fundamentals', topic: 'Power Platform', level: 'Beginner' as const, days: '2 days', price: '£495', date: '14 Jan 2027', capacity: 12, booked: 6 },
+  { slug: 'ai-for-software-web-development', title: 'AI for Software & Web Development', topic: 'AI', level: 'Intermediate' as const, days: '1 day', price: '£295', date: '28 Jan 2027', capacity: 12, booked: 10 },
+  { slug: 'serverless-azure-app-service', title: 'Serverless Computing: Azure App Service', topic: 'Azure', level: 'Advanced' as const, days: '1 day', price: '£295', date: '11 Feb 2027', capacity: 10, booked: 10 },
 ]
 
 const toLinks = (rows: readonly (readonly [string, string])[], base: string) => rows.map(([label, line]) => ({ label, line, href: `${base}/${slug(label)}` }))
@@ -99,10 +99,10 @@ export const HEADER: HeaderData = {
       mega: {
         intro: { title: 'Training', line: 'Live, instructor-led Microsoft and AI courses.', hubLabel: 'All courses', hubHref: '/training' },
         groups: [
-          { title: 'Upcoming', links: COURSES.map((c) => ({ label: c.title, line: `${c.date} · ${c.price} · ${c.capacity - c.booked ? `${c.capacity - c.booked} seats left` : 'Full'}`, href: `/training/${slug(c.title)}` })) },
+          { title: 'Upcoming', links: COURSES.map((c) => ({ label: c.title, line: `${c.date} · ${c.price} · ${c.capacity - c.booked ? `${c.capacity - c.booked} seats left` : 'Full'}`, href: `/training/${c.slug}` })) },
           { title: 'Browse', links: [{ label: 'All courses', href: '/training' }, { label: 'Team and private training', href: '/training/teams' }, { label: 'Training FAQs', href: '/training#faqs' }] },
         ],
-        featured: { image: img('instructor'), alt: 'A trainer presenting to a small group', eyebrow: 'Next session · 14 Jan', title: 'Power Platform Fundamentals', href: '/training/microsoft-power-platform-fundamentals' },
+        featured: { image: img('instructor'), alt: 'A trainer presenting to a small group', eyebrow: 'Next session · 14 Jan', title: 'Power Platform Fundamentals', href: '/training/power-platform-fundamentals' },
         action: { label: 'Enrol now', href: '/training' },
       },
     },

@@ -26,7 +26,7 @@ export function HeroDemo() {
               <ButtonLink href="/services" variant="ghost">Explore services</ButtonLink>
             </div>
           </div>
-          <Link href="/training/microsoft-power-platform-fundamentals" className="lg:col-span-3 lg:col-start-10 group justify-self-end w-full max-w-[240px] border p-1.5" style={{ borderColor: 'color-mix(in srgb, var(--on-dark) 18%, transparent)', background: 'color-mix(in srgb, var(--ink-900) 50%, transparent)', backdropFilter: 'blur(8px)' }}>
+          <Link href="/training/power-platform-fundamentals" className="lg:col-span-3 lg:col-start-10 group justify-self-end w-full max-w-[240px] border p-1.5" style={{ borderColor: 'color-mix(in srgb, var(--on-dark) 18%, transparent)', background: 'color-mix(in srgb, var(--ink-900) 50%, transparent)', backdropFilter: 'blur(8px)' }}>
             <span className="relative block aspect-[16/9] photo">
               <img src={img('instructor')} alt="" />
               <span className="absolute inset-0 z-10 grid place-items-center" aria-hidden>
