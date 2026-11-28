@@ -6,6 +6,7 @@ _local
 .env
 media/
 .next/
+.next-*/
 node_modules/
 test-results/
 playwright-report/
