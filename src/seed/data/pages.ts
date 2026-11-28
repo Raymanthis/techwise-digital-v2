@@ -1,10 +1,11 @@
 import { refOne, token, type SeedDoc } from '../core'
+import { buildHomeLayout } from './home'
 import { mediaKey, pageImageSlot } from './media'
 
 type PageDef = { slug: string; title: string; parent?: string }
 
 /**
- * Page shells: title, path, empty layout, published. Training and Booking exist only as parents, so that the
+ * Page shells: title, path, empty layout, published. The home page also carries its block layout. Training and Booking exist only as parents, so that the
  * team training and confirmation pages get their /training/... paths from the page tree.
  */
 export const PAGE_DEFS: PageDef[] = [
@@ -46,9 +47,12 @@ export function buildPages(): SeedDoc[] {
       data: {
         title: def.title,
         slug: def.slug,
-        layout: [],
+        layout: def.slug === 'home' ? buildHomeLayout() : [],
         ...(slot ? { seo: { image: token('media', mediaKey(slot)) } } : {}),
-        provenance: { origin: 'new', note: 'Page shell. The content is written in a later phase.' },
+        provenance: {
+          origin: 'new',
+          note: def.slug === 'home' ? 'Home page layout, written for the launch site (PRD section 6.1).' : 'Page shell. The content is written in a later phase.',
+        },
       },
       refs: def.parent ? { parent: refOne('pages', `page:${def.parent}`) } : undefined,
     }
