@@ -1017,6 +1017,9 @@ h1 .field-label, h2 .field-label, h3 .field-label, h4 .field-label {
   a { color: $ink-900; font-weight: 550; text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
+.table thead .sort-column__label,
+.table thead th > span,
+.table thead th > div > span { @include caps(10.5px, 0.14em, 650); color: $ink-500; }
 .sort-column__buttons .btn,
 .sort-column__button { border-radius: 2px; }
 
