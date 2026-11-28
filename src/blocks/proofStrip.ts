@@ -4,6 +4,7 @@ export const proofStripBlock: Block = {
   slug: 'proofStrip',
   interfaceName: 'ProofStripBlock',
   fields: [
+    { name: 'eyebrow', type: 'text', admin: { description: 'The small caps label above the heading. Leave empty for none.' } },
     { name: 'heading', type: 'text' },
     {
       name: 'statement',
