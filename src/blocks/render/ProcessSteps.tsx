@@ -2,8 +2,11 @@ import { LifeBuoy, Search, Wrench, type LucideIcon } from 'lucide-react'
 
 import { SectionHead } from '@/components/patterns/SectionHead'
 import { StepsRow } from '@/components/patterns/StepsRow'
-import { siteHowWeWork, sitePage } from '@/lib/view/site'
+import { fill } from '@/lib/view/copy'
+import { siteCopy, siteHowWeWork, sitePage } from '@/lib/view/site'
 import type { ProcessStepsBlock as ProcessStepsData } from '@/payload-types'
+
+import { sectionHeading } from './shared'
 
 /** Discover → build → support: one icon per position (UI, not content). */
 const STEP_ICONS: LucideIcon[] = [Search, Wrench, LifeBuoy]
@@ -14,17 +17,18 @@ const STEP_ICONS: LucideIcon[] = [Search, Wrench, LifeBuoy]
  * link to the How we work page (named by that page's title) takes their place top-right.
  */
 export async function ProcessStepsBlock({ block }: { block: ProcessStepsData }) {
-  const [hww, page] = await Promise.all([siteHowWeWork(), sitePage('/how-we-work')])
+  const [hww, page, copy] = await Promise.all([siteHowWeWork(), sitePage('/how-we-work'), siteCopy()])
   const steps = (hww.steps ?? []).filter((s) => s.title)
   if (!steps.length) return null
 
+  const head = sectionHeading(block)
   const headingId = block.id ? `steps-${block.id}` : undefined
   return (
-    <section className="surface-white" aria-labelledby={block.heading ? headingId : undefined}>
+    <section className="surface-white" aria-labelledby={head ? headingId : undefined}>
       <div className="wrap section" data-reveal>
-        {block.heading && (
+        {head && (
           <SectionHead
-            heading={block.heading}
+            {...head}
             intro={block.intro}
             id={headingId}
             action={page ? { label: page.title, href: '/how-we-work' } : null}
@@ -34,7 +38,7 @@ export async function ProcessStepsBlock({ block }: { block: ProcessStepsData }) 
         <StepsRow
           items={steps.map((s, i) => {
             const Icon = STEP_ICONS[i] ?? Wrench
-            return { key: s.id ?? String(i), icon: <Icon />, label: `Step ${i + 1}`, title: s.title, body: s.summary }
+            return { key: s.id ?? String(i), icon: <Icon />, label: fill(copy.labels?.step, { n: i + 1 }) ?? '', title: s.title, body: s.summary }
           })}
         />
       </div>
