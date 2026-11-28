@@ -39,6 +39,20 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
+  i18n: {
+    translations: {
+      en: {
+        authentication: {
+          backToLogin: 'Back to sign in',
+          forgotPassword: 'Forgot password?',
+          login: 'Sign in',
+          logOut: 'Sign out',
+          logout: 'Sign out',
+          resetPassword: 'Reset password',
+        },
+      },
+    },
+  },
   collections: [Users, Media, ...catalogueCollections, ...trainingCollections, ...companyCollections],
   globals,
   editor: lexicalEditor(),
