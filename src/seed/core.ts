@@ -87,6 +87,11 @@ export class Seeder {
     return c
   }
 
+  /** Counts a write made outside `upsert` (for example the first admin user). */
+  bump(kind: 'created' | 'updated' | 'unchanged'): void {
+    this.counter()[kind]++
+  }
+
   // ---- seed_state table (docs that cannot carry seed fields: media, topics, globals) ----
 
   private get pool(): Pool {
