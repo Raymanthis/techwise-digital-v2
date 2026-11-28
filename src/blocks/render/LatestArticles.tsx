@@ -3,26 +3,31 @@ import { SectionHead } from '@/components/patterns/SectionHead'
 import { listArticles } from '@/lib/cms'
 import { dayMonthYear, isoDate } from '@/lib/view/format'
 import { toImage } from '@/lib/view/image'
-import { siteHeader } from '@/lib/view/site'
+import { fill } from '@/lib/view/copy'
+import { siteCopy, siteHeader } from '@/lib/view/site'
 import type { LatestArticlesBlock as LatestArticlesData } from '@/payload-types'
+
+import { sectionHeading } from './shared'
 
 /**
  * Latest insights (paper): three article cards, newest first, with an "All …" link named after the Insights item
  * in the main menu. No published articles → no section.
  */
 export async function LatestArticlesBlock({ block }: { block: LatestArticlesData }) {
-  const [articles, header] = await Promise.all([listArticles({ limit: block.limit ?? 3 }), siteHeader()])
+  const [articles, header, copy] = await Promise.all([listArticles({ limit: block.limit ?? 3 }), siteHeader(), siteCopy()])
   if (!articles.length) return null
   const navItem = header.nav?.find((n) => n.href === '/insights')
+  const head = sectionHeading(block)
+  const allLabel = navItem ? fill(copy.labels?.allOf, { section: navItem.label.toLowerCase() }) : undefined
   const headingId = block.id ? `articles-${block.id}` : undefined
   return (
-    <section className="surface-paper" aria-labelledby={block.heading ? headingId : undefined}>
+    <section className="surface-paper" aria-labelledby={head ? headingId : undefined}>
       <div className="wrap section" data-reveal>
-        {block.heading && (
+        {head && (
           <SectionHead
-            heading={block.heading}
+            {...head}
             id={headingId}
-            action={navItem ? { label: `All ${navItem.label.toLowerCase()}`, href: navItem.href } : null}
+            action={navItem && allLabel ? { label: allLabel, href: navItem.href } : null}
             className="mb-12 lg:mb-16"
           />
         )}
@@ -35,7 +40,7 @@ export async function LatestArticlesBlock({ block }: { block: LatestArticlesData
                   {dayMonthYear(a.publishedAt)}
                 </time>
               ) : null,
-              a.readingTime ? <span key="r">{`${a.readingTime} min read`}</span> : null,
+              a.readingTime && fill(copy.labels?.readTime, { n: a.readingTime }) ? <span key="r">{fill(copy.labels?.readTime, { n: a.readingTime })}</span> : null,
             ].filter(Boolean)
             return (
               <ArticleCard
