@@ -1,17 +1,12 @@
-import type { Access, FieldAccess } from 'payload'
+import type { Access } from 'payload'
 
-type WithRoles = { roles?: string[] | null } | null | undefined
+import { adminOnly, adminOnlyField, adminOrSelf } from './roles'
 
-export const hasAdminRole = (user: WithRoles): boolean => Boolean(user?.roles?.includes('admin'))
+export * from './roles'
 
-export const isAdmin: Access = ({ req: { user } }) => hasAdminRole(user as WithRoles)
-
-export const isAdminOrSelf: Access = ({ req: { user } }) => {
-  if (!user) return false
-  if (hasAdminRole(user as WithRoles)) return true
-  return { id: { equals: user.id } }
-}
-
-export const isAdminField: FieldAccess = ({ req: { user } }) => hasAdminRole(user as WithRoles)
+// Backwards-compatible aliases.
+export const isAdmin: Access = adminOnly
+export const isAdminOrSelf: Access = adminOrSelf
+export const isAdminField = adminOnlyField
 
 export const isSignedIn: Access = ({ req: { user } }) => Boolean(user)
