@@ -15,6 +15,7 @@ const figuresRead: FieldAccess = ({ req: { user }, doc }) => {
 export const SupportTiers: CollectionConfig = {
   slug: 'support-tiers',
   labels: { singular: 'Support tier', plural: 'Support tiers' },
+  defaultSort: 'order',
   admin: {
     group: 'Catalogue',
     useAsTitle: 'name',
