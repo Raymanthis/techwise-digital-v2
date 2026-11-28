@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, seedMetaFields } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 export const FAQs: CollectionConfig = {
   slug: 'faqs',
@@ -19,6 +20,7 @@ export const FAQs: CollectionConfig = {
     delete: adminOnly,
   },
   versions: { drafts: { autosave: false }, maxPerDoc: 50 },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'question', type: 'text', required: true },
     { name: 'answer', type: 'richText', required: true },
