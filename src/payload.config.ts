@@ -21,6 +21,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 export default buildConfig({
   admin: {
     user: 'users',
+    components: { beforeDashboard: ['/components/admin/SampleDashboard'] },
     meta: { titleSuffix: ' — TechWise Digital' },
     importMap: { baseDir: path.resolve(dirname) },
   },
