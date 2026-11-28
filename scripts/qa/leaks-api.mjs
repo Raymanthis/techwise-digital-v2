@@ -45,12 +45,20 @@ const caseStudies = readJson('sample-records', 'case-studies.json')
 const reviews = readJson('sample-records', 'reviews.json')
 const factSheet = readJson('fact-sheet.json')
 
+// Draft article titles come from the seed data (every seeded article is a draft until the client publishes it).
+const articleSource = fs.readFileSync(path.join(root, 'src', 'seed', 'data', 'articles.ts'), 'utf8')
+const draftTitles = [...articleSource.matchAll(/^\s{4}title: '((?:[^'\\]|\\.)*)',$/gm)].map((m) => m[1].replace(/\\'/g, "'"))
+if (draftTitles.length < 3) {
+  console.error(`qa:leaks:api: expected at least 3 draft article titles in src/seed/data/articles.ts, found ${draftTitles.length}`)
+  process.exit(1)
+}
 const canaries = [
   ...team.map((m) => ({ kind: 'team member', text: m.name })),
   ...testimonials.map((t) => ({ kind: 'testimonial quote', text: t.quote.slice(0, 30) })),
   ...certifications.map((c) => ({ kind: 'certification', text: c.name })),
   ...roles.map((r) => ({ kind: 'role', text: r.title })),
   ...caseStudies.map((c) => ({ kind: 'case study client', text: c.client })),
+  ...draftTitles.map((t) => ({ kind: 'draft article title', text: t })),
 ]
 const reviewCount = reviews[0].count
 const companyNumber = factSheet.companyNumber.value
@@ -64,6 +72,7 @@ const ENDPOINTS = [
   '/api/globals/fact-sheet',
   '/api/sessions?depth=2',
   '/api/articles?depth=2',
+  '/api/articles?depth=0&draft=true',
 ]
 const GRAPHQL = {
   name: 'POST /api/graphql (TeamMembers, Testimonials)',
@@ -220,6 +229,8 @@ function presence(responses) {
   expect('certification', certifications.map((c) => c.name), '/api/certifications?limit=100')
   expect('role', roles.map((r) => r.title), '/api/roles?limit=100')
   expect('case study client', caseStudies.map((c) => c.client), '/api/case-studies?limit=100')
+  expect('draft article title', draftTitles, '/api/articles?depth=2')
+  expect('draft article title', draftTitles, '/api/articles?depth=0&draft=true')
   try {
     const fact = JSON.parse(text('/api/globals/fact-sheet'))
     if (fact.reviews?.value?.count !== reviewCount) missing.push(`review count ${reviewCount} not found in /api/globals/fact-sheet`)
