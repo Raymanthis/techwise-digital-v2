@@ -21,7 +21,13 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_7be396d0766c6c490887ef074dd0ced4 } from '../../../components/admin/AdminIcon'
+import { default as default_27eed1898e8caadb2fd2266b54bb4509 } from '../../../components/admin/AdminLogo'
+import { default as default_b7b41ed2b3a1d48b6eeacbd6cf2077e3 } from '../../../components/admin/LoginHelp'
 import { default as default_1ce6e9fcfcaf2f9ebe65cb0163db40fb } from '../../../components/admin/SampleDashboard'
+import { default as default_7b77c0a8bf5649eadd846d28c5d927eb } from '../../../components/admin/LoginIntro'
+import { default as default_d7dd6c791c113ce8ff240c7282294e70 } from '../../../components/admin/NavBrand'
+import { default as default_d0e26e049178080def55b1ec4b96ab9c } from '../../../components/admin/AuthShell'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -49,6 +55,12 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/components/admin/AdminIcon#default": default_7be396d0766c6c490887ef074dd0ced4,
+  "/components/admin/AdminLogo#default": default_27eed1898e8caadb2fd2266b54bb4509,
+  "/components/admin/LoginHelp#default": default_b7b41ed2b3a1d48b6eeacbd6cf2077e3,
   "/components/admin/SampleDashboard#default": default_1ce6e9fcfcaf2f9ebe65cb0163db40fb,
+  "/components/admin/LoginIntro#default": default_7b77c0a8bf5649eadd846d28c5d927eb,
+  "/components/admin/NavBrand#default": default_d7dd6c791c113ce8ff240c7282294e70,
+  "/components/admin/AuthShell#default": default_d0e26e049178080def55b1ec4b96ab9c,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
