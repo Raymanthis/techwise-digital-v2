@@ -27,6 +27,23 @@ describe('seatsTaken', () => {
     ]
     assert.equal(seatsTaken(bookings, now), 0)
   })
+
+  it('counts a partially-refunded booking for the attendees not refunded', () => {
+    const bookings = [
+      { status: 'partially-refunded', quantity: 4, refunds: [{ attendeeIndex: 1 }, { attendeeIndex: 3 }] },
+      // the same attendee refunded twice counts once
+      { status: 'partially-refunded', quantity: 3, refunds: [{ attendeeIndex: 0 }, { attendeeIndex: 0 }] },
+      { status: 'partially-refunded', quantity: 2 },
+    ]
+    assert.equal(seatsTaken(bookings, now), 2 + 2 + 2)
+  })
+
+  it('counts a fully refunded booking as zero', () => {
+    assert.equal(
+      seatsTaken([{ status: 'refunded', quantity: 3, refunds: [{ attendeeIndex: 0 }] }], now),
+      0,
+    )
+  })
 })
 
 describe('canTransition', () => {
@@ -93,8 +110,17 @@ describe('isBookable', () => {
     assert.equal(isBookable({ ...base, isSample: true }, course, live), false)
     assert.equal(isBookable({ ...base, isSample: true }, course, staging), true)
   })
-  it('lets an isTest sample session through in live', () =>
-    assert.equal(isBookable({ ...base, isSample: true, isTest: true }, course, live), true))
+  it('lets an isTest session with a price override through in live, ignoring isSample and priceIsSample', () =>
+    assert.equal(
+      isBookable({ ...base, isSample: true, isTest: true, priceOverride: 100 }, { priceIsSample: true }, live),
+      true,
+    ))
+  it('is false for an isTest session with no price override in live', () => {
+    assert.equal(isBookable({ ...base, isTest: true }, course, live), false)
+    assert.equal(isBookable({ ...base, isTest: true, priceOverride: null }, course, live), false)
+  })
+  it('does not require a price override for an isTest session in staging', () =>
+    assert.equal(isBookable({ ...base, isTest: true }, course, staging), true))
   it('is false for a sample course price in live, true in staging', () => {
     assert.equal(isBookable(base, { priceIsSample: true }, live), false)
     assert.equal(isBookable(base, { priceIsSample: true }, staging), true)

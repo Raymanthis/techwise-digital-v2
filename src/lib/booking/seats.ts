@@ -12,9 +12,14 @@ export type SeatBooking = {
   quantity?: number | null
   status?: string | null
   holdExpiresAt?: DateLike
+  refunds?: readonly { attendeeIndex?: number | null }[] | null
 }
 
-/** Seats in use: every `paid` booking, plus `held` bookings whose hold has not yet expired. */
+/**
+ * Seats in use: every `paid` booking, `held` bookings whose hold has not yet expired, and
+ * `partially-refunded` bookings for the attendees not refunded (quantity minus the number of
+ * distinct refunded attendeeIndex values). `refunded` bookings count 0.
+ */
 export function seatsTaken(bookings: readonly SeatBooking[], now: Date = new Date()): number {
   const nowMs = now.getTime()
   let total = 0
@@ -22,6 +27,13 @@ export function seatsTaken(bookings: readonly SeatBooking[], now: Date = new Dat
     const quantity = typeof booking.quantity === 'number' ? booking.quantity : 0
     if (booking.status === 'paid') {
       total += quantity
+    } else if (booking.status === 'partially-refunded') {
+      const refunded = new Set(
+        (booking.refunds ?? [])
+          .map((r) => r.attendeeIndex)
+          .filter((i): i is number => typeof i === 'number'),
+      )
+      total += Math.max(0, quantity - refunded.size)
     } else if (booking.status === 'held') {
       const expires = toMs(booking.holdExpiresAt)
       if (expires !== null && expires > nowMs) total += quantity
@@ -48,6 +60,7 @@ export type BookableSession = {
   seatsLeft?: number | null
   isSample?: boolean | null
   isTest?: boolean | null
+  priceOverride?: number | null
 }
 
 export type BookableCourse = { priceIsSample?: boolean | null }
@@ -61,8 +74,8 @@ export type BookableOptions = {
 
 /**
  * False when the session has started, is cancelled, is full, is inside the booking cut-off,
- * is a sample session in live mode (an `isTest` session is exempt), or sits on a course
- * with a sample price in live mode.
+ * is a sample session in live mode, or sits on a course with a sample price in live mode.
+ * An `isTest` session ignores both sample flags in live, but is bookable only with a `priceOverride`.
  */
 export function isBookable(
   session: BookableSession,
@@ -85,8 +98,13 @@ export function isBookable(
   if (startMs - nowMs < cutoffHours * 3_600_000) return false
 
   if (siteMode === 'live') {
-    if (session.isSample && !session.isTest) return false
-    if (course.priceIsSample) return false
+    if (session.isTest) {
+      // A test session ignores sample flags but must carry its own price.
+      if (typeof session.priceOverride !== 'number') return false
+    } else {
+      if (session.isSample) return false
+      if (course.priceIsSample) return false
+    }
   }
   return true
 }
