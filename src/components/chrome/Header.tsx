@@ -32,6 +32,8 @@ export type HeaderData = {
   cta?: { label: string; href: string }
   /** Link and label for the search button. Omitted when the site has no search page. */
   search?: { href: string; label: string }
+  /** Words read out by screen readers, from Site copy. */
+  labels: { home?: string; openMenu?: string; closeMenu?: string; menu?: string }
 }
 
 const tel = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
@@ -169,7 +171,7 @@ export function Header({ data, contained = false, defaultOpen }: { data: HeaderD
 
       <div className="site-bar">
         <div className="wrap flex h-full items-stretch">
-          <Link href="/" className="site-cell flex items-center pr-6" aria-label="TechWise Digital, home">
+          <Link href="/" className="site-cell flex items-center pr-6" aria-label={data.labels.home}>
             <Logo tone="dark" size={30} />
           </Link>
           {data.search && (
@@ -230,7 +232,7 @@ export function Header({ data, contained = false, defaultOpen }: { data: HeaderD
               type="button"
               className="lg:hidden sq-btn"
               style={{ width: 40, height: 40 }}
-              aria-label="Open menu"
+              aria-label={data.labels.openMenu}
               aria-expanded={mobile}
               aria-haspopup="dialog"
               onClick={() => setMobile(true)}
@@ -348,14 +350,14 @@ export function MobileNav({ data, onClose, contained = false }: { data: HeaderDa
       ref={panel}
       role={contained ? undefined : 'dialog'}
       aria-modal={contained ? undefined : true}
-      aria-label="Menu"
+      aria-label={data.labels.menu}
       className={`${contained ? 'relative h-full' : 'fixed inset-0 z-50'} surface-ink flex flex-col`}
     >
       <div className="flex h-16 shrink-0 items-center justify-between px-5 border-b hairline">
-        <Link href="/" aria-label="TechWise Digital, home" onClick={onClose}>
+        <Link href="/" aria-label={data.labels.home} onClick={onClose}>
           <Logo tone="dark" size={28} />
         </Link>
-        <button type="button" data-autofocus className="sq-btn" style={{ width: 40, height: 40 }} aria-label="Close menu" onClick={onClose}>
+        <button type="button" data-autofocus className="sq-btn" style={{ width: 40, height: 40 }} aria-label={data.labels.closeMenu} onClick={onClose}>
           <X />
         </button>
       </div>
