@@ -8,7 +8,7 @@ import { withInverseLinks } from './data/inverse'
 import { buildMedia } from './data/media'
 import { buildPages } from './data/pages'
 import { buildProblems } from './data/problems'
-import { buildSeoDefaults, buildSwitches } from './data/site'
+import { buildSeoDefaults, buildSiteCopy, buildSwitches } from './data/site'
 import { buildTaxonomy } from './data/taxonomy'
 import { buildTopics } from './data/topics'
 import { buildCourses, buildSessions } from './data/training'
@@ -53,6 +53,7 @@ export function buildSteps(inputs: Inputs): Step[] {
     { name: 'facts', run: (s) => s.upsertGlobal('fact-sheet', { key: 'global:fact-sheet', data: buildFactSheet(inputs) }) },
     { name: 'switches', run: (s) => s.upsertGlobal('switches', { key: 'global:switches', data: buildSwitches() }) },
     { name: 'seo', run: (s) => s.upsertGlobal('seo-defaults', { key: 'global:seo-defaults', data: buildSeoDefaults(inputs) }) },
+    { name: 'site-copy', run: (s) => s.upsertGlobal('site-copy', { key: 'global:site-copy', data: buildSiteCopy() }) },
     { name: 'topics', run: (s) => collection(s, 'topics', buildTopics()) },
     {
       name: 'taxonomy',
