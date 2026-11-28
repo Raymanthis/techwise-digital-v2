@@ -3,6 +3,7 @@ import type { Field, FieldAccess, GlobalConfig } from 'payload'
 import { contentEditors, isStaff } from '../access/roles'
 import { FACT_RULES, type FactRule } from '../access/visibility'
 import { isStaging } from '../lib/site-mode'
+import { revalidateGlobalAfterChange } from '../lib/cms/revalidate'
 
 type FactDef = { label: string; value: Field[] }
 
@@ -156,6 +157,7 @@ export const FactSheet: GlobalConfig = {
   admin: { group: 'Site' },
   versions: { max: 50 },
   access: { read: () => true, update: contentEditors },
+  hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     ...Object.keys(FACTS)
       .filter((key) => !plainKeys.has(key))
