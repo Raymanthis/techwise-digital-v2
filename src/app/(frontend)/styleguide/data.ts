@@ -1,6 +1,5 @@
 /* Style guide demo content. Drawn from the PRD's taxonomy; facts are sample values (Ofcom drama-range phone
-   number) until Phase 1's fact sheet. In the real site all of this comes from the CMS. */
-import type { FooterData } from '@/components/chrome/Footer'
+   number). The page's real header and footer come from the CMS; this feeds the in-place demos only. */
 import type { HeaderData } from '@/components/chrome/Header'
 import type { SelectOption } from '@/components/ui/Select'
 
@@ -52,7 +51,8 @@ export const COURSES = [
   { slug: 'serverless-azure-app-service', title: 'Serverless Computing: Azure App Service', topic: 'Azure', level: 'Advanced' as const, days: '1 day', price: '£295', date: '11 Feb 2027', capacity: 10, booked: 10 },
 ]
 
-const toLinks = (rows: readonly (readonly [string, string])[], base: string) => rows.map(([label, line]) => ({ label, line, href: `${base}/${slug(label)}` }))
+const toLinks = (rows: readonly (readonly [string, string])[], base: string) => rows.map(([label, summary]) => ({ label, summary, href: `${base}/${slug(label)}` }))
+const photo = (slot: string, alt: string) => ({ src: img(slot), alt })
 
 export const HEADER: HeaderData = {
   utility: {
@@ -61,15 +61,16 @@ export const HEADER: HeaderData = {
     notice: { text: 'Next course: Power Platform Fundamentals, 14 Jan', linkLabel: 'Enrol', href: '/training/power-platform-fundamentals' },
     linkedin: '#',
   },
+  search: { href: '/search', label: 'Search the site' },
   cta: { label: 'Book a call', href: '/contact#book' },
   nav: [
     {
       label: 'Services',
       href: '/services',
       mega: {
-        intro: { title: 'Services', line: 'What we do: design, build and look after systems that fit how you work.', hubLabel: 'All 12 services', hubHref: '/services' },
-        groups: Object.entries(SERVICES).map(([title, rows]) => ({ title, links: toLinks(rows, '/services') })),
-        featured: { image: img('team-meeting'), alt: 'A team mapping a process on sticky notes', eyebrow: 'How we work', title: 'Three steps, from discovery to support.', href: '/how-we-work' },
+        introTitle: 'Services', introLine: 'What we do: design, build and look after systems that fit how you work.', hubLabel: 'All 12 services', hubHref: '/services',
+        columns: Object.entries(SERVICES).map(([title, rows]) => ({ title, links: toLinks(rows, '/services') })),
+        featured: { image: photo('team-meeting', 'A team mapping a process on sticky notes'), eyebrow: 'How we work', title: 'Three steps, from discovery to support.', href: '/how-we-work' },
         action: { label: 'Book a call', href: '/contact#book' },
       },
     },
@@ -77,9 +78,9 @@ export const HEADER: HeaderData = {
       label: 'Platforms',
       href: '/platforms',
       mega: {
-        intro: { title: 'Platforms', line: 'What we work with: the Microsoft products, explained in business terms.', hubLabel: 'All platforms', hubHref: '/platforms' },
-        groups: Object.entries(PLATFORMS).map(([title, rows]) => ({ title, links: toLinks(rows, '/platforms') })),
-        featured: { image: img('training'), alt: 'A learner on a live online course', eyebrow: 'Insight', title: 'Is your business ready for Copilot? A checklist.', href: '/insights/copilot-readiness-checklist' },
+        introTitle: 'Platforms', introLine: 'What we work with: the Microsoft products, explained in business terms.', hubLabel: 'All platforms', hubHref: '/platforms',
+        columns: Object.entries(PLATFORMS).map(([title, rows]) => ({ title, links: toLinks(rows, '/platforms') })),
+        featured: { image: photo('training', 'A learner on a live online course'), eyebrow: 'Insight', title: 'Is your business ready for Copilot? A checklist.', href: '/insights/copilot-readiness-checklist' },
         action: { label: 'Talk to a Microsoft specialist', href: '/contact' },
       },
     },
@@ -87,9 +88,9 @@ export const HEADER: HeaderData = {
       label: 'Industries',
       href: '/industries',
       mega: {
-        intro: { title: 'Industries', line: 'Ten sectors we know well, in three families.', hubLabel: 'All industries', hubHref: '/industries' },
-        groups: Object.entries(INDUSTRIES).map(([title, names]) => ({ title, links: names.map((n) => ({ label: n, href: `/industries/${slug(n)}` })) })),
-        featured: { image: img('dashboard'), alt: 'A reporting dashboard on a desk monitor', eyebrow: 'Case study', title: 'A Manchester broker cut quote time by a third.', href: '/case-studies' },
+        introTitle: 'Industries', introLine: 'Ten sectors we know well, in three families.', hubLabel: 'All industries', hubHref: '/industries',
+        columns: Object.entries(INDUSTRIES).map(([title, names]) => ({ title, links: names.map((n) => ({ label: n, href: `/industries/${slug(n)}` })) })),
+        featured: { image: photo('dashboard', 'A reporting dashboard on a desk monitor'), eyebrow: 'Case study', title: 'A Manchester broker cut quote time by a third.', href: '/case-studies' },
         action: { label: 'Book a call', href: '/contact#book' },
       },
     },
@@ -97,12 +98,12 @@ export const HEADER: HeaderData = {
       label: 'Training',
       href: '/training',
       mega: {
-        intro: { title: 'Training', line: 'Live, instructor-led Microsoft and AI courses.', hubLabel: 'All courses', hubHref: '/training' },
-        groups: [
-          { title: 'Upcoming', links: COURSES.map((c) => ({ label: c.title, line: `${c.date} · ${c.price} · ${c.capacity - c.booked ? `${c.capacity - c.booked} seats left` : 'Full'}`, href: `/training/${c.slug}` })) },
+        introTitle: 'Training', introLine: 'Live, instructor-led Microsoft and AI courses.', hubLabel: 'All courses', hubHref: '/training',
+        columns: [
+          { title: 'Upcoming', links: COURSES.map((c) => ({ label: c.title, summary: `${c.date} · ${c.price} · ${c.capacity - c.booked ? `${c.capacity - c.booked} seats left` : 'Full'}`, href: `/training/${c.slug}` })) },
           { title: 'Browse', links: [{ label: 'All courses', href: '/training' }, { label: 'Team and private training', href: '/training/teams' }, { label: 'Training FAQs', href: '/training#faqs' }] },
         ],
-        featured: { image: img('instructor'), alt: 'A trainer presenting to a small group', eyebrow: 'Next session · 14 Jan', title: 'Power Platform Fundamentals', href: '/training/power-platform-fundamentals' },
+        featured: { image: photo('instructor', 'A trainer presenting to a small group'), eyebrow: 'Next session · 14 Jan', title: 'Power Platform Fundamentals', href: '/training/power-platform-fundamentals' },
         action: { label: 'Enrol now', href: '/training' },
       },
     },
@@ -110,33 +111,6 @@ export const HEADER: HeaderData = {
     { label: 'Insights', href: '/insights' },
     { label: 'Contact', href: '/contact' },
   ],
-}
-
-export const FOOTER: FooterData = {
-  positioning: 'A Manchester IT services company and Microsoft-focused tech agency. Since 2016.',
-  address: ['First floor, Swan Building', '20 Swan Street', 'Manchester M4 5JW'],
-  phone: HEADER.utility.phone,
-  email: HEADER.utility.email,
-  socials: { linkedin: '#', x: '#', instagram: '#', youtube: '#' },
-  columns: [
-    { title: 'Services', links: Object.values(SERVICES).flat().map(([l]) => ({ label: l, href: `/services/${slug(l)}` })) },
-    {
-      title: 'Platforms',
-      links: ['Microsoft 365', 'Microsoft Copilot', 'Dynamics 365', 'Business Central', 'Power Platform', 'Azure'].map((l) => ({ label: l, href: `/platforms/${slug(l)}` })),
-    },
-    {
-      title: 'Industries',
-      links: ['Finance & Banking', 'Insurance', 'Legal & Professional', 'Manufacturing', 'Healthcare', 'Education'].map((l) => ({ label: l, href: `/industries/${slug(l)}` })),
-    },
-    {
-      title: 'Company',
-      links: ['About', 'How We Work', 'Case studies', 'Careers', 'Insights', 'Training', 'Contact'].map((l) => ({ label: l, href: `/${slug(l)}` })),
-    },
-  ],
-  legal: ['Privacy', 'Cookies', 'Terms', 'Training terms', 'Accessibility', 'Sitemap', 'Manage cookies'].map((l) => ({ label: l, href: `/${slug(l)}` })),
-  legalLine: 'TechWise Digital Ltd. Registered in England and Wales. Registered office: First floor, Swan Building, 20 Swan Street, Manchester M4 5JW.',
-  year: 2026,
-  legalName: 'TechWise Digital Ltd',
 }
 
 export const INTEREST_OPTIONS: SelectOption[] = [
