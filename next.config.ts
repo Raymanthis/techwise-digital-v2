@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // The leak test starts extra servers with their own build folders so they never touch the owner's .next.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   // Self-contained server build for the Docker image.
   output: 'standalone',
   images: {
