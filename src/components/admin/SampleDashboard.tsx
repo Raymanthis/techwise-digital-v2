@@ -20,7 +20,7 @@ const RULE_LABEL: Record<string, string> = {
 }
 
 async function countSamples(payload: Payload, slug: string): Promise<number | null> {
-  // Collections owned by other branches may not exist yet.
+  // Skip any collection that is not registered.
   if (!payload.collections[slug as keyof typeof payload.collections]) return null
   const result = await payload.count({
     collection: slug as never,
@@ -49,6 +49,16 @@ export default async function SampleDashboard({ payload }: ServerProps) {
     sampleFacts = []
   }
 
+  // Plain-English names: each fact group's admin label from the fact sheet config.
+  const factFields = (payload.config.globals.find((g) => g.slug === 'fact-sheet')?.fields ?? []) as {
+    name?: string
+    label?: unknown
+  }[]
+  const factLabel = (key: string): string => {
+    const label = factFields.find((f) => f.name === key)?.label
+    return typeof label === 'string' ? label : key
+  }
+
   return (
     <div className="sample-dashboard" style={{ marginBottom: 'var(--base)' }}>
       <h2>Sample records still to replace</h2>
@@ -71,7 +81,7 @@ export default async function SampleDashboard({ payload }: ServerProps) {
         <ul>
           {sampleFacts.map((key) => (
             <li key={key}>
-              <a href={`${adminRoute}/globals/fact-sheet`}>{key}</a>
+              <a href={`${adminRoute}/globals/fact-sheet`}>{factLabel(key)}</a>
               {' — '}
               {RULE_LABEL[FACT_RULES[key]] ?? RULE_LABEL.default}
             </li>
