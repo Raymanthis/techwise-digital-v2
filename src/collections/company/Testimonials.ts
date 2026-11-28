@@ -28,10 +28,8 @@ export const Testimonials: CollectionConfig = {
       type: 'text',
       admin: { description: 'For example "A Cheshire accountancy firm".' },
     },
-    // TODO (post-merge): replace with a relationship to `industries`.
-    { name: 'sectorSlug', type: 'text', label: 'Sector (slug)' },
-    // TODO (post-merge): replace with a relationship to `services`.
-    { name: 'serviceSlug', type: 'text', label: 'Service (slug)' },
+    { name: 'sector', type: 'relationship', relationTo: 'industries' },
+    { name: 'service', type: 'relationship', relationTo: 'services' },
     {
       name: 'approvedForPublication',
       type: 'checkbox',
