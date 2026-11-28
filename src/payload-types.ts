@@ -136,6 +136,7 @@ export interface Config {
     'how-we-work': HowWeWork;
     switches: Switch;
     'seo-defaults': SeoDefault;
+    'site-copy': SiteCopy;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
@@ -144,6 +145,7 @@ export interface Config {
     'how-we-work': HowWeWorkSelect<false> | HowWeWorkSelect<true>;
     switches: SwitchesSelect<false> | SwitchesSelect<true>;
     'seo-defaults': SeoDefaultsSelect<false> | SeoDefaultsSelect<true>;
+    'site-copy': SiteCopySelect<false> | SiteCopySelect<true>;
   };
   locale: null;
   widgets: {
@@ -1027,6 +1029,10 @@ export interface HeroBlock {
  * via the `definition` "ProofStripBlock".
  */
 export interface ProofStripBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   /**
    * One or two sentences on who you help and how. Shown beside the proof figures.
@@ -1041,11 +1047,24 @@ export interface ProofStripBlock {
  * via the `definition` "FamilyCardsBlock".
  */
 export interface FamilyCardsBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   /**
    * A short line under the heading.
    */
   intro?: string | null;
+  /**
+   * One short line under each card title.
+   */
+  lines?: {
+    consultingDelivery?: string | null;
+    managedServices?: string | null;
+    platforms?: string | null;
+    training?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'familyCards';
@@ -1055,6 +1074,10 @@ export interface FamilyCardsBlock {
  * via the `definition` "ProblemRowsBlock".
  */
 export interface ProblemRowsBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   limit?: number | null;
   id?: string | null;
@@ -1066,6 +1089,10 @@ export interface ProblemRowsBlock {
  * via the `definition` "ServiceAccordionBlock".
  */
 export interface ServiceAccordionBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   services?: (number | Service)[] | null;
   id?: string | null;
@@ -1077,6 +1104,10 @@ export interface ServiceAccordionBlock {
  * via the `definition` "ProcessStepsBlock".
  */
 export interface ProcessStepsBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   intro?: string | null;
   id?: string | null;
@@ -1088,6 +1119,10 @@ export interface ProcessStepsBlock {
  * via the `definition` "PlatformRowBlock".
  */
 export interface PlatformRowBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   id?: string | null;
   blockName?: string | null;
@@ -1098,6 +1133,10 @@ export interface PlatformRowBlock {
  * via the `definition` "IndustryRailBlock".
  */
 export interface IndustryRailBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   id?: string | null;
   blockName?: string | null;
@@ -1108,6 +1147,10 @@ export interface IndustryRailBlock {
  * via the `definition` "ProofBandBlock".
  */
 export interface ProofBandBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   id?: string | null;
   blockName?: string | null;
@@ -1118,6 +1161,10 @@ export interface ProofBandBlock {
  * via the `definition` "UpcomingSessionsBlock".
  */
 export interface UpcomingSessionsBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   limit?: number | null;
   id?: string | null;
@@ -1129,6 +1176,10 @@ export interface UpcomingSessionsBlock {
  * via the `definition` "LatestArticlesBlock".
  */
 export interface LatestArticlesBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   limit?: number | null;
   id?: string | null;
@@ -1140,8 +1191,16 @@ export interface LatestArticlesBlock {
  * via the `definition` "CtaBandBlock".
  */
 export interface CtaBandBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   body?: string | null;
+  /**
+   * The photo behind the band. Without one the band is drawn on paper.
+   */
+  image?: (number | null) | Media;
   primaryCta?: {
     label?: string | null;
     href?: string | null;
@@ -2289,6 +2348,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
  * via the `definition` "ProofStripBlock_select".
  */
 export interface ProofStripBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   statement?: T;
   id?: T;
@@ -2299,8 +2359,17 @@ export interface ProofStripBlockSelect<T extends boolean = true> {
  * via the `definition` "FamilyCardsBlock_select".
  */
 export interface FamilyCardsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   intro?: T;
+  lines?:
+    | T
+    | {
+        consultingDelivery?: T;
+        managedServices?: T;
+        platforms?: T;
+        training?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -2309,6 +2378,7 @@ export interface FamilyCardsBlockSelect<T extends boolean = true> {
  * via the `definition` "ProblemRowsBlock_select".
  */
 export interface ProblemRowsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   limit?: T;
   id?: T;
@@ -2319,6 +2389,7 @@ export interface ProblemRowsBlockSelect<T extends boolean = true> {
  * via the `definition` "ServiceAccordionBlock_select".
  */
 export interface ServiceAccordionBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   services?: T;
   id?: T;
@@ -2329,6 +2400,7 @@ export interface ServiceAccordionBlockSelect<T extends boolean = true> {
  * via the `definition` "ProcessStepsBlock_select".
  */
 export interface ProcessStepsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   intro?: T;
   id?: T;
@@ -2339,6 +2411,7 @@ export interface ProcessStepsBlockSelect<T extends boolean = true> {
  * via the `definition` "PlatformRowBlock_select".
  */
 export interface PlatformRowBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   id?: T;
   blockName?: T;
@@ -2348,6 +2421,7 @@ export interface PlatformRowBlockSelect<T extends boolean = true> {
  * via the `definition` "IndustryRailBlock_select".
  */
 export interface IndustryRailBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   id?: T;
   blockName?: T;
@@ -2357,6 +2431,7 @@ export interface IndustryRailBlockSelect<T extends boolean = true> {
  * via the `definition` "ProofBandBlock_select".
  */
 export interface ProofBandBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   id?: T;
   blockName?: T;
@@ -2366,6 +2441,7 @@ export interface ProofBandBlockSelect<T extends boolean = true> {
  * via the `definition` "UpcomingSessionsBlock_select".
  */
 export interface UpcomingSessionsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   limit?: T;
   id?: T;
@@ -2376,6 +2452,7 @@ export interface UpcomingSessionsBlockSelect<T extends boolean = true> {
  * via the `definition` "LatestArticlesBlock_select".
  */
 export interface LatestArticlesBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   limit?: T;
   id?: T;
@@ -2386,8 +2463,10 @@ export interface LatestArticlesBlockSelect<T extends boolean = true> {
  * via the `definition` "CtaBandBlock_select".
  */
 export interface CtaBandBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   body?: T;
+  image?: T;
   primaryCta?:
     | T
     | {
@@ -3443,6 +3522,129 @@ export interface SeoDefault {
   createdAt?: string | null;
 }
 /**
+ * Words used by the site’s built-in parts: cookies, newsletter, page not found, loaders and labels.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-copy".
+ */
+export interface SiteCopy {
+  id: number;
+  cookieNotice?: {
+    title?: string | null;
+    body?: string | null;
+    accept?: string | null;
+    reject?: string | null;
+    choose?: string | null;
+  };
+  cookiePrefs?: {
+    title?: string | null;
+    necessary?: {
+      title?: string | null;
+      line?: string | null;
+    };
+    analytics?: {
+      title?: string | null;
+      line?: string | null;
+    };
+    media?: {
+      title?: string | null;
+      line?: string | null;
+    };
+    marketing?: {
+      title?: string | null;
+      line?: string | null;
+    };
+    alwaysOn?: string | null;
+    rejectAll?: string | null;
+    save?: string | null;
+    acceptAll?: string | null;
+    close?: string | null;
+  };
+  newsletter?: {
+    emailLabel?: string | null;
+    placeholder?: string | null;
+    button?: string | null;
+    /**
+     * Write {privacy} where the link to the privacy notice goes.
+     */
+    consent?: string | null;
+    privacyLabel?: string | null;
+    privacyHref?: string | null;
+    success?: string | null;
+  };
+  notFound?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    body?: string | null;
+    links?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  loaders?: {
+    skip?: string | null;
+    loading?: string | null;
+  };
+  /**
+   * Words in {braces} are filled in by the site.
+   */
+  labels?: {
+    skipToContent?: string | null;
+    openMenu?: string | null;
+    closeMenu?: string | null;
+    menu?: string | null;
+    homeLink?: string | null;
+    /**
+     * For example: Next course · {date}
+     */
+    nextCourse?: string | null;
+    /**
+     * For example: Since {year}
+     */
+    since?: string | null;
+    /**
+     * {rating}, {count} and {source} are filled in.
+     */
+    reviews?: string | null;
+    /**
+     * For example: Explore {title}
+     */
+    exploreService?: string | null;
+    /**
+     * For example: Step {n}
+     */
+    step?: string | null;
+    caseStudy?: string | null;
+    readCaseStudy?: string | null;
+    nextDate?: string | null;
+    duration?: string | null;
+    /**
+     * For example: {left} of {capacity} seats left
+     */
+    seatsLeft?: string | null;
+    seatsFull?: string | null;
+    vat?: string | null;
+    enrol?: string | null;
+    waitlist?: string | null;
+    registerInterest?: string | null;
+    registerInterestHref?: string | null;
+    registerInterestNote?: string | null;
+    /**
+     * For example: {n} min read
+     */
+    readTime?: string | null;
+    /**
+     * For example: All {section}
+     */
+    allOf?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -3768,6 +3970,117 @@ export interface SeoDefaultsSelect<T extends boolean = true> {
     | {
         headline?: T;
         image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-copy_select".
+ */
+export interface SiteCopySelect<T extends boolean = true> {
+  cookieNotice?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        accept?: T;
+        reject?: T;
+        choose?: T;
+      };
+  cookiePrefs?:
+    | T
+    | {
+        title?: T;
+        necessary?:
+          | T
+          | {
+              title?: T;
+              line?: T;
+            };
+        analytics?:
+          | T
+          | {
+              title?: T;
+              line?: T;
+            };
+        media?:
+          | T
+          | {
+              title?: T;
+              line?: T;
+            };
+        marketing?:
+          | T
+          | {
+              title?: T;
+              line?: T;
+            };
+        alwaysOn?: T;
+        rejectAll?: T;
+        save?: T;
+        acceptAll?: T;
+        close?: T;
+      };
+  newsletter?:
+    | T
+    | {
+        emailLabel?: T;
+        placeholder?: T;
+        button?: T;
+        consent?: T;
+        privacyLabel?: T;
+        privacyHref?: T;
+        success?: T;
+      };
+  notFound?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        body?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  loaders?:
+    | T
+    | {
+        skip?: T;
+        loading?: T;
+      };
+  labels?:
+    | T
+    | {
+        skipToContent?: T;
+        openMenu?: T;
+        closeMenu?: T;
+        menu?: T;
+        homeLink?: T;
+        nextCourse?: T;
+        since?: T;
+        reviews?: T;
+        exploreService?: T;
+        step?: T;
+        caseStudy?: T;
+        readCaseStudy?: T;
+        nextDate?: T;
+        duration?: T;
+        seatsLeft?: T;
+        seatsFull?: T;
+        vat?: T;
+        enrol?: T;
+        waitlist?: T;
+        registerInterest?: T;
+        registerInterestHref?: T;
+        registerInterestNote?: T;
+        readTime?: T;
+        allOf?: T;
       };
   updatedAt?: T;
   createdAt?: T;
