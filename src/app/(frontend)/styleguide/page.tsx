@@ -1,8 +1,5 @@
 import type { Metadata } from 'next'
 
-import { Footer } from '@/components/chrome/Footer'
-
-import { FOOTER } from './data'
 import { SgSection } from './Section'
 import { CookieDemo, LoadersDemo, MapDemo, MegaDemo, MobileNavDemo } from './sections/Chrome'
 import { ButtonsSection, DropdownsSection, FieldsSection, ScrollbarsSection, SmallControlsSection, TabsAccordionSection, TagsSection } from './sections/Controls'
@@ -27,7 +24,7 @@ export default function StyleguidePage() {
     <>
       <HeroDemo />
 
-      <nav aria-label="Style guide contents" className="surface-ink-950 sticky top-0 z-30 border-b hairline">
+      <nav aria-label="Style guide contents" className="surface-ink-950 sticky top-14 z-30 border-b hairline">
         <div className="wrap flex gap-5 overflow-x-auto scroll-none h-11 items-center caps-micro whitespace-nowrap">
           <span className="text-accent">TechWise · Style guide v1</span>
           {INDEX.map(([id, label]) => (
@@ -36,7 +33,7 @@ export default function StyleguidePage() {
         </div>
       </nav>
 
-      <main>
+      <div>
         <LogoSection />
         <ColourSection />
         <TypeSection />
@@ -87,9 +84,8 @@ export default function StyleguidePage() {
         <SgSection id="map" n="21 · Map" title="Office map." lead="OpenStreetMap through Leaflet, greyed and warmed toward paper. No cookies. The pin is the ink square with the accent pixel; zoom uses the square buttons; attribution stays visible.">
           <MapDemo />
         </SgSection>
-      </main>
+      </div>
 
-      <Footer data={FOOTER} />
       <Toolbar />
     </>
   )
