@@ -15,7 +15,7 @@ export const CaseStudies: CollectionConfig = {
   },
   versions: { drafts: { autosave: false }, maxPerDoc: 50 },
   access: {
-    read: publicRead('hiddenUntilReal'),
+    read: publicRead('hiddenUntilReal', { drafts: true }),
     create: contentEditors,
     update: contentEditors,
     delete: adminOnly,
