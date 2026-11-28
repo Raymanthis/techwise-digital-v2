@@ -19,3 +19,13 @@ export async function imageOfLinkedPage(href: string | null | undefined, size: '
   const page = await sitePage(path)
   return toImage(page?.seo?.image as number | Media | null | undefined, size)
 }
+
+/**
+ * How a block's opening reads: eyebrow + heading (the reference's pattern) when there is a heading; the eyebrow
+ * alone set as the heading when there is not (the reference's services band). Null when the block has neither.
+ */
+export function sectionHeading(block: { eyebrow?: string | null; heading?: string | null }): { form: 'title' | 'label'; heading: string; eyebrow?: string } | null {
+  if (block.heading) return { form: 'title', heading: block.heading, ...(block.eyebrow ? { eyebrow: block.eyebrow } : {}) }
+  if (block.eyebrow) return { form: 'label', heading: block.eyebrow }
+  return null
+}
