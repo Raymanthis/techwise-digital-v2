@@ -3,6 +3,7 @@ import type { CollectionConfig, Field } from 'payload'
 import { adminOnly, contentOrTraining } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, sampleFields, seedMetaFields, seoField, slugField } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 const textList = (name: string, label: string, defaultValue?: { text: string }[]): Field => ({
   name,
@@ -27,6 +28,7 @@ export const Courses: CollectionConfig = {
     delete: adminOnly,
   },
   versions: { drafts: { autosave: false }, maxPerDoc: 50 },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField('title'),
