@@ -17,7 +17,10 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off payload migrate:create",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off tsx src/seed/cli.ts",
+    "seed:validate": "tsx src/seed/validate.ts",
+    "seed:fresh": "createdb techwise_seedcheck 2>/dev/null; cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_seedcheck NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off payload migrate:fresh --forceAcceptWarning && cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_seedcheck NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off tsx src/seed/cli.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.92.1",
