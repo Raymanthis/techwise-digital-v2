@@ -15,6 +15,7 @@ const exactlyOneFix: RelationshipFieldSingleValidation = (_value, { data }) => {
 
 export const Problems: CollectionConfig = {
   slug: 'problems',
+  defaultSort: 'order',
   admin: {
     group: 'Catalogue',
     useAsTitle: 'statement',
