@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { slugField } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 export const Topics: CollectionConfig = {
   slug: 'topics',
@@ -18,6 +19,7 @@ export const Topics: CollectionConfig = {
     delete: adminOnly,
   },
   versions: { maxPerDoc: 50 },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField('title'),
