@@ -104,6 +104,18 @@ export const Services: CollectionConfig = {
     { name: 'platforms', type: 'relationship', relationTo: 'platforms', hasMany: true },
     { name: 'industries', type: 'relationship', relationTo: 'industries', hasMany: true },
     { name: 'faqs', type: 'relationship', relationTo: 'faqs', hasMany: true },
+    {
+      name: 'supportTiers',
+      type: 'relationship',
+      relationTo: 'support-tiers',
+      hasMany: true,
+      admin: {
+        description: 'The support tiers offered with this managed service.',
+        condition: (data) => data?.group === 'managed-services',
+      },
+    },
+    { name: 'caseStudies', type: 'relationship', relationTo: 'case-studies', hasMany: true },
+    { name: 'courses', type: 'relationship', relationTo: 'courses', hasMany: true },
     { name: 'order', type: 'number', admin: { position: 'sidebar' } },
     seoField(),
     provenanceField(),
