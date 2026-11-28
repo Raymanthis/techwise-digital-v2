@@ -1,2 +1,7 @@
-/* Design tokens come later. */
 @import 'tailwindcss';
+@import '../../styles/tokens.css';
+@import '../../styles/base.css';
+@import '../../styles/components.css';
+
+/* Type-scale classes built from data on /styleguide. */
+@source inline("text-{display,h1,h2,h3,h4,statement,lead,body,small}");
