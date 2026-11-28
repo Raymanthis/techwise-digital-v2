@@ -37,7 +37,7 @@ export const Articles: CollectionConfig = {
     },
   },
   access: {
-    read: publicRead('default'),
+    read: publicRead('default', { drafts: true }),
     create: contentEditors,
     update: contentEditors,
     delete: adminOnly,
