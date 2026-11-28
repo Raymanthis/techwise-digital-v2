@@ -1,11 +1,12 @@
 import { displayPath } from '../config'
 import { refMany, refOne, type SeedDoc } from '../core'
 import type { Inputs } from '../inputs'
+import { INDUSTRY_SUMMARIES, PLATFORM_OUTCOMES, SERVICE_OUTCOMES } from './copy'
 import { industryImageRef, serviceImageRef } from './media'
 
 /* Services, platforms and industries. Structure, titles, groups and slugs come from the live-site recon and
-   proposed-ia.md; navigation summaries come from the approved style guide. The copy fields (outcome, deliverables,
-   FAQs and so on) are left empty on purpose: Phase 3 writes them. */
+   proposed-ia.md; navigation summaries come from the approved style guide. The one-line copy (outcome, summary) is in copy.ts;
+   deliverables, FAQs and the longer fields are left empty on purpose: Phase 3 writes them. */
 
 type ServiceGroup = 'consulting-delivery' | 'managed-services'
 type Need = 'build-new' | 'improve' | 'keep-running' | 'skill-up'
@@ -253,6 +254,7 @@ export function buildTaxonomy(inputs: Inputs): { services: SeedDoc[]; platforms:
       group: s.group,
       needs: s.needs,
       icon: s.icon,
+      outcome: SERVICE_OUTCOMES[s.slug],
       navSummary: s.navSummary,
       order: index + 1,
       ...(['software-development-integrations', 'web-development-support'].includes(s.slug) ? { technologies: techList } : {}),
@@ -272,6 +274,7 @@ export function buildTaxonomy(inputs: Inputs): { services: SeedDoc[]; platforms:
       slug: p.slug,
       family: p.family,
       icon: p.icon,
+      outcome: PLATFORM_OUTCOMES[p.slug],
       navSummary: p.navSummary,
       order: index + 1,
       ...(p.alsoCovers ? { alsoCovers: p.alsoCovers } : {}),
@@ -285,7 +288,7 @@ export function buildTaxonomy(inputs: Inputs): { services: SeedDoc[]; platforms:
 
   const industries = INDUSTRY_DEFS.map<SeedDoc>((i, index) => ({
     key: `industry:${i.slug}`,
-    data: { title: i.title, slug: i.slug, group: i.group, icon: i.icon, order: index + 1, provenance },
+    data: { title: i.title, slug: i.slug, group: i.group, summary: INDUSTRY_SUMMARIES[i.slug], icon: i.icon, order: index + 1, provenance },
     refs: {
       services: refMany('services', (servicesByIndustry.get(i.slug) ?? []).map((s) => `service:${s}`)),
       platforms: refMany('platforms', (platformsByIndustry.get(i.slug) ?? []).map((p) => `platform:${p}`)),
