@@ -4,11 +4,11 @@ export function Tag({ children, tone = 'neutral', className = '' }: { children: 
   return <span className={`tag ${tone !== 'neutral' ? `tag--${tone}` : ''} ${className}`}>{children}</span>
 }
 
-const LEVELS = { Beginner: 1, Intermediate: 2, Advanced: 3 } as const
+const LEVELS: Record<string, number> = { beginner: 1, intermediate: 2, advanced: 3 }
 
-/** Level tag: one to three small bars before the word. */
-export function LevelTag({ level }: { level: keyof typeof LEVELS }) {
-  const n = LEVELS[level]
+/** Level tag: one to three small bars before the word. `level` is the stored value; `label` the words shown. */
+export function LevelTag({ level, label }: { level: string; label?: string }) {
+  const n = LEVELS[level.toLowerCase()] ?? 0
   return (
     <span className="tag tag--outline">
       <span className="level" aria-hidden>
@@ -16,7 +16,7 @@ export function LevelTag({ level }: { level: keyof typeof LEVELS }) {
           <i key={i} className={i <= n ? 'on' : ''} />
         ))}
       </span>
-      {level}
+      {label ?? level}
     </span>
   )
 }
