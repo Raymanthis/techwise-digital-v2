@@ -7,7 +7,7 @@ import { isBookable } from '../booking/seats'
 import { siteMode } from '../site-mode'
 import { getCms } from './client'
 import { getSwitches } from './globals'
-import { readOptions } from './mode'
+import { publishedOnly, readOptions } from './mode'
 
 /** An upcoming session with its course filled in, the seats left and whether it can be booked right now. */
 export type SessionCard = Omit<Session, 'course' | 'seatsLeft'> & {
@@ -62,6 +62,7 @@ export async function listCaseStudies(opts: { limit?: number } = {}): Promise<Ca
   const payload = await getCms()
   const { docs } = await payload.find({
     collection: 'case-studies',
+    where: publishedOnly(),
     sort: '-createdAt',
     limit: opts.limit ?? 50,
     pagination: false,
@@ -75,6 +76,7 @@ export async function listTestimonials(opts: { limit?: number } = {}): Promise<T
   const payload = await getCms()
   const { docs } = await payload.find({
     collection: 'testimonials',
+    where: publishedOnly(),
     sort: '-createdAt',
     limit: opts.limit ?? 50,
     pagination: false,
@@ -90,7 +92,7 @@ export async function listArticles(opts: { limit?: number; topic?: string } = {}
   const where: Where | undefined = opts.topic ? { 'topic.slug': { equals: opts.topic } } : undefined
   const { docs } = await payload.find({
     collection: 'articles',
-    where,
+    where: publishedOnly(where),
     sort: '-publishedAt',
     limit: opts.limit ?? 50,
     pagination: false,
