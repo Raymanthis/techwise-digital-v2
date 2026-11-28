@@ -3,6 +3,7 @@ import { fileURLToPath } from 'url'
 import type { CollectionConfig } from 'payload'
 
 import { isSignedIn } from '../access'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/cms/revalidate'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -14,6 +15,7 @@ export const Media: CollectionConfig = {
     update: isSignedIn,
     delete: isSignedIn,
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'alt', type: 'text', required: true },
     { name: 'credit', type: 'text' },
