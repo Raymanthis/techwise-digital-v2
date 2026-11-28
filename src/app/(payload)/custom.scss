@@ -426,7 +426,7 @@ $inputs: '.field-type.text:not(.has-many) input, .field-type.email input, .field
     border-color: $ink-900;
     box-shadow: var(--tw-halo);
   }
-  &::placeholder { color: rgba($ink-500, 0.8); }
+  &::placeholder { color: $ink-500; }
   &:disabled { background: $paper-50; color: $ink-500; border-color: $line; }
 }
 .react-select .rs__control--is-focused,
@@ -504,7 +504,7 @@ h1 .field-label, h2 .field-label, h3 .field-label, h4 .field-label {
     color: $ink-900;
 
     &:focus, &:hover { border: 0; box-shadow: none; outline: none; }
-    &::placeholder { color: rgba($ink-500, 0.85); }
+    &::placeholder { color: $ink-500; }
   }
 }
 .search-bar__actions .btn, .search-bar__actions .pill { border-radius: 2px; }
@@ -513,7 +513,7 @@ h1 .field-label, h2 .field-label, h3 .field-label, h4 .field-label {
 .react-select {
   .rs__indicator-separator { display: none; }
   .rs__value-container { padding-inline: 4px; }
-  .rs__placeholder { color: rgba($ink-500, 0.85); }
+  .rs__placeholder { color: $ink-500; }
   .rs__single-value { color: $ink-900; }
   .rs__indicators { gap: 4px; padding-right: 9px; }
 
@@ -803,7 +803,7 @@ h1 .field-label, h2 .field-label, h3 .field-label, h4 .field-label {
   color: $ink-500;
   gap: 10px;
 
-  > span:not([class]) { color: $line-strong; }
+  > span:not([class]) { color: $ink-500; }
   a { color: $ink-500; font-weight: 650; }
   a:hover, a:focus-visible { color: $ink-900; text-decoration: underline; text-underline-offset: 4px; }
   .step-nav__last, .step-nav__last * { color: $ink-900; }
