@@ -4,6 +4,7 @@ import { adminOnly, contentEditors, isStaff } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { isStaging } from '../../lib/site-mode'
 import { provenanceField, sampleFields, seedMetaFields } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 /** Figures are staff-only while sample on the live site; everyone sees them in staging. */
 const figuresRead: FieldAccess = ({ req: { user }, doc }) => {
@@ -28,6 +29,7 @@ export const SupportTiers: CollectionConfig = {
     delete: adminOnly,
   },
   versions: { drafts: { autosave: false }, maxPerDoc: 50 },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'order', type: 'number', defaultValue: 0, index: true },
