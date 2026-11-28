@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, sampleFields, seedMetaFields } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 export const Certifications: CollectionConfig = {
   slug: 'certifications',
@@ -19,6 +20,7 @@ export const Certifications: CollectionConfig = {
     update: contentEditors,
     delete: adminOnly,
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     {
       name: 'kind',
