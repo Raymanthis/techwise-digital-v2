@@ -14,7 +14,7 @@ export const Industries: CollectionConfig = {
     defaultColumns: ['title', 'group', 'order', 'updatedAt'],
   },
   access: {
-    read: publicRead('default'),
+    read: publicRead('default', { drafts: true }),
     create: contentEditors,
     update: contentEditors,
     delete: adminOnly,
