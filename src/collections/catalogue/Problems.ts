@@ -3,6 +3,7 @@ import type { CollectionConfig, RelationshipFieldSingleValidation } from 'payloa
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, seedMetaFields } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 const EXACTLY_ONE = 'Choose either a service or a platform as the fix, not both and not neither.'
 
@@ -28,6 +29,7 @@ export const Problems: CollectionConfig = {
     delete: adminOnly,
   },
   versions: false,
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     {
       name: 'statement',
