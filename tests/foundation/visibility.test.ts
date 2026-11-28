@@ -36,6 +36,40 @@ describe('publicRead', () => {
   })
 })
 
+describe('publicRead with drafts', () => {
+  const editor = { id: 1, roles: ['editor'] }
+  const published = { _status: { equals: 'published' } }
+  const real = { isSample: { equals: false } }
+
+  it('default + drafts: anonymous in live only gets published', () => {
+    process.env.SITE_MODE = 'live'
+    assert.deepEqual(run(publicRead('default', { drafts: true }), null), published)
+  })
+
+  it('hiddenUntilReal + drafts: anonymous in live gets published and real', () => {
+    process.env.SITE_MODE = 'live'
+    assert.deepEqual(run(publicRead('hiddenUntilReal', { drafts: true }), null), { and: [published, real] })
+  })
+
+  it('drafts: anonymous in staging gets true', () => {
+    process.env.SITE_MODE = 'staging'
+    assert.equal(run(publicRead('default', { drafts: true }), null), true)
+    assert.equal(run(publicRead('hiddenUntilReal', { drafts: true }), null), true)
+  })
+
+  it('drafts: staff in live gets true', () => {
+    process.env.SITE_MODE = 'live'
+    assert.equal(run(publicRead('default', { drafts: true }), editor), true)
+    assert.equal(run(publicRead('hiddenUntilReal', { drafts: true }), editor), true)
+  })
+
+  it('drafts false: unchanged behaviour', () => {
+    process.env.SITE_MODE = 'live'
+    assert.equal(run(publicRead('default', { drafts: false }), null), true)
+    assert.deepEqual(run(publicRead('hiddenUntilReal', { drafts: false }), null), real)
+  })
+})
+
 describe('isVisibleSample', () => {
   const kinds = ['hiddenUntilReal', 'figuresHidden', 'notBookable', 'default'] as const
 
