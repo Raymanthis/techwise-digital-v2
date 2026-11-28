@@ -119,6 +119,14 @@ export function Accordion({ items, defaultOpen = 0, size = 'lg', onOpen }: { ite
 /** Services accordion on ink with a photo that swaps per open row (reference section 6). */
 export function AccordionWithMedia({ items, footer }: { items: AccordionItem[]; footer?: ReactNode }) {
   const [i, setI] = useState(0)
+  if (!items.some((it) => it.media)) {
+    return (
+      <div>
+        <AccordionInner items={items} onOpen={setI} />
+        {footer && <div className="mt-10">{footer}</div>}
+      </div>
+    )
+  }
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 items-start">
       <div className="relative aspect-square">
