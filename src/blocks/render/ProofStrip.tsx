@@ -1,14 +1,12 @@
 import { Award, Clock, Star, type LucideIcon } from 'lucide-react'
 
 import { StatementBand } from '@/components/patterns/StatementBand'
-import { siteFacts } from '@/lib/view/site'
+import { fill } from '@/lib/view/copy'
+import { siteCopy, siteFacts } from '@/lib/view/site'
 import type { ProofStripBlock as ProofStripData } from '@/payload-types'
 
-/** "Google reviews" already says "reviews"; any other source gets the word added. */
-const reviewLine = (r: { rating: number; count: number; source: string }) => {
-  const source = r.source.replace(/\s+reviews?$/i, '').trim()
-  return `${r.rating} from ${r.count} ${source} reviews`
-}
+/** The label ends "… reviews", so a source already called "Google reviews" is trimmed to "Google". */
+const reviewSource = (source: string) => source.replace(/\s+reviews?$/i, '').trim()
 
 /**
  * Proof strip (paper): the statement band with up to three proof items from the fact sheet — founded, partner
@@ -16,11 +14,15 @@ const reviewLine = (r: { rating: number; count: number; source: string }) => {
  * band hides rather than stand on one.
  */
 export async function ProofStripBlock({ block }: { block: ProofStripData }) {
-  const facts = await siteFacts()
+  const [facts, copy] = await Promise.all([siteFacts(), siteCopy()])
+  const l = copy.labels ?? {}
   const items: { icon: LucideIcon; text: string }[] = []
-  if (facts.foundedYear) items.push({ icon: Clock, text: `Since ${facts.foundedYear}` })
+  const since = facts.foundedYear ? fill(l.since, { year: facts.foundedYear }) : undefined
+  if (since) items.push({ icon: Clock, text: since })
   if (facts.partnerStatus) items.push({ icon: Award, text: facts.partnerStatus })
-  if (facts.reviews) items.push({ icon: Star, text: reviewLine(facts.reviews) })
+  const reviews = facts.reviews ? fill(l.reviews, { rating: facts.reviews.rating, count: facts.reviews.count, source: reviewSource(facts.reviews.source) }) : undefined
+  if (reviews) items.push({ icon: Star, text: reviews })
   if (items.length < 2) return null
-  return <StatementBand heading={block.heading} statement={block.statement} items={items} id={block.id ? `proof-${block.id}` : undefined} />
+  // The band's eyebrow is its only heading: the eyebrow field, or the heading for blocks saved before it existed.
+  return <StatementBand heading={block.eyebrow || block.heading} statement={block.statement} items={items} id={block.id ? `proof-${block.id}` : undefined} />
 }
