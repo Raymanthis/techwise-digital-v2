@@ -3,6 +3,10 @@
 import type { HeaderData } from '@/components/chrome/Header'
 import type { SelectOption } from '@/components/ui/Select'
 
+/** The seat line under a demo seat meter. */
+export const demoSeatsText = (capacity: number, booked: number) =>
+  capacity - booked <= 0 ? 'Full — join the waitlist' : `${capacity - booked} of ${capacity} seats left`
+
 const IMG = '/images/styleguide'
 export const img = (slot: string) => `${IMG}/${slot}.webp`
 
@@ -62,6 +66,7 @@ export const HEADER: HeaderData = {
     linkedin: '#',
   },
   search: { href: '/search', label: 'Search the site' },
+  labels: { home: 'TechWise Digital, home', openMenu: 'Open menu', closeMenu: 'Close menu', menu: 'Menu' },
   cta: { label: 'Book a call', href: '/contact#book' },
   nav: [
     {
