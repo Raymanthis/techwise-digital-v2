@@ -6,6 +6,7 @@ import { provenanceField, seedMetaFields, seoField, slugField } from '../../fiel
 
 export const Platforms: CollectionConfig = {
   slug: 'platforms',
+  defaultSort: 'order',
   admin: {
     group: 'Catalogue',
     useAsTitle: 'title',
