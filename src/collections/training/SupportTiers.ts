@@ -23,7 +23,7 @@ export const SupportTiers: CollectionConfig = {
     defaultColumns: ['name', 'order', 'recommended', 'priceFrom', 'updatedAt'],
   },
   access: {
-    read: publicRead('default'),
+    read: publicRead('default', { drafts: true }),
     create: contentEditors,
     update: contentEditors,
     delete: adminOnly,
