@@ -9,9 +9,9 @@
   --color-ok-tint: #EAF3E4;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-text: var(--font-text), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading-face), ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
   --text-display: clamp(2.75rem, 1.8214rem + 3.8095vw, 5.25rem);
   --text-display--line-height: 0.98;
   --text-display--letter-spacing: -0.035em;
