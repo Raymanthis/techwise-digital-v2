@@ -5,5 +5,6 @@ export const tiersTableBlock: Block = {
   interfaceName: 'TiersTableBlock',
   fields: [
     { name: 'heading', type: 'text' },
+    { name: 'tiers', type: 'relationship', relationTo: 'support-tiers', hasMany: true },
   ],
 }
