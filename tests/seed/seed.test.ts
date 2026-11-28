@@ -187,6 +187,15 @@ describe('sample record seed data', () => {
     assert.deepEqual(courses.map((c) => c.data.basePrice), [3000, 3000, 149500])
     assert.ok(courses.every((c) => c.data.priceIsSample === true && c.refs?.trainer))
   })
+  it('uses the PRD course slugs while keeping stable seed keys', () => {
+    const courses = buildCourses(inputs)
+    assert.deepEqual(courses.map((c) => c.data.slug), ['ai-for-software-web-development', 'serverless-azure-app-service', 'power-platform-fundamentals'])
+    assert.deepEqual(courses.map((c) => c.key), [
+      'course:ai-for-software-and-web-development',
+      'course:serverless-computing-azure-app-service',
+      'course:microsoft-power-platform-fundamentals',
+    ])
+  })
   it('turns flat and day-by-day outlines into label and items', () => {
     assert.deepEqual(outlineRows([{ segment: 'Welcome' }]), [{ label: 'Welcome', items: [] }])
     assert.deepEqual(outlineRows([{ day: 2, title: 'Power Apps', topics: ['Screens'] }]), [
