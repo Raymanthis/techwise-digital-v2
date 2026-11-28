@@ -39,12 +39,12 @@ before(async () => {
 
   await payload.create({
     collection: 'team-members',
-    data: { name: 'Sample Sam', role: 'Consultant', isSample: true, _status: 'published' },
+    data: { name: 'Sample Sam', role: 'Consultant', isSample: true, _status: 'published' } as never,
     overrideAccess: true,
   })
   await payload.create({
     collection: 'team-members',
-    data: { name: 'Real Rita', role: 'Consultant', isSample: false, _status: 'published' },
+    data: { name: 'Real Rita', role: 'Consultant', isSample: false, _status: 'published' } as never,
     overrideAccess: true,
   })
   await payload.updateGlobal({
@@ -58,7 +58,7 @@ before(async () => {
   for (const type of ['waitlist', 'enquiry'] as const) {
     await payload.create({
       collection: 'form-submissions',
-      data: { type, email: `${type}@example.com` },
+      data: { type, email: `${type}@example.com` } as never,
       overrideAccess: true,
     })
   }
@@ -94,13 +94,13 @@ describe('team-members visibility', () => {
 describe('fact-sheet field-level visibility', () => {
   it('live: anonymous misses a sample reviews fact but keeps phoneMain', async () => {
     setMode('live')
-    const sheet = (await payload.findGlobal({ slug: 'fact-sheet', overrideAccess: false })) as Record<string, unknown>
+    const sheet = (await payload.findGlobal({ slug: 'fact-sheet', overrideAccess: false })) as unknown as Record<string, unknown>
     assert.equal(sheet.reviews, undefined)
     assert.ok(sheet.phoneMain)
   })
   it('staging: anonymous keeps both', async () => {
     setMode('staging')
-    const sheet = (await payload.findGlobal({ slug: 'fact-sheet', overrideAccess: false })) as Record<string, unknown>
+    const sheet = (await payload.findGlobal({ slug: 'fact-sheet', overrideAccess: false })) as unknown as Record<string, unknown>
     assert.ok(sheet.reviews)
     assert.ok(sheet.phoneMain)
   })
