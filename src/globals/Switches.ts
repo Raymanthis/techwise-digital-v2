@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { adminOnly } from '../access/roles'
+import { revalidateGlobalAfterChange } from '../lib/cms/revalidate'
 
 export const Switches: GlobalConfig = {
   slug: 'switches',
@@ -8,6 +9,7 @@ export const Switches: GlobalConfig = {
   admin: { group: 'Site' },
   versions: { max: 50 },
   access: { read: () => true, update: adminOnly },
+  hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     { name: 'firstLoadScreen', type: 'checkbox', defaultValue: true, label: 'Show the first-load screen' },
     { name: 'assistant', type: 'checkbox', defaultValue: false, label: 'Show the website assistant' },
