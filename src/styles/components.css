@@ -192,6 +192,7 @@
     white-space: nowrap;
   }
   .surface-white .tag { background: var(--paper-100); }
+  .surface-white .card .tag:not(.tag--outline, .tag--accent, .tag--ink) { background: var(--paper-200); }
   .tag--ink { background: var(--ink-900); color: var(--on-dark); }
   .tag--accent { background: var(--accent); color: var(--on-accent); }
   .tag--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
@@ -453,7 +454,7 @@
   .card:hover, .card.is-hover { box-shadow: inset 0 0 0 1px var(--ink-900); }
   .card .card-chip { transition: background-color var(--motion-fast), color var(--motion-fast); }
   .card:hover .card-chip, .card.is-hover .card-chip { background: var(--accent); color: var(--on-accent); }
-  .card--ink { background: var(--ink-900); color: var(--on-dark); }
+  .card--ink { background: var(--ink-900); color: var(--on-dark); --tone-muted: var(--on-dark-muted); --tone-line: var(--line-dark); --tone-mark: var(--accent); }
   .card--ink:hover, .card--ink.is-hover { box-shadow: inset 0 0 0 1px var(--accent); }
 
   /* ---------- Tiers table ---------- */
@@ -529,12 +530,167 @@
   .tw-map .leaflet-control-attribution { background: color-mix(in srgb, var(--paper-50) 90%, transparent); font-size: 11px; color: var(--ink-500); padding: 2px 6px; }
   .tw-map .leaflet-control-attribution a { color: var(--ink-900); }
 
+  /* ---------- Site header (fixed) ----------
+     The utility bar scrolls away and the bar shrinks 64 → 56 px. Over a photo hero ([data-hero]) the bar is a
+     translucent band until the hero has scrolled past; everywhere else it is solid ink from the first paint. */
+  :root { --header-h: 64px; }
+  .site-header {
+    --utility-h: 0px;
+    --bar-h: 64px;
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 40;
+    color: var(--on-dark);
+  }
+  .site-header.is-contained { position: relative; }
+  .site-header[data-scrolled] { --bar-h: 56px; }
+  .site-utility { display: none; height: var(--utility-h); overflow: hidden; }
+  .site-bar {
+    height: var(--bar-h);
+    background: var(--ink-900);
+    border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 12%, transparent);
+    transition: height var(--motion-base) var(--ease-out), background-color var(--motion-base) var(--ease-out);
+  }
+  body:has([data-hero]) .site-header:not([data-solid]) .site-bar {
+    background: color-mix(in srgb, var(--ink-900) 45%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .site-cell { border-right: 1px solid color-mix(in srgb, var(--on-dark) 12%, transparent); }
+  .site-mega {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    max-height: calc(100svh - var(--bar-h));
+    overflow-y: auto;
+    border-bottom: 1px solid var(--ink-900);
+  }
+  .header-spacer { height: var(--header-h); }
+  body:has([data-hero]) .header-spacer { display: none; }
+  @media (min-width: 1024px) {
+    :root { --header-h: 100px; }
+    .site-header { --utility-h: 36px; transition: translate var(--motion-base) var(--ease-out); }
+    .site-header[data-scrolled]:not(.is-contained) { translate: 0 calc(-1 * var(--utility-h)); }
+    .site-utility { display: block; }
+  }
+  /* In-page anchors clear the fixed bar. */
+  [id] { scroll-margin-top: calc(56px + 16px); }
+
+  /* Focus lands on the new page's <h1> after a navigation; it is a starting point, not a control. */
+  main h1[tabindex='-1']:focus { outline: none; }
+
+  .skip-link {
+    position: fixed;
+    left: 16px;
+    top: 12px;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: var(--radius-xs);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--text-label);
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    translate: 0 -160%;
+    transition: translate var(--motion-fast) var(--ease-out);
+  }
+  .skip-link:focus-visible { translate: 0 0; outline: 2px solid var(--ink-900); outline-offset: 2px; }
+
+  /* First-load screen on the site: drawn only when the pre-paint script chose to play it, and lifted by CSS at
+     1.9 s even if the page is slow to start. */
+  .first-load.is-site { display: none; }
+  html[data-first-load='play'] .first-load.is-site { display: grid; animation: fl-auto-lift var(--motion-slow) var(--ease-in-out) 1.9s forwards; }
+  @keyframes fl-auto-lift { to { translate: 0 -100%; visibility: hidden; } }
+
+  /* ---------- Hero corner card (next course) ---------- */
+  .hero-corner {
+    display: block;
+    padding: 6px;
+    border: 1px solid color-mix(in srgb, var(--on-dark) 18%, transparent);
+    background: color-mix(in srgb, var(--ink-900) 50%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: border-color var(--motion-fast) var(--ease-out);
+  }
+  .hero-corner:hover, .hero-corner:focus-visible { border-color: color-mix(in srgb, var(--on-dark) 45%, transparent); }
+
+  /* ---------- Problem rows ---------- */
+  .problem-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    row-gap: 10px;
+    align-items: center;
+    padding: 22px 16px;
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+  /* Rules span the column; the row's hover fill bleeds 16 px past them, like the style guide. */
+  .problem-list { border-top: 1px solid var(--tone-line); }
+  .problem-list > li { border-bottom: 1px solid var(--tone-line); }
+  .problem-list > li > .problem-row { margin-inline: -16px; }
+  .problem-row > :first-child { grid-column: 1; }
+  .problem-fix { display: inline-flex; align-items: center; gap: 8px; grid-column: 1; grid-row: 2; }
+  .problem-fix svg { flex: none; }
+  .problem-row .problem-chip { grid-column: 2; grid-row: 1 / span 2; background: var(--paper-200); color: var(--ink-900); }
+  .surface-white .problem-row .problem-chip { background: var(--paper-100); }
+  .problem-row:hover, .problem-row:focus-visible { background: var(--paper-50); }
+  .surface-white .problem-row:hover, .surface-white .problem-row:focus-visible { background: var(--paper-100); }
+  .problem-row:hover .problem-chip, .problem-row:focus-visible .problem-chip { background: var(--ink-900); color: var(--accent); }
+  @media (min-width: 768px) {
+    .problem-row { grid-template-columns: minmax(0, 1fr) 300px auto; column-gap: 32px; padding-block: 26px; }
+    .problem-fix { grid-column: 2; grid-row: 1; }
+    .problem-row .problem-chip { grid-column: 3; grid-row: 1; }
+  }
+
+  /* ---------- Index rows (platforms, industries): tile, name, line, prompt on hover ---------- */
+  .index-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 22px;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 8px;
+    margin-inline: -8px;
+    border-radius: var(--radius-xs);
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+  .index-row .prompt { width: 22px; height: 22px; opacity: 0; transition: opacity var(--motion-fast), background-color var(--motion-fast); }
+  .index-row:hover, .index-row:focus-visible { background: var(--paper-50); }
+  .index-row:hover .prompt, .index-row:focus-visible .prompt { opacity: 1; background: var(--ink-900); color: var(--accent); }
+  .index-tile {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-xs);
+    background: var(--paper-200);
+    color: var(--ink-900);
+    transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
+  }
+  .index-row:hover .index-tile, .index-row:focus-visible .index-tile { background: var(--accent); color: var(--on-accent); }
+  .surface-ink .index-row:hover, .surface-ink .index-row:focus-visible { background: var(--ink-800); }
+  .surface-ink .index-row:hover .prompt, .surface-ink .index-row:focus-visible .prompt { background: var(--accent); color: var(--on-accent); }
+  .surface-ink .index-tile { background: var(--ink-700); color: var(--on-dark); }
+  /* Child products: indented under the parent, joined by a hairline elbow from the parent's tile. */
+  .index-children { position: relative; margin-left: 13px; padding-left: 21px; padding-bottom: 6px; }
+  .index-children::before { content: ''; position: absolute; left: 0; top: -12px; bottom: 34px; width: 1px; background: var(--line-strong); }
+  .index-children > li { position: relative; }
+  .index-children > li::before { content: ''; position: absolute; left: -21px; top: 50%; width: 19px; height: 1px; background: var(--line-strong); }
+  .index-row.is-child { padding-block: 10px; }
+
+  /* ---------- Reveal (one system: 12 px rise + fade, once) ---------- */
+  [data-reveal] { transition: opacity var(--motion-slow) var(--ease-out), translate var(--motion-slow) var(--ease-out); }
+  html[data-motion='on'] [data-reveal]:not([data-shown]) { opacity: 0; translate: 0 12px; }
+
   @media (prefers-reduced-motion: reduce) {
     .prompt > svg { transition: none; }
     :is(a, button, label, [data-prompt-host]):is(:hover, :focus-visible, .is-hover) .prompt > .caret,
     .prompt.is-live > .caret, .is-loading .prompt > .caret { animation: none; opacity: 1; }
     .pix-loader > i { animation: none; opacity: 1; }
-    .eyebrow[data-boot] ::before { animation: none; }
+    .eyebrow[data-boot]::before { animation: none; }
+    .site-header, .site-bar, [data-reveal] { transition: none; }
     .dd-panel, .mega-in { animation: none; }
     .fl-mark path { animation: none; stroke-dashoffset: 0; }
     .fl-caret { animation: none; }
