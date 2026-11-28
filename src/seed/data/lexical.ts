@@ -68,16 +68,17 @@ export function markdownToLexical(markdown: string): Record<string, unknown> {
   return { root: { type: 'root', children, ...base } }
 }
 
+/** The visible text of a node. Text inside a paragraph, heading or list item is joined as written; blocks are separated by a space. */
+function plainText(node: unknown): string {
+  if (!node || typeof node !== 'object') return ''
+  const n = node as { type?: string; text?: unknown; children?: unknown[]; root?: unknown }
+  if (typeof n.text === 'string') return n.text
+  if (n.root) return plainText(n.root)
+  const inlineParent = n.type === 'paragraph' || n.type === 'heading' || n.type === 'listitem' || n.type === 'link'
+  return (n.children ?? []).map(plainText).join(inlineParent ? '' : ' ')
+}
+
 /** Words in the visible text of a Lexical state (link text counts, link addresses do not). */
 export function lexicalWordCount(state: unknown): number {
-  const parts: string[] = []
-  const walk = (node: unknown) => {
-    if (!node || typeof node !== 'object') return
-    const n = node as { text?: unknown; children?: unknown[]; root?: unknown }
-    if (typeof n.text === 'string') parts.push(n.text)
-    n.children?.forEach(walk)
-    if (n.root) walk(n.root)
-  }
-  walk(state)
-  return parts.join(' ').split(/\s+/).filter(Boolean).length
+  return plainText(state).split(/\s+/).filter(Boolean).length
 }
