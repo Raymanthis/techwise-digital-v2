@@ -137,7 +137,8 @@ describe('home page layout', () => {
   it('keeps the written intro lines short', () => {
     const words = (s: string) => s.split(/\s+/).length
     assert.ok(words((layout[1] as { statement: string }).statement) <= 45)
-    assert.ok(words((layout[2] as { intro: string }).intro) <= 25)
+    // What we do: the former intro line is now the heading under the "What we do" eyebrow.
+    assert.ok(words((layout[2] as { heading: string }).heading) <= 25)
     assert.ok(words((layout[5] as { intro: string }).intro) <= 25)
     assert.ok(words((layout[11] as { body: string }).body) <= 25)
   })
