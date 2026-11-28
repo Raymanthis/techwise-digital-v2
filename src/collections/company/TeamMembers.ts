@@ -18,6 +18,7 @@ const validateLinkedIn: TextFieldSingleValidation = (value) => {
 export const TeamMembers: CollectionConfig = {
   slug: 'team-members',
   labels: { singular: 'Team member', plural: 'Team members' },
+  defaultSort: 'order',
   admin: {
     group: 'Company',
     useAsTitle: 'name',
