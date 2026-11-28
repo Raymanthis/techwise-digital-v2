@@ -1,11 +1,13 @@
 import { type Seeder, type Step } from './core'
 import { buildCaseStudies, buildCertifications, buildRoles, buildSupportTiers, buildTeam, buildTestimonials } from './data/company'
+import { buildArticles } from './data/articles'
 import { buildFactSheet } from './data/facts'
 import { buildFooter, buildHeader } from './data/chrome'
 import { buildHowWeWork } from './data/how-we-work'
 import { withInverseLinks } from './data/inverse'
 import { buildMedia } from './data/media'
 import { buildPages } from './data/pages'
+import { buildProblems } from './data/problems'
 import { buildSeoDefaults, buildSwitches } from './data/site'
 import { buildTaxonomy } from './data/taxonomy'
 import { buildTopics } from './data/topics'
@@ -61,6 +63,8 @@ export function buildSteps(inputs: Inputs): Step[] {
         await collection(s, 'industries', industries)
       },
     },
+    { name: 'problems', run: (s) => collection(s, 'problems', buildProblems()) },
+    { name: 'articles', run: (s) => collection(s, 'articles', buildArticles()) },
     { name: 'how-we-work', run: (s) => s.upsertGlobal('how-we-work', { key: 'global:how-we-work', data: buildHowWeWork(inputs) }) },
     { name: 'support-tiers', run: (s) => collection(s, 'support-tiers', buildSupportTiers(inputs)) },
     { name: 'team', run: (s) => collection(s, 'team-members', buildTeam(inputs)) },
