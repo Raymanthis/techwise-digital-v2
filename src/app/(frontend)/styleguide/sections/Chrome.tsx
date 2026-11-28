@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
 
-import { CookieConsent } from '@/components/chrome/CookieConsent'
+import { CookieConsent, type CookieCopy } from '@/components/chrome/CookieConsent'
 import { MegaPanel, MobileNav } from '@/components/chrome/Header'
 import { FirstLoad, NavLoader } from '@/components/chrome/Loaders'
 import { Button } from '@/components/ui/Button'
@@ -39,14 +39,14 @@ export function MobileNavDemo() {
   )
 }
 
-export function LoadersDemo() {
+export function LoadersDemo({ skipLabel, loadingLabel }: { skipLabel?: string; loadingLabel?: string }) {
   const [run, setRun] = useState(0)
   const [nav, setNav] = useState(false)
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="grid gap-3">
         <div className="relative h-[340px] overflow-hidden border hairline">
-          <FirstLoad key={run} inline />
+          <FirstLoad key={run} inline skipLabel={skipLabel} />
         </div>
         <div className="flex items-center justify-between gap-4">
           <p className="text-[14px] muted">First visit only · under 2 s · skippable · CMS switch.</p>
@@ -55,7 +55,7 @@ export function LoadersDemo() {
       </div>
       <div className="grid gap-3">
         <div className="relative h-[340px] overflow-hidden border hairline surface-paper">
-          {nav && <NavLoader inline destination="Business Central" progress={0.68} />}
+          {nav && <NavLoader inline destination="Business Central" label={loadingLabel} progress={0.68} />}
           <div className="p-6 grid gap-3">
             <div className="h-3 w-40 bg-paper-200" />
             <div className="h-8 w-3/4 bg-paper-200" />
@@ -71,11 +71,11 @@ export function LoadersDemo() {
   )
 }
 
-export function CookieDemo() {
+export function CookieDemo({ copy }: { copy: CookieCopy }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2 items-start">
-      <div className="surface-paper p-3 sm:p-6 border hairline grid grid-cols-[minmax(0,1fr)] justify-items-start min-w-0"><CookieConsent inline startWith="banner" /></div>
-      <div className="surface-paper p-3 sm:p-6 border hairline min-w-0"><CookieConsent inline startWith="prefs" /></div>
+      <div className="surface-paper p-3 sm:p-6 border hairline grid grid-cols-[minmax(0,1fr)] justify-items-start min-w-0"><CookieConsent copy={copy} inline startWith="banner" /></div>
+      <div className="surface-paper p-3 sm:p-6 border hairline min-w-0"><CookieConsent copy={copy} inline startWith="prefs" /></div>
     </div>
   )
 }

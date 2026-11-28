@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 
+import { cookieCopy } from '@/lib/view/chrome-copy'
+import { label } from '@/lib/view/copy'
+import { siteCopy } from '@/lib/view/site'
+
 import { SgSection } from './Section'
 import { CookieDemo, LoadersDemo, MapDemo, MegaDemo, MobileNavDemo } from './sections/Chrome'
 import { ButtonsSection, DropdownsSection, FieldsSection, ScrollbarsSection, SmallControlsSection, TabsAccordionSection, TagsSection } from './sections/Controls'
@@ -19,7 +23,8 @@ const INDEX = [
   ['tabs', 'Tabs, accordions'], ['problems', 'Problem rows'], ['cards', 'Cards'], ['rail', 'Rail'], ['training', 'Training'], ['sections', 'Sections'], ['chrome', 'Chrome'], ['motion', 'Motion'], ['map', 'Map'],
 ]
 
-export default function StyleguidePage() {
+export default async function StyleguidePage() {
+  const copy = await siteCopy()
   return (
     <>
       <HeroDemo />
@@ -72,13 +77,13 @@ export default function StyleguidePage() {
             </div>
             <div className="min-w-0">
               <p className="caps-micro muted mb-4">Cookie notice and preferences</p>
-              <CookieDemo />
+              <CookieDemo copy={cookieCopy(copy)} />
             </div>
           </div>
         </SgSection>
 
         <SgSection id="motion" n="20 · Motion" title="First load and preload." tone="white" lead="The W draws stroke by stroke, the accent upstroke last; the name types in behind the caret; the screen lifts. Page changes over ~300 ms get a 2 px accent bar and three squares naming the destination. Reduced motion: no drawing, no blinking.">
-          <LoadersDemo />
+          <LoadersDemo skipLabel={label(copy.loaders?.skip)} loadingLabel={label(copy.loaders?.loading)} />
         </SgSection>
 
         <SgSection id="map" n="21 · Map" title="Office map." lead="OpenStreetMap through Leaflet, greyed and warmed toward paper. No cookies. The pin is the ink square with the accent pixel; zoom uses the square buttons; attribution stays visible.">
