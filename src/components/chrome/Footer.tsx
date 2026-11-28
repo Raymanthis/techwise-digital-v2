@@ -3,11 +3,12 @@ import type { ReactNode } from 'react'
 
 import { Logo } from '@/components/brand/Logo'
 import { ManageCookiesButton } from '@/components/chrome/CookieConsent'
-import { NewsletterForm } from '@/components/chrome/NewsletterForm'
+import { NewsletterForm, type NewsletterCopy } from '@/components/chrome/NewsletterForm'
 import { InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from '@/components/icons/Social'
 
 export type FooterData = {
-  newsletter?: { eyebrow?: string; heading?: string }
+  newsletter?: { eyebrow?: string; heading?: string; form: NewsletterCopy }
+  homeLabel?: string
   positioning?: string
   address?: string[]
   phone?: string
@@ -48,7 +49,7 @@ export function Footer({ data }: { data: FooterData }) {
               <p className="mt-4 text-h3 font-display">{data.newsletter.heading}</p>
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
-              <NewsletterForm />
+              <NewsletterForm copy={data.newsletter.form} />
             </div>
           </div>
         </div>
@@ -56,7 +57,7 @@ export function Footer({ data }: { data: FooterData }) {
 
       <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12">
         <div className="sm:col-span-2 lg:col-span-3 lg:pr-6">
-          <Link href="/" aria-label="TechWise Digital, home" className="inline-block">
+          <Link href="/" aria-label={data.homeLabel} className="inline-block">
             <Logo variant="stacked" tone="dark" size={40} />
           </Link>
           {data.positioning && <p className="mt-6 muted max-w-[34ch]">{data.positioning}</p>}
