@@ -32,6 +32,11 @@
   .surface-photo :focus-visible {
     outline-color: var(--accent);
   }
+  /* A light panel inside a dark one (the mega menu inside the header) goes back to the ink ring. */
+  .surface-photo .surface-paper :focus-visible,
+  .surface-ink .surface-paper :focus-visible {
+    outline-color: var(--ink-900);
+  }
 
   /* iOS zooms when a field computes below 16px; never block pinch-zoom instead (skill 6c.3). */
   @media (max-width: 1023px), (pointer: coarse) {
@@ -74,6 +79,8 @@
     text-transform: uppercase;
   }
   .caps-micro {
+    /* Labels are always the text face, even when the element is a heading (an eyebrow set as the <h2>). */
+    font-family: var(--font-text);
     font-size: var(--text-micro);
     line-height: var(--text-micro--line-height);
     letter-spacing: var(--text-micro--letter-spacing);
