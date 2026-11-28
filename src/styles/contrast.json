@@ -1,0 +1,569 @@
+[
+  {
+    "palette": "volt",
+    "label": "Body text on paper",
+    "fg": "ink-900",
+    "bg": "paper-100",
+    "ratio": 15.25,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Body text on white",
+    "fg": "ink-900",
+    "bg": "white",
+    "ratio": 17.97,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Muted text on paper",
+    "fg": "ink-500",
+    "bg": "paper-100",
+    "ratio": 5.25,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Muted text on shaded paper",
+    "fg": "ink-500",
+    "bg": "paper-200",
+    "ratio": 4.7,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Muted text on white",
+    "fg": "ink-500",
+    "bg": "white",
+    "ratio": 6.18,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Text on ink",
+    "fg": "on-dark",
+    "bg": "ink-900",
+    "ratio": 15.75,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Muted text on ink",
+    "fg": "on-dark-muted",
+    "bg": "ink-900",
+    "ratio": 7.83,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Muted text on ink-800",
+    "fg": "on-dark-muted",
+    "bg": "ink-800",
+    "ratio": 7.06,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Muted text on the utility bar",
+    "fg": "on-dark-muted",
+    "bg": "ink-950",
+    "ratio": 8.46,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Button label on accent",
+    "fg": "on-accent",
+    "bg": "accent",
+    "ratio": 14.84,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Button label on accent (hover)",
+    "fg": "on-accent",
+    "bg": "accent-deep",
+    "ratio": 13.09,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Accent glyphs and figures on ink",
+    "fg": "accent",
+    "bg": "ink-900",
+    "ratio": 14.84,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Accent chevron on an ink-700 chip",
+    "fg": "accent",
+    "bg": "ink-700",
+    "ratio": 11.04,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Accent-ink text on paper",
+    "fg": "accent-ink",
+    "bg": "paper-100",
+    "ratio": 6.16,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Accent-ink text on white",
+    "fg": "accent-ink",
+    "bg": "white",
+    "ratio": 7.26,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Field border on white (non-text)",
+    "fg": "line-strong",
+    "bg": "white",
+    "ratio": 3.68,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Field border on paper (non-text)",
+    "fg": "line-strong",
+    "bg": "paper-100",
+    "ratio": 3.12,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Error text on white",
+    "fg": "alert",
+    "bg": "white",
+    "ratio": 6.57,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Error text on paper",
+    "fg": "alert",
+    "bg": "paper-100",
+    "ratio": 5.58,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Ink focus ring next to accent (non-text)",
+    "fg": "ink-900",
+    "bg": "accent",
+    "ratio": 14.84,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "volt",
+    "label": "Scrollbar thumb on its track (non-text)",
+    "fg": "ink-600",
+    "bg": "paper-200",
+    "ratio": 6.26,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Body text on paper",
+    "fg": "ink-900",
+    "bg": "paper-100",
+    "ratio": 15.61,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Body text on white",
+    "fg": "ink-900",
+    "bg": "white",
+    "ratio": 18.08,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Muted text on paper",
+    "fg": "ink-500",
+    "bg": "paper-100",
+    "ratio": 5.24,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Muted text on shaded paper",
+    "fg": "ink-500",
+    "bg": "paper-200",
+    "ratio": 4.71,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Muted text on white",
+    "fg": "ink-500",
+    "bg": "white",
+    "ratio": 6.08,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Text on ink",
+    "fg": "on-dark",
+    "bg": "ink-900",
+    "ratio": 16.13,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Muted text on ink",
+    "fg": "on-dark-muted",
+    "bg": "ink-900",
+    "ratio": 7.83,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Muted text on ink-800",
+    "fg": "on-dark-muted",
+    "bg": "ink-800",
+    "ratio": 7.09,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Muted text on the utility bar",
+    "fg": "on-dark-muted",
+    "bg": "ink-950",
+    "ratio": 8.34,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Button label on accent",
+    "fg": "on-accent",
+    "bg": "accent",
+    "ratio": 12.7,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Button label on accent (hover)",
+    "fg": "on-accent",
+    "bg": "accent-deep",
+    "ratio": 10.79,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Accent glyphs and figures on ink",
+    "fg": "accent",
+    "bg": "ink-900",
+    "ratio": 12.7,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Accent chevron on an ink-700 chip",
+    "fg": "accent",
+    "bg": "ink-700",
+    "ratio": 9.4,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Accent-ink text on paper",
+    "fg": "accent-ink",
+    "bg": "paper-100",
+    "ratio": 5.87,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Accent-ink text on white",
+    "fg": "accent-ink",
+    "bg": "white",
+    "ratio": 6.8,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Field border on white (non-text)",
+    "fg": "line-strong",
+    "bg": "white",
+    "ratio": 3.58,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Field border on paper (non-text)",
+    "fg": "line-strong",
+    "bg": "paper-100",
+    "ratio": 3.09,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Error text on white",
+    "fg": "alert",
+    "bg": "white",
+    "ratio": 6.57,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Error text on paper",
+    "fg": "alert",
+    "bg": "paper-100",
+    "ratio": 5.67,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Ink focus ring next to accent (non-text)",
+    "fg": "ink-900",
+    "bg": "accent",
+    "ratio": 12.7,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "signal",
+    "label": "Scrollbar thumb on its track (non-text)",
+    "fg": "ink-600",
+    "bg": "paper-200",
+    "ratio": 6.32,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Body text on paper",
+    "fg": "ink-900",
+    "bg": "paper-100",
+    "ratio": 15.85,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Body text on white",
+    "fg": "ink-900",
+    "bg": "white",
+    "ratio": 18.53,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Muted text on paper",
+    "fg": "ink-500",
+    "bg": "paper-100",
+    "ratio": 5.59,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Muted text on shaded paper",
+    "fg": "ink-500",
+    "bg": "paper-200",
+    "ratio": 4.97,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Muted text on white",
+    "fg": "ink-500",
+    "bg": "white",
+    "ratio": 6.54,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Text on ink",
+    "fg": "on-dark",
+    "bg": "ink-900",
+    "ratio": 16.23,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Muted text on ink",
+    "fg": "on-dark-muted",
+    "bg": "ink-900",
+    "ratio": 7.73,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Muted text on ink-800",
+    "fg": "on-dark-muted",
+    "bg": "ink-800",
+    "ratio": 7.12,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Muted text on the utility bar",
+    "fg": "on-dark-muted",
+    "bg": "ink-950",
+    "ratio": 8.22,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Button label on accent",
+    "fg": "on-accent",
+    "bg": "accent",
+    "ratio": 10.7,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Button label on accent (hover)",
+    "fg": "on-accent",
+    "bg": "accent-deep",
+    "ratio": 8.58,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Accent glyphs and figures on ink",
+    "fg": "accent",
+    "bg": "ink-900",
+    "ratio": 10.7,
+    "min": 7,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Accent chevron on an ink-700 chip",
+    "fg": "accent",
+    "bg": "ink-700",
+    "ratio": 8.26,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Accent-ink text on paper",
+    "fg": "accent-ink",
+    "bg": "paper-100",
+    "ratio": 6.36,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Accent-ink text on white",
+    "fg": "accent-ink",
+    "bg": "white",
+    "ratio": 7.44,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Field border on white (non-text)",
+    "fg": "line-strong",
+    "bg": "white",
+    "ratio": 3.6,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Field border on paper (non-text)",
+    "fg": "line-strong",
+    "bg": "paper-100",
+    "ratio": 3.08,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Error text on white",
+    "fg": "alert",
+    "bg": "white",
+    "ratio": 6.57,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Error text on paper",
+    "fg": "alert",
+    "bg": "paper-100",
+    "ratio": 5.62,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Ink focus ring next to accent (non-text)",
+    "fg": "ink-900",
+    "bg": "accent",
+    "ratio": 10.7,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "palette": "iris",
+    "label": "Scrollbar thumb on its track (non-text)",
+    "fg": "ink-600",
+    "bg": "paper-200",
+    "ratio": 6.99,
+    "min": 3,
+    "ok": true
+  }
+]
