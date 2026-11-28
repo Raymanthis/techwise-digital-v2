@@ -10,7 +10,8 @@ export function slugify(input: string): string {
 
 export const validateSlug: TextFieldSingleValidation = (value) => {
   if (typeof value !== 'string' || value.length === 0) return 'Slug is required.'
-  if (/-\d+$/.test(value)) {
+  // One or two digits look like a duplicate suffix ("-2"). Product names such as "microsoft-365" are fine.
+  if (/-\d{1,2}$/.test(value)) {
     return 'Slug cannot end in a number suffix such as "-2". Choose a more descriptive slug.'
   }
   return true
