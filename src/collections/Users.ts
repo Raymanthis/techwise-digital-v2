@@ -1,16 +1,16 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin, isAdminField, isAdminOrSelf } from '../access'
+import { adminOnly, adminOnlyField, adminOrSelf } from '../access/roles'
 
 export const Users: CollectionConfig = {
   slug: 'users',
   admin: { useAsTitle: 'email' },
   auth: true,
   access: {
-    read: isAdminOrSelf,
-    create: isAdmin,
-    update: isAdminOrSelf,
-    delete: isAdmin,
+    read: adminOrSelf,
+    create: adminOnly,
+    update: adminOrSelf,
+    delete: adminOnly,
   },
   fields: [
     { name: 'name', type: 'text' },
@@ -25,7 +25,7 @@ export const Users: CollectionConfig = {
         { label: 'Editor', value: 'editor' },
         { label: 'Training manager', value: 'training-manager' },
       ],
-      access: { create: isAdminField, update: isAdminField },
+      access: { create: adminOnlyField, update: adminOnlyField },
     },
   ],
 }
