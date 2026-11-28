@@ -3,6 +3,8 @@ import { SectionHead } from '@/components/patterns/SectionHead'
 import { LucideIcon } from '@/components/ui/LucideIcon'
 import { listProblems } from '@/lib/cms'
 import { sitePlatforms, siteServices } from '@/lib/view/site'
+
+import { sectionHeading } from './shared'
 import type { ProblemRowsBlock as ProblemRowsData } from '@/payload-types'
 
 /**
@@ -19,11 +21,12 @@ export async function ProblemRowsBlock({ block }: { block: ProblemRowsData }) {
   })
   if (!items.length) return null
 
+  const head = sectionHeading(block)
   const headingId = block.id ? `problems-${block.id}` : undefined
   return (
-    <section className="surface-paper" aria-labelledby={block.heading ? headingId : undefined}>
+    <section className="surface-paper" aria-labelledby={head ? headingId : undefined}>
       <div className="wrap section" data-reveal>
-        {block.heading && <SectionHead heading={block.heading} id={headingId} className="mb-10 lg:mb-14" />}
+        {head && <SectionHead {...head} id={headingId} className="mb-10 lg:mb-14" />}
         <ProblemList items={items} />
       </div>
     </section>
