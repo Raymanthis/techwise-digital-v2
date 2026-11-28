@@ -22,7 +22,7 @@ export const Courses: CollectionConfig = {
     defaultColumns: ['title', 'topic', 'level', 'format', 'basePrice', 'updatedAt'],
   },
   access: {
-    read: publicRead('default'),
+    read: publicRead('default', { drafts: true }),
     create: contentOrTraining,
     update: contentOrTraining,
     delete: adminOnly,
