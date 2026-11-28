@@ -5,13 +5,21 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 
 
 import { Button } from '@/components/ui/Button'
 
-type Category = { key: string; title: string; line: string; locked?: boolean }
-const CATEGORIES: Category[] = [
-  { key: 'necessary', title: 'Strictly necessary', line: 'Keep the site secure, remember your cookie choice and make bookings work. Always on.', locked: true },
-  { key: 'analytics', title: 'Analytics', line: 'Anonymous counts of which pages are read, so we can improve them. Nothing loads until you agree.' },
-  { key: 'media', title: 'Embeds and media', line: 'Videos and the booking calendar from other services, which may set their own cookies.' },
-  { key: 'marketing', title: 'Marketing', line: 'Measures whether our LinkedIn adverts bring people here. Off unless you turn it on.' },
-]
+type Category = { key: string; title: string; line?: string; locked?: boolean }
+
+/** The words for the notice and the settings panel, from Site copy. A missing label leaves its element out. */
+export type CookieCopy = {
+  notice: { title?: string; body?: string; accept?: string; reject?: string; choose?: string }
+  prefs: { title?: string; alwaysOn?: string; rejectAll?: string; save?: string; acceptAll?: string; close?: string; categories: Category[] }
+}
+
+/** The storage keys, in the order shown. Strictly necessary is always on. */
+export const COOKIE_CATEGORIES = [
+  { key: 'necessary', locked: true },
+  { key: 'analytics' },
+  { key: 'media' },
+  { key: 'marketing' },
+] as const
 
 /** Where the choice is kept: one flag per category plus the moment it was made. */
 export const CONSENT_KEY = 'tw-consent'
@@ -21,7 +29,7 @@ const MANAGE_EVENT = 'tw:manage-cookies'
 export const CONSENT_EVENT = 'tw:consent'
 
 type Choice = Record<string, boolean>
-const DEFAULT_CHOICE: Choice = { necessary: true, analytics: false, media: false, marketing: false }
+const DEFAULT_CHOICE: Choice = Object.fromEntries(COOKIE_CATEGORIES.map((c) => [c.key, 'locked' in c]))
 
 function readStored(): Choice | null {
   try {
@@ -29,7 +37,7 @@ function readStored(): Choice | null {
     if (!raw) return null
     const parsed = JSON.parse(raw) as Record<string, unknown>
     if (typeof parsed.at !== 'string') return null
-    return Object.fromEntries(CATEGORIES.map((c) => [c.key, c.locked ? true : parsed[c.key] === true]))
+    return Object.fromEntries(COOKIE_CATEGORIES.map((c) => [c.key, 'locked' in c ? true : parsed[c.key] === true]))
   } catch {
     return null
   }
@@ -48,7 +56,7 @@ export function ManageCookiesButton({ children, className = '' }: { children: Re
  * First-visit notice and the preferences panel. On the site it shows the notice only while no choice is stored,
  * and "Manage cookies" reopens the panel with the stored choice. `inline` renders both in place for the style guide.
  */
-export function CookieConsent({ inline = false, startWith = 'banner' }: { inline?: boolean; startWith?: 'banner' | 'prefs' }) {
+export function CookieConsent({ copy, inline = false, startWith = 'banner' }: { copy: CookieCopy; inline?: boolean; startWith?: 'banner' | 'prefs' }) {
   const [view, setView] = useState<'banner' | 'prefs' | null>(inline ? startWith : null)
   const [choice, setChoice] = useState<Choice>(DEFAULT_CHOICE)
   const [hasStored, setHasStored] = useState(false)
@@ -119,7 +127,8 @@ export function CookieConsent({ inline = false, startWith = 'banner' }: { inline
     }
     setView(inline ? startWith : null)
   }
-  const all = (v: boolean) => Object.fromEntries(CATEGORIES.map((c) => [c.key, c.locked ? true : v]))
+  const all = (v: boolean) => Object.fromEntries(COOKIE_CATEGORIES.map((c) => [c.key, 'locked' in c ? true : v]))
+  const { notice, prefs } = copy
 
   if (!view) return null
 
@@ -131,30 +140,34 @@ export function CookieConsent({ inline = false, startWith = 'banner' }: { inline
             <Cookie />
           </span>
           <div>
-            <p className="font-display text-h4">Cookies, briefly.</p>
-            <p className="mt-2 text-[14px] text-on-dark-muted leading-relaxed">
-              We use a few to run the site. With your OK we’d also count visits to improve our pages. Nothing optional loads until you choose.
-            </p>
+            {notice.title && <p className="font-display text-h4">{notice.title}</p>}
+            {notice.body && <p className="mt-2 text-[14px] text-on-dark-muted leading-relaxed">{notice.body}</p>}
           </div>
         </div>
         <div className="mt-5 grid grid-cols-2 gap-2">
-          <Button variant="ghost" size="sm" bare className="justify-center" onClick={() => save(all(false))}>
-            Reject all
-          </Button>
-          <Button size="sm" bare className="justify-center" onClick={() => save(all(true))}>
-            Accept all
-          </Button>
+          {notice.reject && (
+            <Button variant="ghost" size="sm" bare className="justify-center" onClick={() => save(all(false))}>
+              {notice.reject}
+            </Button>
+          )}
+          {notice.accept && (
+            <Button size="sm" bare className="justify-center" onClick={() => save(all(true))}>
+              {notice.accept}
+            </Button>
+          )}
         </div>
-        <button
-          type="button"
-          className="mt-3 action-link text-on-dark-muted hover:text-on-dark"
-          onClick={() => {
-            returnFocus.current = document.activeElement as HTMLElement | null
-            setView('prefs')
-          }}
-        >
-          <span>Choose cookies</span>
-        </button>
+        {notice.choose && (
+          <button
+            type="button"
+            className="mt-3 action-link text-on-dark-muted hover:text-on-dark"
+            onClick={() => {
+              returnFocus.current = document.activeElement as HTMLElement | null
+              setView('prefs')
+            }}
+          >
+            <span>{notice.choose}</span>
+          </button>
+        )}
       </div>
     )
   }
@@ -164,23 +177,23 @@ export function CookieConsent({ inline = false, startWith = 'banner' }: { inline
       <div ref={panel} role="dialog" aria-modal={inline ? undefined : true} aria-labelledby={`${id}-t`} className="surface-paper w-[min(560px,100%)] max-h-[min(640px,90vh)] flex flex-col rounded-xs border border-ink-900">
         <div className="flex items-center justify-between gap-4 px-6 h-16 border-b hairline">
           <p id={`${id}-t`} className="font-display text-h4">
-            Cookie settings
+            {prefs.title}
           </p>
-          <button type="button" className="sq-btn" aria-label="Close cookie settings" onClick={closePrefs}>
+          <button type="button" className="sq-btn" aria-label={prefs.close} onClick={closePrefs}>
             <X />
           </button>
         </div>
         <div className="overflow-y-auto scroll-thin px-6">
-          {CATEGORIES.map((c) => (
+          {prefs.categories.map((c) => (
             <div key={c.key} className="py-5 border-b hairline last:border-0 flex items-start justify-between gap-6">
               <div>
                 <p id={`${id}-${c.key}`} className="font-medium text-[15px]">
                   {c.title}
                 </p>
-                <p className="field-hint mt-1">{c.line}</p>
+                {c.line && <p className="field-hint mt-1">{c.line}</p>}
               </div>
               {c.locked ? (
-                <span className="tag tag--ink shrink-0">Always on</span>
+                prefs.alwaysOn && <span className="tag tag--ink shrink-0">{prefs.alwaysOn}</span>
               ) : (
                 <button
                   type="button"
@@ -195,15 +208,21 @@ export function CookieConsent({ inline = false, startWith = 'banner' }: { inline
           ))}
         </div>
         <div className="grid grid-cols-3 gap-2 p-4 border-t hairline">
-          <Button variant="outline" size="sm" bare className="justify-center" onClick={() => save(all(false))}>
-            Reject all
-          </Button>
-          <Button variant="ink" size="sm" bare className="justify-center" onClick={() => save(choice)}>
-            Save choices
-          </Button>
-          <Button size="sm" bare className="justify-center" onClick={() => save(all(true))}>
-            Accept all
-          </Button>
+          {prefs.rejectAll && (
+            <Button variant="outline" size="sm" bare className="justify-center" onClick={() => save(all(false))}>
+              {prefs.rejectAll}
+            </Button>
+          )}
+          {prefs.save && (
+            <Button variant="ink" size="sm" bare className="justify-center" onClick={() => save(choice)}>
+              {prefs.save}
+            </Button>
+          )}
+          {prefs.acceptAll && (
+            <Button size="sm" bare className="justify-center" onClick={() => save(all(true))}>
+              {prefs.acceptAll}
+            </Button>
+          )}
         </div>
       </div>
     </div>
