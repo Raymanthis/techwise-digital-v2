@@ -7,6 +7,8 @@ import { OPTIONS } from '@/lib/view/options'
 import { siteMegaMenus, sitePlatforms } from '@/lib/view/site'
 import type { Platform, PlatformRowBlock as PlatformRowData } from '@/payload-types'
 
+import { sectionHeading } from './shared'
+
 const parentId = (p: Platform) => (typeof p.parent === 'object' && p.parent ? p.parent.id : (p.parent ?? null))
 
 function PlatformLink({ platform, child = false }: { platform: Platform; child?: boolean }) {
@@ -43,12 +45,13 @@ export async function PlatformRowBlock({ block }: { block: PlatformRowData }) {
   if (!families.length) return null
 
   const hub = megas.find((m) => m.kind === 'platforms')
+  const head = sectionHeading(block)
   const headingId = block.id ? `platforms-${block.id}` : undefined
   return (
-    <section className="surface-paper" aria-labelledby={block.heading ? headingId : undefined}>
+    <section className="surface-paper" aria-labelledby={head ? headingId : undefined}>
       <div className="wrap section" data-reveal>
-        {block.heading && (
-          <SectionHead heading={block.heading} id={headingId} action={hub ? { label: hub.hubLabel, href: hub.hubHref } : null} className="mb-12 lg:mb-16" />
+        {head && (
+          <SectionHead {...head} id={headingId} action={hub ? { label: hub.hubLabel, href: hub.hubHref } : null} className="mb-12 lg:mb-16" />
         )}
         <div className={`grid gap-x-10 gap-y-12 ${families.length >= 3 ? 'lg:grid-cols-3' : families.length === 2 ? 'md:grid-cols-2' : ''}`}>
           {families.map((f) => (
