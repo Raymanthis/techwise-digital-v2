@@ -1028,6 +1028,10 @@ export interface HeroBlock {
  */
 export interface ProofStripBlock {
   heading?: string | null;
+  /**
+   * One or two sentences on who you help and how. Shown beside the proof figures.
+   */
+  statement?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'proofStrip';
@@ -1038,6 +1042,10 @@ export interface ProofStripBlock {
  */
 export interface FamilyCardsBlock {
   heading?: string | null;
+  /**
+   * A short line under the heading.
+   */
+  intro?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'familyCards';
@@ -2282,6 +2290,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
  */
 export interface ProofStripBlockSelect<T extends boolean = true> {
   heading?: T;
+  statement?: T;
   id?: T;
   blockName?: T;
 }
@@ -2291,6 +2300,7 @@ export interface ProofStripBlockSelect<T extends boolean = true> {
  */
 export interface FamilyCardsBlockSelect<T extends boolean = true> {
   heading?: T;
+  intro?: T;
   id?: T;
   blockName?: T;
 }
