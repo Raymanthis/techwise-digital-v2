@@ -57,14 +57,16 @@ export type CourseCardData = {
   level?: { value: string; label: string }
   date?: { label: string; iso: string }
   duration?: string
-  seats?: { capacity: number; taken: number }
+  seats?: { capacity: number; taken: number; text?: string }
   price?: string
   priceNote?: string
-  cta: Href & { variant: 'primary' | 'outline' }
+  cta?: Href & { variant: 'primary' | 'outline' }
+  /** A short muted line beside the button (e.g. why it is not bookable yet). */
+  note?: string
 }
 
 /** Course card: topic + level tags, title, next date and duration, seat meter, price, one button. */
-export function CourseCard({ course, labels, state }: { course: CourseCardData; labels: { nextDate: string; duration: string }; state?: 'hover' }) {
+export function CourseCard({ course, labels, state }: { course: CourseCardData; labels: { nextDate?: string; duration?: string }; state?: 'hover' }) {
   return (
     <article className={`card p-6 ${state === 'hover' ? 'is-hover' : ''}`}>
       {(course.topic || course.level) && (
@@ -105,7 +107,7 @@ export function CourseCard({ course, labels, state }: { course: CourseCardData; 
       <div className="mt-auto pt-6">
         {(course.seats || course.price) && (
           <div className="pt-5 border-t hairline flex items-end justify-between gap-4">
-            {course.seats ? <Seats capacity={course.seats.capacity} booked={course.seats.taken} /> : <span />}
+            {course.seats ? <Seats capacity={course.seats.capacity} booked={course.seats.taken} text={course.seats.text} /> : <span />}
             {course.price && (
               <p className="text-right leading-none">
                 <span className="text-h3 font-display tabular-nums">{course.price}</span>
@@ -114,11 +116,14 @@ export function CourseCard({ course, labels, state }: { course: CourseCardData; 
             )}
           </div>
         )}
-        <div className="mt-6">
-          <ButtonLink href={course.cta.href} size="sm" variant={course.cta.variant} data-nav-name={course.title}>
-            {course.cta.label}
-          </ButtonLink>
-        </div>
+        {course.cta && (
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <ButtonLink href={course.cta.href} size="sm" variant={course.cta.variant} data-nav-name={course.title}>
+              {course.cta.label}
+            </ButtonLink>
+            {course.note && <p className="text-[13px] muted">{course.note}</p>}
+          </div>
+        )}
       </div>
     </article>
   )
