@@ -21,21 +21,16 @@ export function LevelTag({ level, label }: { level: string; label?: string }) {
   )
 }
 
-/** Seat meter: one square per seat; free seats are outlined. */
-export function Seats({ capacity, booked, showText = true }: { capacity: number; booked: number; showText?: boolean }) {
-  const left = Math.max(0, capacity - booked)
+/** Seat meter: one square per seat; free seats are outlined. `text` is the line under it (e.g. "6 of 12 seats left"). */
+export function Seats({ capacity, booked, text }: { capacity: number; booked: number; text?: string }) {
   return (
     <span className="inline-flex flex-col gap-1.5">
-      <span className="seats" aria-hidden>
+      <span className="seats" aria-hidden={text ? true : undefined}>
         {Array.from({ length: capacity }, (_, i) => (
           <i key={i} className={i >= booked ? 'free' : ''} />
         ))}
       </span>
-      {showText && (
-        <span className="text-[13px] font-medium">
-          {left === 0 ? 'Full — join the waitlist' : `${left} of ${capacity} seats left`}
-        </span>
-      )}
+      {text && <span className="text-[13px] font-medium">{text}</span>}
     </span>
   )
 }
