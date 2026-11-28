@@ -9,6 +9,7 @@ import {
   getMegaMenus,
   getPageByPath,
   getPublicFacts,
+  getSiteCopy,
   getSwitches,
   listIndustries,
   listPlatforms,
@@ -23,6 +24,7 @@ export const siteHeader = cache(getHeader)
 export const siteFooter = cache(getFooter)
 export const siteFacts = cache(getPublicFacts)
 export const siteSwitches = cache(getSwitches)
+export const siteCopy = cache(getSiteCopy)
 export const siteMegaMenus = cache(getMegaMenus)
 export const siteHowWeWork = cache(getHowWeWork)
 export const sitePage = cache(getPageByPath)
