@@ -15,6 +15,16 @@ const TOPICS: Record<string, string> = {
   'Microsoft 365': 'microsoft-365',
 }
 
+/**
+ * The course slugs on the site (PRD section 5 and proposed-ia.md), set explicitly. The seed key keeps using the
+ * slug in courses.json, so existing course docs are updated in place instead of duplicated.
+ */
+export const COURSE_SLUGS: Record<string, string> = {
+  'ai-for-software-and-web-development': 'ai-for-software-web-development',
+  'serverless-computing-azure-app-service': 'serverless-azure-app-service',
+  'microsoft-power-platform-fundamentals': 'power-platform-fundamentals',
+}
+
 type OutlineItem = { segment: string } | { day: number; title: string; topics: string[] }
 
 export function outlineRows(outline: OutlineItem[]): { label: string; items: { text: string }[] }[] {
@@ -30,11 +40,13 @@ export function buildCourses(inputs: Inputs): SeedDoc[] {
   return inputs.courses.map((course) => {
     const live = inputs.taxonomy.courses.find((c) => c.title === course.title)
     if (!live) throw new Error(`Course "${course.title}" has no matching course in taxonomy.json (needed for its summary)`)
+    const slug = COURSE_SLUGS[course.slug]
+    if (!slug) throw new Error(`No site slug set for course "${course.slug}" in COURSE_SLUGS`)
     return {
       key: courseKey(course.slug),
       data: {
         title: course.title,
-        slug: course.slug,
+        slug,
         topic: TOPICS[course.topic],
         level: course.level.toLowerCase(),
         format: 'live-online',
