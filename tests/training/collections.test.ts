@@ -266,6 +266,7 @@ describe('support tiers figures', () => {
         priceFrom: '£500',
         responseTargets: { p1: '1 hour' },
         isSample: true,
+        _status: 'published', // drafts are hidden from anonymous live reads; this test is about figures
       },
     })
     process.env.SITE_MODE = 'live'
