@@ -20,6 +20,7 @@
     "tokens": "node scripts/build-tokens.mjs",
     "redirects": "node scripts/build-redirects.mjs",
     "qa:leaks:api": "node scripts/qa/leaks-api.mjs",
+    "lint:copy": "node scripts/qa/lint-copy.mjs",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off tsx src/seed/cli.ts",
     "seed:validate": "tsx src/seed/validate.ts",
     "seed:fresh": "createdb techwise_seedcheck 2>/dev/null; cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_seedcheck NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off payload migrate:fresh --forceAcceptWarning && cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_seedcheck NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off tsx src/seed/cli.ts"
