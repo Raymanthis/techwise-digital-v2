@@ -19,6 +19,13 @@ const RULE_LABEL: Record<string, string> = {
   default: 'Shown wherever it is used',
 }
 
+/** The short rule tag on each fact row: ink = must be real, outline = hidden until real, plain = shown as entered. */
+const RULE_TAG: Record<string, { text: string; tone?: 'ink' | 'outline' }> = {
+  mustBeReal: { text: 'Must be real', tone: 'ink' },
+  hiddenUntilReal: { text: 'Hidden until real', tone: 'outline' },
+  default: { text: 'Shown as entered' },
+}
+
 async function countSamples(payload: Payload, slug: string): Promise<number | null> {
   // Skip any collection that is not registered.
   if (!payload.collections[slug as keyof typeof payload.collections]) return null
@@ -59,35 +66,68 @@ export default async function SampleDashboard({ payload }: ServerProps) {
     return typeof label === 'string' ? label : key
   }
 
+  const live = rows.filter((r) => r.count !== null)
+
   return (
-    <div className="sample-dashboard" style={{ marginBottom: 'var(--base)' }}>
-      <h2>Sample records still to replace</h2>
-      <p>These were invented for staging. Open each list, then untick “Sample record” once the entry is real.</p>
-      <ul>
-        {rows
-          .filter((r) => r.count !== null)
-          .map((r) => (
-            <li key={r.slug}>
-              <a href={`${adminRoute}/collections/${r.slug}?where[isSample][equals]=true`}>{r.label}</a>
-              {': '}
-              {r.count} still sample
-            </li>
-          ))}
+    <section className="tw-samples" aria-labelledby="tw-samples-title">
+      <header className="tw-samples__head">
+        <p className="tw-eyebrow">Before go-live</p>
+        <h2 className="tw-samples__title" id="tw-samples-title">
+          Sample records still to replace
+        </h2>
+        <p className="tw-samples__lede">
+          These were invented for staging. Open each list, then untick “Sample record” once the entry is real.
+        </p>
+      </header>
+      <ul className="tw-samples__tiles">
+        {live.map((r) => (
+          <li key={r.slug}>
+            <a
+              className={`tw-tile${r.count ? ' is-live' : ''}`}
+              href={`${adminRoute}/collections/${r.slug}?where[isSample][equals]=true`}
+            >
+              <span className="tw-tile__num">{r.count}</span>
+              <span className="tw-tile__meta">
+                <span className="tw-tile__label">{r.label}</span>
+                <span className="tw-tile__hint">{r.count ? 'still sample' : 'all real'}</span>
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
-      <h3>Company facts still sample</h3>
-      {sampleFacts.length === 0 ? (
-        <p>None.</p>
-      ) : (
-        <ul>
-          {sampleFacts.map((key) => (
-            <li key={key}>
-              <a href={`${adminRoute}/globals/fact-sheet`}>{factLabel(key)}</a>
-              {' — '}
-              {RULE_LABEL[FACT_RULES[key]] ?? RULE_LABEL.default}
+      <div className="tw-samples__facts">
+        <div className="tw-samples__facts-head">
+          <h3 className="tw-samples__sub">Company facts still sample</h3>
+          <ul className="tw-samples__legend" aria-label="What each tag means">
+            <li>
+              <span className="tw-tag tw-tag--ink">Must be real</span> before go-live
             </li>
-          ))}
-        </ul>
-      )}
-    </div>
+            <li>
+              <span className="tw-tag tw-tag--outline">Hidden until real</span> on the live site
+            </li>
+          </ul>
+        </div>
+        {sampleFacts.length === 0 ? (
+          <p className="tw-samples__none">None.</p>
+        ) : (
+          <ul className="tw-facts">
+            {sampleFacts.map((key) => {
+              const rule = FACT_RULES[key]
+              const tag = RULE_TAG[rule] ?? RULE_TAG.default
+              return (
+                <li key={key}>
+                  <a href={`${adminRoute}/globals/fact-sheet`}>
+                    <span className="tw-facts__name">{factLabel(key)}</span>
+                    <span className={`tw-tag${tag.tone ? ` tw-tag--${tag.tone}` : ''}`} title={RULE_LABEL[rule] ?? RULE_LABEL.default}>
+                      {tag.text}
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </div>
+    </section>
   )
 }
