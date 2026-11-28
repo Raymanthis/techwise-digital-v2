@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly, contentEditors } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { provenanceField, sampleFields, seedMetaFields, seoField, slugField } from '../../fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '../../lib/cms/revalidate'
 
 export const CaseStudies: CollectionConfig = {
   slug: 'case-studies',
@@ -19,6 +20,7 @@ export const CaseStudies: CollectionConfig = {
     update: contentEditors,
     delete: adminOnly,
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField('title'),
