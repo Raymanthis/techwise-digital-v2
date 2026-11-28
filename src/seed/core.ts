@@ -10,6 +10,12 @@ export type Ref = { collection: string; keys: string[]; many: boolean }
 export const refOne = (collection: string, key: string): Ref => ({ collection, keys: [key], many: false })
 export const refMany = (collection: string, keys: string[]): Ref => ({ collection, keys, many: true })
 
+/** A reference placed inside nested data (an array row, a group). It becomes the target's id when written. */
+export type RefToken = { $ref: string; collection: string }
+export const token = (collection: string, key: string): RefToken => ({ $ref: key, collection })
+const isToken = (value: unknown): value is RefToken =>
+  Boolean(value) && typeof value === 'object' && typeof (value as RefToken).$ref === 'string' && typeof (value as RefToken).collection === 'string'
+
 export type SeedDoc = {
   /** Stable identity: `service:<slug>`, `session:<course>:<iso>` and so on. Stored as `seedKey`. */
   key: string
@@ -33,7 +39,7 @@ type Pool = { query(sql: string, params?: unknown[]): Promise<{ rows: Record<str
 
 type StateRow = { hash: string | null; refId: string | null; seededAt: Date | null }
 
-type Pending = { collection: string; doc: SeedDoc; id: number | string; hash: string; global: boolean; fields: string[] }
+type Pending = { collection: string; doc: SeedDoc; id: number | string; hash: string; global: boolean }
 
 export type Counter = { created: number; updated: number; unchanged: number; edited: number }
 
@@ -206,6 +212,35 @@ export class Seeder {
     return { resolved, missing }
   }
 
+  private async expandTokens(value: unknown, missing: string[], where: string): Promise<unknown> {
+    if (isToken(value)) {
+      const id = await this.resolve(value.collection, value.$ref)
+      if (id === undefined) missing.push(where)
+      return id
+    }
+    if (Array.isArray(value)) {
+      const out: unknown[] = []
+      for (let i = 0; i < value.length; i++) out.push(await this.expandTokens(value[i], missing, `${where}.${i}`))
+      return out
+    }
+    if (value && typeof value === 'object') {
+      const out: Record<string, unknown> = {}
+      for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+        const expanded = await this.expandTokens(v, missing, `${where}.${k}`)
+        if (expanded !== undefined) out[k] = expanded
+      }
+      return out
+    }
+    return value
+  }
+
+  /** The doc's data with every relationship and nested reference turned into ids; `missing` lists what could not be. */
+  private async prepare(doc: SeedDoc): Promise<{ data: Record<string, unknown>; missing: string[] }> {
+    const { resolved, missing } = await this.resolveRefs(doc.refs)
+    const expanded = (await this.expandTokens(doc.data, missing, 'data')) as Record<string, unknown>
+    return { data: { ...expanded, ...resolved }, missing }
+  }
+
   /** Latest time anyone touched the doc, counting saved versions (an unpublished draft counts as an edit). */
   private async lastTouched(collection: string, doc: Doc): Promise<number> {
     let t = doc.updatedAt ? Date.parse(doc.updatedAt) : 0
@@ -299,9 +334,8 @@ export class Seeder {
       return
     }
 
-    const { resolved, missing } = await this.resolveRefs(seedDoc.refs)
+    const { data, missing } = await this.prepare(seedDoc)
     const seededAt = new Date()
-    const data: Record<string, unknown> = { ...seedDoc.data, ...resolved }
     if (this.hasDrafts(collection)) data._status = 'published'
     if (!this.usesState(collection)) {
       data.seedKey = seedDoc.key
@@ -343,7 +377,7 @@ export class Seeder {
 
     if (this.usesState(collection)) await this.stateSet(seedDoc.key, missing.length === 0 ? hash : null, id, new Date())
     if (missing.length > 0) {
-      this.pending.push({ collection, doc: seedDoc, id, hash, global: false, fields: missing })
+      this.pending.push({ collection, doc: seedDoc, id, hash, global: false })
     }
   }
 
@@ -381,8 +415,7 @@ export class Seeder {
       }
     }
 
-    const { resolved, missing } = await this.resolveRefs(seedDoc.refs)
-    const data = { ...seedDoc.data, ...resolved }
+    const { data, missing } = await this.prepare(seedDoc)
     const isCreate = !row
     if (this.options.dryRun) {
       if (isCreate) counter.created++
@@ -394,7 +427,7 @@ export class Seeder {
     if (isCreate) counter.created++
     else counter.updated++
     await this.stateSet(stateKey, missing.length === 0 ? hash : null, null, new Date())
-    if (missing.length > 0) this.pending.push({ collection: slug, doc: seedDoc, id: slug, hash, global: true, fields: missing })
+    if (missing.length > 0) this.pending.push({ collection: slug, doc: seedDoc, id: slug, hash, global: true })
   }
 
   /** Writes relationships whose targets did not exist yet when the doc was first written. */
@@ -404,23 +437,20 @@ export class Seeder {
     this.pending = []
     for (const item of items) {
       this.step = `link ${item.collection}`
-      const refs: Record<string, Ref> = {}
-      for (const field of item.fields) refs[field] = item.doc.refs![field]
-      const { resolved, missing } = await this.resolveRefs(refs)
+      const { data, missing } = await this.prepare(item.doc)
       if (missing.length > 0) {
         this.warn(`${item.collection} "${item.doc.key}": could not link ${missing.join(', ')}; it will be retried on the next run`)
       }
-      if (Object.keys(resolved).length === 0) continue
       const complete = missing.length === 0
       const seededAt = new Date()
       try {
         if (item.global) {
-          await this.payload.updateGlobal({ slug: item.collection as never, data: resolved as never, depth: 0, overrideAccess: true })
+          await this.payload.updateGlobal({ slug: item.collection as never, data: data as never, depth: 0, overrideAccess: true })
           if (complete) await this.stateSet(`global:${item.collection}`, item.hash, null, seededAt)
         } else {
-          const data: Record<string, unknown> = { ...resolved }
           if (this.hasDrafts(item.collection)) data._status = 'published'
           if (!this.usesState(item.collection)) {
+            data.seedKey = item.doc.key
             data.seededAt = seededAt.toISOString()
             if (complete) data.seedHash = item.hash
           }
