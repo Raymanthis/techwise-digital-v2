@@ -5,5 +5,10 @@ export const proofStripBlock: Block = {
   interfaceName: 'ProofStripBlock',
   fields: [
     { name: 'heading', type: 'text' },
+    {
+      name: 'statement',
+      type: 'textarea',
+      admin: { description: 'One or two sentences on who you help and how. Shown beside the proof figures.' },
+    },
   ],
 }
