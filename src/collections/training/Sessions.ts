@@ -1,4 +1,5 @@
 import type {
+  Access,
   CollectionAfterReadHook,
   CollectionBeforeChangeHook,
   CollectionConfig,
@@ -6,7 +7,7 @@ import type {
   Payload,
 } from 'payload'
 
-import { adminOnly, trainingStaff, trainingStaffField } from '../../access/roles'
+import { adminOnly, isStaff, trainingStaff, trainingStaffField } from '../../access/roles'
 import { publicRead } from '../../access/visibility'
 import { sampleFields, seedMetaFields } from '../../fields'
 import { seatsTaken } from '../../lib/booking/seats'
@@ -35,7 +36,7 @@ export async function countSeatsTaken(
 ): Promise<number> {
   const { docs } = await payload.find({
     collection: 'bookings',
-    where: { and: [{ session: { equals: sessionId } }, { status: { in: ['paid', 'held'] } }] },
+    where: { and: [{ session: { equals: sessionId } }, { status: { in: ['paid', 'held', 'partially-refunded'] } }] },
     depth: 0,
     pagination: false,
     overrideAccess: true,
@@ -86,6 +87,16 @@ const setTitle: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) 
   return data
 }
 
+/** Public read, except that anonymous visitors never see `isTest` sessions, in any site mode. */
+const sessionsRead: Access = async (args) => {
+  const base = await publicRead('default')(args)
+  if (isStaff(args.req.user)) return base
+  const notTest = { isTest: { not_equals: true } }
+  if (base === true) return notTest
+  if (base === false) return false
+  return { and: [base, notTest] }
+}
+
 export const Sessions: CollectionConfig = {
   slug: 'sessions',
   labels: { singular: 'Session', plural: 'Sessions' },
@@ -95,7 +106,7 @@ export const Sessions: CollectionConfig = {
     defaultColumns: ['title', 'startsAt', 'capacity', 'seatsLeft', 'status'],
   },
   access: {
-    read: publicRead('default'),
+    read: sessionsRead,
     create: trainingStaff,
     update: trainingStaff,
     delete: adminOnly,

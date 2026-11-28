@@ -151,6 +151,31 @@ describe('sessions', () => {
     const staffBody = (await staff.json()) as Record<string, unknown>
     assert.equal(staffBody.joiningLink, 'https://example.com/join/secret')
   })
+
+  it('hides isTest sessions from anonymous reads in every mode, but not from staff', async () => {
+    const test = await payload.create({
+      collection: 'sessions',
+      data: {
+        course: courseId,
+        startsAt: future(40),
+        endsAt: future(40.1),
+        capacity: 5,
+        isTest: true,
+        priceOverride: 100,
+      } as never,
+    })
+    for (const mode of ['staging', 'live']) {
+      process.env.SITE_MODE = mode
+      const anon = await rest(`/sessions/${test.id}`)
+      assert.equal(anon.status, 404, `anonymous byID in ${mode}`)
+      const list = (await (await rest('/sessions?limit=100')).json()) as { docs: { id: number }[] }
+      assert.equal(list.docs.some((d) => d.id === test.id), false, `anonymous list in ${mode}`)
+      assert.equal(list.docs.some((d) => d.id === sessionId), true, `normal session still listed in ${mode}`)
+      const staff = await rest(`/sessions/${test.id}`, tokens['training-manager'])
+      assert.equal(staff.status, 200, `staff byID in ${mode}`)
+    }
+    process.env.SITE_MODE = 'staging'
+  })
 })
 
 describe('bookings', () => {
