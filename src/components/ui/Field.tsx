@@ -5,7 +5,8 @@ type FieldProps = {
   label: string
   hint?: ReactNode
   error?: string
-  optional?: boolean
+  /** Marks the field optional: `true` reads "(optional)"; a string is the word to show (from Site copy). */
+  optional?: boolean | string
   state?: 'focus'
   className?: string
 }
@@ -31,7 +32,7 @@ export function TextField({ label, hint, error, optional, state, className = '',
     <div className={`field ${className}`}>
       <label htmlFor={id} className="field-label">
         {label}
-        {optional && <span className="opt"> (optional)</span>}
+        {optional && <span className="opt"> ({typeof optional === 'string' ? optional : 'optional'})</span>}
       </label>
       <input
         id={id}
@@ -53,7 +54,7 @@ export function TextArea({ label, hint, error, optional, className = '', ...inpu
     <div className={`field ${className}`}>
       <label htmlFor={id} className="field-label">
         {label}
-        {optional && <span className="opt"> (optional)</span>}
+        {optional && <span className="opt"> ({typeof optional === 'string' ? optional : 'optional'})</span>}
       </label>
       <textarea
         id={id}
