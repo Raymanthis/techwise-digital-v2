@@ -135,8 +135,11 @@ describe('taxonomy seed data', () => {
   it('cleans the technology list', () => {
     assert.deepEqual(technologies(['Next Js', 'Microsoft', 'Node Js', 'Vue Js', '.NET']), ['Next.js', 'Node.js', 'Vue.js', '.NET'])
     const techDocs = taxonomy.services.filter((d) => d.data.technologies)
-    assert.deepEqual(techDocs.map((d) => d.key).sort(), ['service:software-development-integrations', 'service:web-development-support'])
-    assert.ok(!(techDocs[0].data.technologies as string[]).includes('Microsoft'))
+    for (const doc of techDocs) assert.ok(!(doc.data.technologies as string[]).includes('Microsoft'))
+    // The two web and software services carry the cleaned list from the live site; the others name their own tools (services-copy.ts).
+    for (const key of ['service:software-development-integrations', 'service:web-development-support']) {
+      assert.ok((techDocs.find((d) => d.key === key)!.data.technologies as string[]).includes('Next.js'))
+    }
   })
   it('marks every taxonomy doc as existing, sourced from taxonomy.json', () => {
     for (const doc of [...taxonomy.services, ...taxonomy.platforms, ...taxonomy.industries]) {
