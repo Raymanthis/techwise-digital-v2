@@ -1,8 +1,5 @@
-import Link from 'next/link'
-
+import { IndexRow } from '@/components/patterns/IndexRow'
 import { SectionHead } from '@/components/patterns/SectionHead'
-import { Prompt } from '@/components/ui/Button'
-import { LucideIcon } from '@/components/ui/LucideIcon'
 import { OPTIONS } from '@/lib/view/options'
 import { siteMegaMenus, sitePlatforms } from '@/lib/view/site'
 import type { Platform, PlatformRowBlock as PlatformRowData } from '@/payload-types'
@@ -10,21 +7,6 @@ import type { Platform, PlatformRowBlock as PlatformRowData } from '@/payload-ty
 import { sectionHeading } from './shared'
 
 const parentId = (p: Platform) => (typeof p.parent === 'object' && p.parent ? p.parent.id : (p.parent ?? null))
-
-function PlatformLink({ platform, child = false }: { platform: Platform; child?: boolean }) {
-  return (
-    <Link href={`/platforms/${platform.slug}`} className={`index-row ${child ? 'is-child' : ''}`} data-nav-name={platform.title}>
-      <span className="index-tile" aria-hidden>
-        <LucideIcon icon={platform.icon} size={15} strokeWidth={2} />
-      </span>
-      <span className="min-w-0">
-        <span className="block text-[16px] font-medium leading-snug">{platform.title}</span>
-        {platform.navSummary && <span className="block text-[13px] muted leading-snug mt-0.5">{platform.navSummary}</span>}
-      </span>
-      <Prompt />
-    </Link>
-  )
-}
 
 /**
  * Platforms (paper) — new pattern, the reference is silent: one ruled column per product family under its caps
@@ -60,12 +42,12 @@ export async function PlatformRowBlock({ block }: { block: PlatformRowData }) {
               <ul className="border-t hairline">
                 {f.rows.map(({ platform, children }) => (
                   <li key={platform.id} className="border-b hairline">
-                    <PlatformLink platform={platform} />
+                    <IndexRow href={`/platforms/${platform.slug}`} icon={platform.icon} title={platform.title} line={platform.navSummary} />
                     {children.length > 0 && (
                       <ul className="index-children">
                         {children.map((c) => (
                           <li key={c.id}>
-                            <PlatformLink platform={c} child />
+                            <IndexRow href={`/platforms/${c.slug}`} icon={c.icon} title={c.title} line={c.navSummary} child />
                           </li>
                         ))}
                       </ul>
