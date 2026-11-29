@@ -212,6 +212,8 @@
 
   /* ---------- Fields ---------- */
   .field { display: grid; gap: 8px; min-width: 0; align-content: start; }
+  /* Grid items default to their content's width; a long chosen option must not push the dropdown past its column. */
+  .field > * { min-width: 0; }
   .field-label { font-size: var(--text-small); font-weight: 550; color: var(--ink-900); }
   .field-label .opt { color: var(--ink-500); font-weight: 400; }
   .field-hint { font-size: 13px; line-height: 1.45; color: var(--ink-500); }
