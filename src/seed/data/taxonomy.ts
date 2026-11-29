@@ -2,11 +2,13 @@ import { displayPath } from '../config'
 import { refMany, refOne, type SeedDoc } from '../core'
 import type { Inputs } from '../inputs'
 import { INDUSTRY_SUMMARIES, PLATFORM_OUTCOMES, SERVICE_OUTCOMES } from './copy'
+import { faqKeys } from './faqs'
 import { industryImageRef, serviceImageRef } from './media'
+import { SERVICE_COPY } from './services-copy'
 
 /* Services, platforms and industries. Structure, titles, groups and slugs come from the live-site recon and
    proposed-ia.md; navigation summaries come from the approved style guide. The one-line copy (outcome, summary) is in copy.ts;
-   deliverables, FAQs and the longer fields are left empty on purpose: Phase 3 writes them. */
+   the long copy for each service (signs, deliverables, steps, engagement options, SEO) is in services-copy.ts and its FAQs in faqs.ts. */
 
 type ServiceGroup = 'consulting-delivery' | 'managed-services'
 type Need = 'build-new' | 'improve' | 'keep-running' | 'skill-up'
@@ -246,7 +248,10 @@ export function buildTaxonomy(inputs: Inputs): { services: SeedDoc[]; platforms:
   const techList = technologies(inputs.taxonomy.technologies.items)
   const { servicesByPlatform, servicesByIndustry, platformsByIndustry } = relationMaps()
 
-  const services = SERVICE_DEFS.map<SeedDoc>((s, index) => ({
+  const services = SERVICE_DEFS.map<SeedDoc>((s, index) => {
+    const copy = SERVICE_COPY[s.slug]
+    if (!copy) throw new Error(`services-copy.ts has no copy for the service "${s.slug}"`)
+    return {
     key: `service:${s.slug}`,
     data: {
       title: s.title,
@@ -257,15 +262,26 @@ export function buildTaxonomy(inputs: Inputs): { services: SeedDoc[]; platforms:
       outcome: SERVICE_OUTCOMES[s.slug],
       navSummary: s.navSummary,
       order: index + 1,
-      ...(['software-development-integrations', 'web-development-support'].includes(s.slug) ? { technologies: techList } : {}),
+      isThisYou: copy.isThisYou.map((text) => ({ text })),
+      deliverables: copy.deliverables,
+      deliverySteps: copy.deliverySteps.map((step) => ({ ...step, durationConfirmed: false })),
+      ...(copy.engagementOptions ? { engagementOptions: copy.engagementOptions } : {}),
+      ...(['software-development-integrations', 'web-development-support'].includes(s.slug)
+        ? { technologies: techList }
+        : copy.technologies
+          ? { technologies: copy.technologies }
+          : {}),
+      seo: copy.seo,
       provenance,
     },
     refs: {
       platforms: refMany('platforms', s.platforms.map((p) => `platform:${p}`)),
       industries: refMany('industries', s.industries.map((i) => `industry:${i}`)),
+      faqs: refMany('faqs', faqKeys(s.slug)),
       ...(serviceImageRef(s.slug) ? { image: serviceImageRef(s.slug)! } : {}),
     },
-  }))
+    }
+  })
 
   const platforms = PLATFORM_DEFS.map<SeedDoc>((p, index) => ({
     key: `platform:${p.slug}`,
