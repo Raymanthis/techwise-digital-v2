@@ -53,8 +53,9 @@ async function turnstilePasses(token: string, secret: string, ip: string | null)
 /** Checks, stores and announces one enquiry. Bots are told it worked and nothing is kept. */
 export async function handleEnquiry(form: FormData, ctx: EnquiryContext): Promise<EnquiryState> {
   try {
+    // A missing, empty or zero start time means the form never ran in a browser: treat it as a bot.
     const startedAt = Number(field(form, 'startedAt'))
-    const tooQuick = !Number.isFinite(startedAt) || ctx.now.getTime() - startedAt < MIN_FILL_MS
+    const tooQuick = !Number.isFinite(startedAt) || startedAt <= 0 || ctx.now.getTime() - startedAt < MIN_FILL_MS
     if (field(form, 'website') !== '' || tooQuick) return { status: 'ok' }
 
     const parsed = parseEnquiry(form)
