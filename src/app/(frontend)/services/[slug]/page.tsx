@@ -33,9 +33,12 @@ type Params = { slug: string }
 const docs = <T extends { id: number }>(values: (number | T)[] | null | undefined): T[] =>
   (values ?? []).filter((v): v is T => typeof v === 'object' && v !== null)
 
-/** On the live site a related record must be published (and, for case studies, real); staging shows everything. */
-const publicOnLive = <T extends { _status?: 'draft' | 'published' | null; isSample?: boolean | null }>(items: T[]): T[] =>
-  isStaging() ? items : items.filter((d) => (d._status ?? 'published') === 'published' && d.isSample !== true)
+/** On the live site a related record must be published; staging shows drafts too. */
+const publicOnLive = <T extends { _status?: 'draft' | 'published' | null }>(items: T[]): T[] =>
+  isStaging() ? items : items.filter((d) => (d._status ?? 'published') === 'published')
+
+/** Case studies are "hidden until real" (PRD §9): the live site shows only those the client has made real. */
+const realOnLive = <T extends { isSample?: boolean | null }>(items: T[]): T[] => (isStaging() ? items : items.filter((d) => d.isSample === false))
 
 export async function generateStaticParams(): Promise<Params[]> {
   return (await listServices()).map((s) => ({ slug: s.slug }))
@@ -136,7 +139,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const industries = publicOnLive(docs<Industry>(service.industries))
   const options = (service.engagementOptions ?? []).filter((o) => o.title?.trim())
   const tiers = publicOnLive(docs<SupportTier>(service.supportTiers)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-  const study = publicOnLive(docs<CaseStudy>(service.caseStudies))[0]
+  const study = realOnLive(publicOnLive(docs<CaseStudy>(service.caseStudies)))[0]
   const faqs = publicOnLive(docs<Faq>(service.faqs))
   const managed = service.group === 'managed-services'
 
