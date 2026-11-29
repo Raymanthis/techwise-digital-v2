@@ -1724,6 +1724,10 @@ export interface FormSubmission {
    */
   routedTo?: string | null;
   ip?: string | null;
+  /**
+   * A one-way code of the sender’s network address, used only to stop floods.
+   */
+  ipHash?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3062,6 +3066,7 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
   status?: T;
   routedTo?: T;
   ip?: T;
+  ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3640,6 +3645,82 @@ export interface SiteCopy {
      * For example: All {section}
      */
     allOf?: string | null;
+    breadcrumb?: string | null;
+    breadcrumbHome?: string | null;
+  };
+  servicePage?: {
+    signsHeading?: string | null;
+    includedHeading?: string | null;
+    deliveryHeading?: string | null;
+    durationLabel?: string | null;
+    platformsHeading?: string | null;
+    industriesHeading?: string | null;
+    engagementHeading?: string | null;
+    tiersHeading?: string | null;
+    tiersIntro?: string | null;
+    /**
+     * Shown on the live site when the tier figures are hidden.
+     */
+    tiersNote?: string | null;
+    tiersRecommended?: string | null;
+    tierRows?: {
+      hoursOfCover?: string | null;
+      responseTargets?: string | null;
+      p1?: string | null;
+      p2?: string | null;
+      p3?: string | null;
+      accountManagement?: string | null;
+      quarterlyReview?: string | null;
+      proactiveMonitoring?: string | null;
+      securityAudit?: string | null;
+      priceFrom?: string | null;
+      included?: string | null;
+      notIncluded?: string | null;
+    };
+    caseStudyHeading?: string | null;
+    faqHeading?: string | null;
+    /**
+     * {service} is filled in.
+     */
+    ctaHeading?: string | null;
+    ctaBody?: string | null;
+    bookCall?: string | null;
+    bookCallHref?: string | null;
+  };
+  enquiryForm?: {
+    nameLabel?: string | null;
+    companyLabel?: string | null;
+    emailLabel?: string | null;
+    phoneLabel?: string | null;
+    interestLabel?: string | null;
+    interestPlaceholder?: string | null;
+    interestServices?: string | null;
+    interestPlatforms?: string | null;
+    interestTraining?: string | null;
+    interestOther?: string | null;
+    messageLabel?: string | null;
+    messagePlaceholder?: string | null;
+    optional?: string | null;
+    /**
+     * Write {privacy} where the link to the privacy notice goes.
+     */
+    consent?: string | null;
+    privacyLabel?: string | null;
+    privacyHref?: string | null;
+    button?: string | null;
+    sending?: string | null;
+    successHeading?: string | null;
+    successBody?: string | null;
+    errors?: {
+      required?: string | null;
+      email?: string | null;
+      tooLong?: string | null;
+      tooShort?: string | null;
+      consent?: string | null;
+      invalid?: string | null;
+      rate?: string | null;
+      server?: string | null;
+    };
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -4081,6 +4162,81 @@ export interface SiteCopySelect<T extends boolean = true> {
         registerInterestNote?: T;
         readTime?: T;
         allOf?: T;
+        breadcrumb?: T;
+        breadcrumbHome?: T;
+      };
+  servicePage?:
+    | T
+    | {
+        signsHeading?: T;
+        includedHeading?: T;
+        deliveryHeading?: T;
+        durationLabel?: T;
+        platformsHeading?: T;
+        industriesHeading?: T;
+        engagementHeading?: T;
+        tiersHeading?: T;
+        tiersIntro?: T;
+        tiersNote?: T;
+        tiersRecommended?: T;
+        tierRows?:
+          | T
+          | {
+              hoursOfCover?: T;
+              responseTargets?: T;
+              p1?: T;
+              p2?: T;
+              p3?: T;
+              accountManagement?: T;
+              quarterlyReview?: T;
+              proactiveMonitoring?: T;
+              securityAudit?: T;
+              priceFrom?: T;
+              included?: T;
+              notIncluded?: T;
+            };
+        caseStudyHeading?: T;
+        faqHeading?: T;
+        ctaHeading?: T;
+        ctaBody?: T;
+        bookCall?: T;
+        bookCallHref?: T;
+      };
+  enquiryForm?:
+    | T
+    | {
+        nameLabel?: T;
+        companyLabel?: T;
+        emailLabel?: T;
+        phoneLabel?: T;
+        interestLabel?: T;
+        interestPlaceholder?: T;
+        interestServices?: T;
+        interestPlatforms?: T;
+        interestTraining?: T;
+        interestOther?: T;
+        messageLabel?: T;
+        messagePlaceholder?: T;
+        optional?: T;
+        consent?: T;
+        privacyLabel?: T;
+        privacyHref?: T;
+        button?: T;
+        sending?: T;
+        successHeading?: T;
+        successBody?: T;
+        errors?:
+          | T
+          | {
+              required?: T;
+              email?: T;
+              tooLong?: T;
+              tooShort?: T;
+              consent?: T;
+              invalid?: T;
+              rate?: T;
+              server?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
