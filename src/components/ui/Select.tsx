@@ -25,7 +25,8 @@ type Props = {
   dark?: boolean
   disabled?: boolean
   required?: boolean
-  optionalLabel?: boolean
+  /** `true` reads "(optional)"; a string is the word to show (from Site copy). */
+  optionalLabel?: boolean | string
   hideLabel?: boolean
   defaultValue?: string | string[]
   value?: string | string[]
@@ -212,7 +213,7 @@ export function Select({
     <div ref={rootRef} className={`field dd ${compact ? 'dd--compact' : ''} ${dark ? 'dd--dark' : ''} ${className}`}>
       <span id={ids.label} className={`field-label ${hideLabel ? 'sr-only' : ''}`}>
         {label}
-        {optionalLabel && <span className="opt"> (optional)</span>}
+        {optionalLabel && <span className="opt"> ({typeof optionalLabel === 'string' ? optionalLabel : 'optional'})</span>}
       </span>
       <div className="relative">
         <button
@@ -264,11 +265,14 @@ export function Select({
               {visible.length === 0 && <div className="dd-empty">Nothing matches “{query}”.</div>}
               {visible.map((o, i) => {
                 const header = o.group && o.group !== lastGroup ? o.group : null
+                // Ungrouped options after a group (e.g. "Something else") sit below a hairline, not inside it.
+                const divider = !o.group && Boolean(lastGroup)
                 lastGroup = o.group
                 const isSel = current.includes(o.value)
                 return (
                   <div key={o.value} role="presentation">
                     {header && <div className="dd-group caps-micro" role="presentation">{header}</div>}
+                    {divider && <div className="dd-divider" role="presentation" />}
                     <div
                       id={ids.opt(i)}
                       role="option"
