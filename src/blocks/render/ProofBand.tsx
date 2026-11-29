@@ -1,22 +1,13 @@
-import { CaseStudyCard, TestimonialCard, type CaseCardData } from '@/components/patterns/Cards'
+import { CaseStudyCard, TestimonialCard } from '@/components/patterns/Cards'
 import { SectionHead } from '@/components/patterns/SectionHead'
 import { listCaseStudies, listTestimonials } from '@/lib/cms'
-import { toImage } from '@/lib/view/image'
-import { isStaging } from '@/lib/site-mode'
-import { label } from '@/lib/view/copy'
+import { caseCard } from '@/lib/view/case-study'
 import { siteCopy } from '@/lib/view/site'
 import type { CaseStudy, ProofBandBlock as ProofBandData, Testimonial } from '@/payload-types'
 
 import { sectionHeading } from './shared'
 
 const idOf = (v: unknown) => (typeof v === 'object' && v !== null ? (v as { id: number }).id : typeof v === 'number' ? v : null)
-
-/** Results are shown on the live site only once the client has confirmed them; staging shows every one. */
-function resultOf(study: CaseStudy) {
-  const results = (study.results ?? []).filter((r) => r.figure && r.label)
-  const usable = isStaging() ? results : results.filter((r) => r.clientConfirmed)
-  return usable[0] ? { figure: usable[0].figure, label: usable[0].label } : undefined
-}
 
 /** A quote about a different client from the case study, so the band shows two voices, not one twice. */
 function pickTestimonial(testimonials: Testimonial[], study: CaseStudy | undefined): Testimonial | undefined {
@@ -35,20 +26,7 @@ export async function ProofBandBlock({ block }: { block: ProofBandData }) {
   const quote = pickTestimonial(testimonials, study)
   if (!study && !quote) return null
 
-  let card: CaseCardData | null = null
-  const readLabel = label(copy.labels?.readCaseStudy)
-  const tagLabel = label(copy.labels?.caseStudy)
-  if (study && readLabel) {
-    const sector = typeof study.sector === 'object' && study.sector ? study.sector.title : null
-    card = {
-      title: study.title,
-      href: `/case-studies/${study.slug}`,
-      image: toImage(study.image, 'card'),
-      tags: [...(tagLabel ? [{ label: tagLabel, tone: 'accent' as const }] : []), ...(sector ? [{ label: sector }] : [])],
-      result: resultOf(study),
-      actionLabel: readLabel,
-    }
-  }
+  const card = study ? caseCard(study, copy) : null
 
   if (!card && !quote) return null
   const both = Boolean(card && quote)
