@@ -2,6 +2,7 @@ import { type Seeder, type Step } from './core'
 import { buildCaseStudies, buildCertifications, buildRoles, buildSupportTiers, buildTeam, buildTestimonials } from './data/company'
 import { buildArticles } from './data/articles'
 import { buildFactSheet } from './data/facts'
+import { buildFaqs } from './data/faqs'
 import { buildFooter, buildHeader } from './data/chrome'
 import { buildHowWeWork } from './data/how-we-work'
 import { withInverseLinks } from './data/inverse'
@@ -55,6 +56,7 @@ export function buildSteps(inputs: Inputs): Step[] {
     { name: 'seo', run: (s) => s.upsertGlobal('seo-defaults', { key: 'global:seo-defaults', data: buildSeoDefaults(inputs) }) },
     { name: 'site-copy', run: (s) => s.upsertGlobal('site-copy', { key: 'global:site-copy', data: buildSiteCopy() }) },
     { name: 'topics', run: (s) => collection(s, 'topics', buildTopics()) },
+    { name: 'faqs', run: (s) => collection(s, 'faqs', buildFaqs()) },
     {
       name: 'taxonomy',
       run: async (s) => {
