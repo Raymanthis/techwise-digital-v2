@@ -56,14 +56,16 @@ export function buildSupportTiers(inputs: Inputs): SeedDoc[] {
     data: {
       name: tier.name,
       order: index + 1,
-      recommended: false,
+      // The middle plan is the one most teams pick; the client confirms or changes this.
+      recommended: tier.name === 'Standard',
       hoursOfCover: tier.hoursOfCover,
       responseTargets: { p1: tier.responseTargets.P1, p2: tier.responseTargets.P2, p3: tier.responseTargets.P3 },
       accountManagement: tier.accountManagement,
       quarterlyReview: tier.quarterlyReview,
       proactiveMonitoring: tier.proactiveMonitoring,
       securityAudit: tier.securityAudit,
-      priceFrom: tier.priceLabel,
+      // The site's row label already says "Price from", so the figure drops a leading "from".
+      priceFrom: tier.priceLabel.replace(/^from\s+/i, ''),
       isSample: tier.isSample,
       sampleNote: tier.priceNote,
       provenance: sampleProvenance(inputs, 'support-tiers.json'),
