@@ -76,6 +76,13 @@ describe('handleEnquiry', () => {
     assert.equal((await stored()).length, 0)
   })
 
+  it('a form with no start time says ok and stores nothing', async () => {
+    for (const startedAt of ['', '0', 'soon']) {
+      assert.deepEqual(await handleEnquiry(form({ startedAt }), ctx()), { status: 'ok' })
+    }
+    assert.equal((await stored()).length, 0)
+  })
+
   it('returns field errors and stores nothing', async () => {
     const state = await handleEnquiry(form({ email: 'nope', consent: '' }), ctx())
     assert.equal(state.status, 'error')
