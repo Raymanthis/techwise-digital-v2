@@ -768,7 +768,7 @@
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .enquiry-alert { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-xs); background: var(--color-alert-tint); color: var(--color-alert); font-size: 14px; line-height: 1.45; font-weight: 500; }
   .enquiry-alert svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
-  .enquiry-done { display: grid; justify-items: start; gap: 16px; padding-block: 8px; outline: none; }
+  .enquiry-done { display: grid; justify-items: start; align-content: center; gap: 16px; min-height: 320px; padding-block: 8px; outline: none; }
   .enquiry-done .icon-tile { margin-bottom: 8px; }
 
   /* ---------- Reveal (one system: 12 px rise + fade, once) ---------- */
