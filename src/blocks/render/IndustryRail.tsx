@@ -1,8 +1,5 @@
-import Link from 'next/link'
-
+import { IndexRow } from '@/components/patterns/IndexRow'
 import { SectionHead } from '@/components/patterns/SectionHead'
-import { Prompt } from '@/components/ui/Button'
-import { LucideIcon } from '@/components/ui/LucideIcon'
 import { OPTIONS } from '@/lib/view/options'
 import { siteIndustries, siteMegaMenus } from '@/lib/view/site'
 import type { IndustryRailBlock as IndustryRailData } from '@/payload-types'
@@ -35,13 +32,7 @@ export async function IndustryRailBlock({ block }: { block: IndustryRailData }) 
               <ul className="border-t hairline">
                 {g.rows.map((i) => (
                   <li key={i.id} className="border-b hairline">
-                    <Link href={`/industries/${i.slug}`} className="index-row" data-nav-name={i.title}>
-                      <span className="index-tile" aria-hidden>
-                        <LucideIcon icon={i.icon} size={15} strokeWidth={2} />
-                      </span>
-                      <span className="text-[16px] font-medium leading-snug">{i.title}</span>
-                      <Prompt />
-                    </Link>
+                    <IndexRow href={`/industries/${i.slug}`} icon={i.icon} title={i.title} />
                   </li>
                 ))}
               </ul>
