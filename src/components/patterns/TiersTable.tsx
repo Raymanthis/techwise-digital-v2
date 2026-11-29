@@ -91,20 +91,20 @@ export function TiersTable({
               {t.recommended && labels.recommended && <Tag tone="accent" className="mb-3">{labels.recommended}</Tag>}
               <h3 className="text-h4">{t.name}</h3>
             </div>
-            <dl className="px-6 pb-4">
+            <ul className="px-6 pb-4">
               {rows.map((r) =>
                 r.kind === 'group' ? (
-                  <dt key={r.label} className="caps-micro muted pt-5 pb-1">
+                  <li key={r.label} className="caps-micro muted pt-5 pb-1">
                     {r.label}
-                  </dt>
+                  </li>
                 ) : (
-                  <div key={r.label} className="flex items-center justify-between gap-4 py-3 border-t hairline">
-                    <dt className="text-[14px]">{r.label}</dt>
-                    <dd className="text-[14px] font-medium text-right">{r.kind === 'check' ? mark(r.values[i]) : r.values[i]}</dd>
-                  </div>
+                  <li key={r.label} className="flex items-center justify-between gap-4 py-3 border-t hairline">
+                    <span className="text-[14px]">{r.label}</span>
+                    <span className="text-[14px] font-medium text-right">{r.kind === 'check' ? mark(r.values[i]) : r.values[i]}</span>
+                  </li>
                 ),
               )}
-            </dl>
+            </ul>
           </li>
         ))}
       </ul>
