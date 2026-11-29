@@ -104,3 +104,22 @@ export async function getPageByPath(path: string): Promise<Page | null> {
   })
   return docs[0] ?? null
 }
+
+/**
+ * One service by its slug, with everything its page draws filled in: platforms, industries, FAQs, support tiers,
+ * case studies (with their sector) and courses. Null when there is none, or when the live site may not show it
+ * (a draft). On the live site related records the public may not read (drafts, sample case studies) are left out
+ * by access; the page also checks.
+ */
+export async function getServiceBySlug(slug: string): Promise<Service | null> {
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) return null
+  const payload = await getCms()
+  const { docs } = await payload.find({
+    collection: 'services',
+    where: publishedOnly({ slug: { equals: slug } }),
+    limit: 1,
+    depth: 2,
+    ...readOptions(),
+  })
+  return docs[0] ?? null
+}
