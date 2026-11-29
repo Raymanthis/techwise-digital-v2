@@ -75,5 +75,15 @@ export const FormSubmissions: CollectionConfig = {
     },
     { name: 'routedTo', type: 'text', admin: { description: 'The inbox this was sent to.' } },
     { name: 'ip', type: 'text', label: 'IP address (hashed)', admin: { readOnly: true } },
+    {
+      name: 'ipHash',
+      type: 'text',
+      index: true,
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+        description: 'A one-way code of the sender’s network address, used only to stop floods.',
+      },
+    },
   ],
 }
