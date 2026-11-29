@@ -174,8 +174,9 @@ export function EnquiryForm({ copy, options, defaultInterest }: { copy: EnquiryC
       <div className="hp" aria-hidden>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
-      <input ref={startedRef} type="hidden" name="startedAt" defaultValue="" />
-      <input ref={pageRef} type="hidden" name="pageUrl" defaultValue="" />
+      {/* No value prop: React would write it back on every render. The mount effect fills them in. */}
+      <input ref={startedRef} type="hidden" name="startedAt" />
+      <input ref={pageRef} type="hidden" name="pageUrl" />
 
       {formError && (
         <p id={formErrorId} role="alert" className="enquiry-alert">
