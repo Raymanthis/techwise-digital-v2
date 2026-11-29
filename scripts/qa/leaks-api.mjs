@@ -74,6 +74,7 @@ const ENDPOINTS = [
   '/api/articles?depth=2',
   '/api/articles?depth=0&draft=true',
 ]
+const FORMS_ENDPOINT = '/api/form-submissions?limit=100'
 const GRAPHQL = {
   name: 'POST /api/graphql (TeamMembers, Testimonials)',
   query: '{ TeamMembers(limit: 100) { docs { name role bio } } Testimonials(limit: 100) { docs { quote role } } }',
@@ -176,6 +177,9 @@ async function collect(port) {
     signal: AbortSignal.timeout(180000),
   })
   out.push({ label: GRAPHQL.name, endpoint: '/api/graphql', status: res.status, body: await res.text() })
+  // Form submissions hold visitors' details: an anonymous read must be refused, in both modes.
+  const forms = await fetch(`${base}${FORMS_ENDPOINT}`, { signal: AbortSignal.timeout(180000) })
+  out.push({ label: `GET ${FORMS_ENDPOINT} (must be refused)`, endpoint: FORMS_ENDPOINT, status: forms.status, body: await forms.text() })
   return out
 }
 
@@ -183,6 +187,11 @@ async function collect(port) {
 function healthProblems(responses) {
   const problems = []
   for (const r of responses) {
+    if (r.endpoint === FORMS_ENDPOINT) {
+      if (r.status !== 401 && r.status !== 403) problems.push(`${r.label} answered ${r.status}, expected 401 or 403`)
+      if (/"docs"\s*:\s*\[\s*\{/.test(r.body)) problems.push(`${r.label} returned records`)
+      continue
+    }
     if (r.status !== 200) problems.push(`${r.label} answered ${r.status}`)
     if (r.endpoint === '/api/graphql') {
       try {
