@@ -1,4 +1,4 @@
-import { IndexRow } from '@/components/patterns/IndexRow'
+import { IndexColumns } from '@/components/patterns/IndexColumns'
 import { SectionHead } from '@/components/patterns/SectionHead'
 import { OPTIONS } from '@/lib/view/options'
 import { siteIndustries, siteMegaMenus } from '@/lib/view/site'
@@ -25,20 +25,13 @@ export async function IndustryRailBlock({ block }: { block: IndustryRailData }) 
         {head && (
           <SectionHead {...head} id={headingId} action={hub ? { label: hub.hubLabel, href: hub.hubHref } : null} className="mb-12 lg:mb-16" />
         )}
-        <div className={`grid gap-x-10 gap-y-12 ${groups.length >= 3 ? 'lg:grid-cols-3' : groups.length === 2 ? 'md:grid-cols-2' : ''}`}>
-          {groups.map((g) => (
-            <div key={g.value} className="min-w-0">
-              <h3 className="caps-micro muted mb-4">{g.label}</h3>
-              <ul className="border-t hairline">
-                {g.rows.map((i) => (
-                  <li key={i.id} className="border-b hairline">
-                    <IndexRow href={`/industries/${i.slug}`} icon={i.icon} title={i.title} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <IndexColumns
+          groups={groups.map((g) => ({
+            key: g.value,
+            label: g.label,
+            items: g.rows.map((i) => ({ key: i.id, href: `/industries/${i.slug}`, icon: i.icon, title: i.title })),
+          }))}
+        />
       </div>
     </section>
   )
