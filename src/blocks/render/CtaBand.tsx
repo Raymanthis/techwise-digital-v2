@@ -9,9 +9,9 @@ import { cta } from './shared'
 /**
  * Closing call to action over the block's full-bleed photo with the hero scrim: optional eyebrow, heading, one
  * line, primary + ghost buttons. Without a photo the band is drawn on paper — never ink, which would run into the
- * ink footer.
+ * ink footer. `surface` lets a record page put the photo-less band on white when its neighbour is paper.
  */
-export function CtaBandBlock({ block }: { block: CtaBandData }) {
+export function CtaBandBlock({ block, surface = 'paper' }: { block: CtaBandData; surface?: 'paper' | 'white' }) {
   const primary = cta(block.primaryCta)
   const secondary = cta(block.secondaryCta)
   if (!block.heading && !primary) return null
@@ -19,7 +19,7 @@ export function CtaBandBlock({ block }: { block: CtaBandData }) {
   const headingId = block.id ? `cta-${block.id}` : undefined
 
   return (
-    <section className={`relative overflow-hidden ${image ? 'surface-photo bg-ink-900 text-on-dark' : 'surface-paper border-b hairline'}`} aria-labelledby={block.heading ? headingId : undefined}>
+    <section className={`relative overflow-hidden ${image ? 'surface-photo bg-ink-900 text-on-dark' : `surface-${surface} border-b hairline`}`} aria-labelledby={block.heading ? headingId : undefined}>
       {image && (
         <div className="absolute inset-0 photo scrim-hero">
           <Picture image={image} sizes="100vw" />
