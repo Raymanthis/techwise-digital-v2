@@ -90,8 +90,9 @@ describe('service copy', () => {
     assert.equal(new Set(titles).size, titles.length)
   })
 
-  it('has 48 to 72 FAQs with unique keys', () => {
-    assert.ok(faqs.length >= 48 && faqs.length <= 72)
+  it('has 48 to 72 service FAQs, and every FAQ key is unique', () => {
+    const serviceFaqs = faqs.filter((f) => (f.data.scope as string[])[0].startsWith('service:'))
+    assert.ok(serviceFaqs.length >= 48 && serviceFaqs.length <= 72)
     assert.equal(new Set(faqs.map((f) => f.key)).size, faqs.length)
   })
 })
