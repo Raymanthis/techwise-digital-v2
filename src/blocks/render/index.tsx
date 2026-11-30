@@ -112,6 +112,7 @@ function kindOf(block: LayoutBlock): Kind {
     case 'serviceAccordion':
     case 'industryRail':
     case 'scenarioSpotlight':
+    case 'familyMap':
       return 'dark'
     case 'processSteps':
       return block.layout === 'track' ? 'dark' : 'light'
