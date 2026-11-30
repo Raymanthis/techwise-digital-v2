@@ -9,8 +9,9 @@ export function SignList({ items, variant = 'rows' }: { items: { key: string; te
   if (variant === 'grid') {
     return (
       <ul className="grid gap-x-10 md:grid-cols-2 border-t hairline">
-        {items.map((s) => (
-          <li key={s.key} className="sign-row">
+        {items.map((s, i) => (
+          // An odd count never leaves a lone row: the last one runs the full width.
+          <li key={s.key} className={items.length % 2 === 1 && i === items.length - 1 ? 'sign-row md:col-span-2' : 'sign-row'}>
             <span className="icon-tile" aria-hidden>
               <Check strokeWidth={2.6} />
             </span>
