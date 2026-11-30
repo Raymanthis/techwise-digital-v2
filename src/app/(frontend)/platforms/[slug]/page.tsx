@@ -247,7 +247,7 @@ export default async function PlatformPage({ params }: { params: Promise<Params>
           key: 'start',
           render: (surface) => (
             <CtaBandBlock
-              block={{ blockType: 'ctaBand', id: ids.start, heading: startData.title, body: startData.body, primaryCta: { label: startData.cta!.label, href: startData.cta!.href } }}
+              block={{ blockType: 'ctaBand', id: ids.start, eyebrow: startData.eyebrow, heading: startData.title, body: startData.body, primaryCta: { label: startData.cta!.label, href: startData.cta!.href } }}
               surface={surface === 'ink' ? 'paper' : surface}
             />
           ),
