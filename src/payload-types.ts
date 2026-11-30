@@ -976,6 +976,9 @@ export interface Page {
         | FormEmbedBlock
         | CollectionIndexBlock
         | TiersTableBlock
+        | FamilyMapBlock
+        | FirstStepBlock
+        | ScenarioSpotlightBlock
       )[]
     | null;
   seo?: {
@@ -1008,6 +1011,10 @@ export interface Page {
  */
 export interface HeroBlock {
   variant?: ('photo' | 'plain' | 'split') | null;
+  /**
+   * Plain and split heroes only: a short list beside the title that jumps to each group further down, with how many pages it holds.
+   */
+  jump?: ('none' | 'serviceGroups' | 'platformFamilies' | 'industryGroups') | null;
   eyebrow?: string | null;
   heading: string;
   lead?: string | null;
@@ -1034,6 +1041,11 @@ export interface ProofStripBlock {
    */
   eyebrow?: string | null;
   heading?: string | null;
+  layout?: ('centred' | 'split') | null;
+  /**
+   * Founded year, partner status and reviews, from the fact sheet.
+   */
+  showProof?: boolean | null;
   /**
    * One or two sentences on who you help and how. Shown beside the proof figures.
    */
@@ -1079,6 +1091,7 @@ export interface ProblemRowsBlock {
    */
   eyebrow?: string | null;
   heading?: string | null;
+  source?: ('home' | 'services' | 'platforms') | null;
   limit?: number | null;
   id?: string | null;
   blockName?: string | null;
@@ -1110,6 +1123,7 @@ export interface ProcessStepsBlock {
   eyebrow?: string | null;
   heading?: string | null;
   intro?: string | null;
+  layout?: ('row' | 'track') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'processSteps';
@@ -1182,6 +1196,10 @@ export interface LatestArticlesBlock {
   eyebrow?: string | null;
   heading?: string | null;
   limit?: number | null;
+  /**
+   * A list keeps the page to one row of cards when another section already uses them.
+   */
+  layout?: ('cards' | 'list') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'latestArticles';
@@ -1362,8 +1380,16 @@ export interface FormEmbedBlock {
  */
 export interface CollectionIndexBlock {
   collection: 'services' | 'platforms' | 'industries' | 'case-studies' | 'articles' | 'roles';
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   intro?: string | null;
+  layout?: ('cards' | 'index' | 'tiles') | null;
+  /**
+   * Services only: the filter by need above the cards.
+   */
   showFilters?: boolean | null;
   id?: string | null;
   blockName?: string | null;
@@ -1379,6 +1405,68 @@ export interface TiersTableBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'tiersTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FamilyMapBlock".
+ */
+export interface FamilyMapBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * The parent product, for example Power Platform. Its products and “also covers” list are shown.
+   */
+  platform: number | Platform;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'familyMap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FirstStepBlock".
+ */
+export interface FirstStepBlock {
+  layout?: ('panel' | 'band' | 'photo') | null;
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
+  heading: string;
+  body?: string | null;
+  cta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  /**
+   * Without a photo the panel layout is used.
+   */
+  image?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'firstStep';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ScenarioSpotlightBlock".
+ */
+export interface ScenarioSpotlightBlock {
+  /**
+   * The small caps label above the heading. Leave empty for none.
+   */
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Up to three sectors. The first example scenario of each is shown, labelled “Example scenario”, with a link to the sector.
+   */
+  industries?: (number | Industry)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'scenarioSpotlight';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2299,6 +2387,9 @@ export interface PagesSelect<T extends boolean = true> {
         formEmbed?: T | FormEmbedBlockSelect<T>;
         collectionIndex?: T | CollectionIndexBlockSelect<T>;
         tiersTable?: T | TiersTableBlockSelect<T>;
+        familyMap?: T | FamilyMapBlockSelect<T>;
+        firstStep?: T | FirstStepBlockSelect<T>;
+        scenarioSpotlight?: T | ScenarioSpotlightBlockSelect<T>;
       };
   seo?:
     | T
@@ -2328,6 +2419,7 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface HeroBlockSelect<T extends boolean = true> {
   variant?: T;
+  jump?: T;
   eyebrow?: T;
   heading?: T;
   lead?: T;
@@ -2354,6 +2446,8 @@ export interface HeroBlockSelect<T extends boolean = true> {
 export interface ProofStripBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
+  layout?: T;
+  showProof?: T;
   statement?: T;
   id?: T;
   blockName?: T;
@@ -2384,6 +2478,7 @@ export interface FamilyCardsBlockSelect<T extends boolean = true> {
 export interface ProblemRowsBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
+  source?: T;
   limit?: T;
   id?: T;
   blockName?: T;
@@ -2407,6 +2502,7 @@ export interface ProcessStepsBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   intro?: T;
+  layout?: T;
   id?: T;
   blockName?: T;
 }
@@ -2459,6 +2555,7 @@ export interface LatestArticlesBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   limit?: T;
+  layout?: T;
   id?: T;
   blockName?: T;
 }
@@ -2598,8 +2695,10 @@ export interface FormEmbedBlockSelect<T extends boolean = true> {
  */
 export interface CollectionIndexBlockSelect<T extends boolean = true> {
   collection?: T;
+  eyebrow?: T;
   heading?: T;
   intro?: T;
+  layout?: T;
   showFilters?: T;
   id?: T;
   blockName?: T;
@@ -2611,6 +2710,49 @@ export interface CollectionIndexBlockSelect<T extends boolean = true> {
 export interface TiersTableBlockSelect<T extends boolean = true> {
   heading?: T;
   tiers?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FamilyMapBlock_select".
+ */
+export interface FamilyMapBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  platform?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FirstStepBlock_select".
+ */
+export interface FirstStepBlockSelect<T extends boolean = true> {
+  layout?: T;
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ScenarioSpotlightBlock_select".
+ */
+export interface ScenarioSpotlightBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  industries?: T;
   id?: T;
   blockName?: T;
 }
@@ -3687,6 +3829,101 @@ export interface SiteCopy {
     bookCall?: string | null;
     bookCallHref?: string | null;
   };
+  /**
+   * Words in {braces} are filled in by the site: {platform} is the product, {parent} the product it belongs to.
+   */
+  platformPage?: {
+    usesHeading?: string | null;
+    /**
+     * For example: What we do with {platform}
+     */
+    whatWeDoHeading?: string | null;
+    startEyebrow?: string | null;
+    startNext?: string | null;
+    /**
+     * For example: The {platform} family
+     */
+    familyHeading?: string | null;
+    /**
+     * For example: Part of {parent}
+     */
+    partOf?: string | null;
+    alsoCovers?: string | null;
+    problemsHeading?: string | null;
+    sectorsHeading?: string | null;
+    /**
+     * For example: Learn more about {platform}
+     */
+    learnHeading?: string | null;
+    courseTag?: string | null;
+    articleTag?: string | null;
+    /**
+     * For example: Questions about {platform}
+     */
+    faqHeading?: string | null;
+    /**
+     * {platform} is filled in.
+     */
+    ctaHeading?: string | null;
+    ctaBody?: string | null;
+  };
+  /**
+   * Words in {braces} are filled in by the site: {industry} is the sector.
+   */
+  industryPage?: {
+    /**
+     * For example: What we hear from {industry} teams
+     */
+    challengesHeading?: string | null;
+    scenariosHeading?: string | null;
+    /**
+     * Shown on every example. Without it the examples are not shown.
+     */
+    scenarioLabel?: string | null;
+    scenariosNote?: string | null;
+    servicesHeading?: string | null;
+    platformsHeading?: string | null;
+    complianceHeading?: string | null;
+    /**
+     * Shown under the rules, for example that they are not legal advice.
+     */
+    complianceNote?: string | null;
+    caseStudyHeading?: string | null;
+    faqHeading?: string | null;
+    /**
+     * {industry} is filled in.
+     */
+    ctaHeading?: string | null;
+    ctaBody?: string | null;
+  };
+  /**
+   * Words in {braces} are filled in by the site.
+   */
+  hubs?: {
+    jumpLabel?: string | null;
+    filterLabel?: string | null;
+    filterAll?: string | null;
+    /**
+     * For example: {n} services shown
+     */
+    filterResult?: string | null;
+    /**
+     * For example: {n} services
+     */
+    countServices?: string | null;
+    /**
+     * For example: {n} platforms
+     */
+    countPlatforms?: string | null;
+    /**
+     * For example: {n} sectors
+     */
+    countIndustries?: string | null;
+    /**
+     * For example: Explore {title}
+     */
+    exploreSector?: string | null;
+  };
   enquiryForm?: {
     nameLabel?: string | null;
     companyLabel?: string | null;
@@ -4201,6 +4438,53 @@ export interface SiteCopySelect<T extends boolean = true> {
         ctaBody?: T;
         bookCall?: T;
         bookCallHref?: T;
+      };
+  platformPage?:
+    | T
+    | {
+        usesHeading?: T;
+        whatWeDoHeading?: T;
+        startEyebrow?: T;
+        startNext?: T;
+        familyHeading?: T;
+        partOf?: T;
+        alsoCovers?: T;
+        problemsHeading?: T;
+        sectorsHeading?: T;
+        learnHeading?: T;
+        courseTag?: T;
+        articleTag?: T;
+        faqHeading?: T;
+        ctaHeading?: T;
+        ctaBody?: T;
+      };
+  industryPage?:
+    | T
+    | {
+        challengesHeading?: T;
+        scenariosHeading?: T;
+        scenarioLabel?: T;
+        scenariosNote?: T;
+        servicesHeading?: T;
+        platformsHeading?: T;
+        complianceHeading?: T;
+        complianceNote?: T;
+        caseStudyHeading?: T;
+        faqHeading?: T;
+        ctaHeading?: T;
+        ctaBody?: T;
+      };
+  hubs?:
+    | T
+    | {
+        jumpLabel?: T;
+        filterLabel?: T;
+        filterAll?: T;
+        filterResult?: T;
+        countServices?: T;
+        countPlatforms?: T;
+        countIndustries?: T;
+        exploreSector?: T;
       };
   enquiryForm?:
     | T
