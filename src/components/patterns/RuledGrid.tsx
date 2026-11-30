@@ -24,19 +24,43 @@ export function RuledGrid({
   links?: { label?: string; items: { key: string; label: string; href: string }[] } | null
 }) {
   if (variant === 'pairs') {
+    // An odd count never leaves a lone item: the last one spans both columns, its title on the left and its
+    // sentence aligned to the right-hand column.
+    const odd = items.length % 2 === 1
     return (
       <ol className="grid gap-x-12 gap-y-12 md:grid-cols-2">
-        {items.map((d, i) => (
-          <li key={d.key} className="min-w-0 border-t hairline pt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6">
+        {items.map((d, i) => {
+          const n = (
             <span className="rg-n tabular-nums" aria-hidden>
               {String(i + 1).padStart(2, '0')}
             </span>
-            <div className="min-w-0">
-              <h3 className="text-h3">{d.title}</h3>
-              {d.line && <p className="mt-4 muted leading-relaxed max-w-[48ch]">{d.line}</p>}
-            </div>
-          </li>
-        ))}
+          )
+          if (odd && i === items.length - 1 && items.length > 1) {
+            return (
+              <li
+                key={d.key}
+                className="min-w-0 border-t hairline pt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 md:col-span-2 md:grid-cols-[auto_minmax(0,1fr)_calc(50%-1.5rem)]"
+              >
+                {n}
+                <h3 className="text-h3 min-w-0">{d.title}</h3>
+                {d.line && (
+                  <p className="col-start-2 mt-4 md:col-start-3 md:row-start-1 md:mt-2 muted leading-relaxed max-w-[48ch]">
+                    {d.line}
+                  </p>
+                )}
+              </li>
+            )
+          }
+          return (
+            <li key={d.key} className="min-w-0 border-t hairline pt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6">
+              {n}
+              <div className="min-w-0">
+                <h3 className="text-h3">{d.title}</h3>
+                {d.line && <p className="mt-4 muted leading-relaxed max-w-[48ch]">{d.line}</p>}
+              </div>
+            </li>
+          )
+        })}
       </ol>
     )
   }
