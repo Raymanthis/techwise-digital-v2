@@ -9,9 +9,10 @@ import type { ProofStripBlock as ProofStripData } from '@/payload-types'
 const reviewSource = (source: string) => source.replace(/\s+reviews?$/i, '').trim()
 
 /**
- * Proof strip (paper): the statement band with up to three proof items from the fact sheet — founded, partner
- * status, reviews. A fact still sample on the live site is absent, so its item goes; with fewer than two items the
- * band hides rather than stand on one.
+ * ST — proof strip / statement (paper): the statement band with up to three proof items from the fact sheet —
+ * founded, partner status, reviews. A fact still sample on the live site is absent, so its item goes; with fewer
+ * than two items the band hides rather than stand on one. `showProof` off: the statement alone (a hub's opening
+ * statement). `layout`: centred (Home) or split.
  */
 export async function ProofStripBlock({ block }: { block: ProofStripData }) {
   const [facts, copy] = await Promise.all([siteFacts(), siteCopy()])
@@ -22,7 +23,10 @@ export async function ProofStripBlock({ block }: { block: ProofStripData }) {
   if (facts.partnerStatus) items.push({ icon: Award, text: facts.partnerStatus })
   const reviews = facts.reviews ? fill(l.reviews, { rating: facts.reviews.rating, count: facts.reviews.count, source: reviewSource(facts.reviews.source) }) : undefined
   if (reviews) items.push({ icon: Star, text: reviews })
-  if (items.length < 2) return null
+  const id = block.id ? `proof-${block.id}` : undefined
   // The band's eyebrow is its only heading: the eyebrow field, or the heading for blocks saved before it existed.
-  return <StatementBand heading={block.eyebrow || block.heading} statement={block.statement} items={items} id={block.id ? `proof-${block.id}` : undefined} />
+  const heading = block.eyebrow || block.heading
+  if (block.showProof === false) return block.statement ? <StatementBand heading={heading} statement={block.statement} items={[]} id={id} layout={block.layout ?? 'centred'} /> : null
+  if (items.length < 2) return null
+  return <StatementBand heading={heading} statement={block.statement} items={items} id={id} layout={block.layout ?? 'centred'} />
 }
