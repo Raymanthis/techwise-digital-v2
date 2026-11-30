@@ -1,14 +1,17 @@
 import { displayPath } from '../config'
-import { refMany, refOne, type SeedDoc } from '../core'
+import { refMany, refOne, token, type SeedDoc } from '../core'
 import type { Inputs } from '../inputs'
 import { INDUSTRY_SUMMARIES, PLATFORM_OUTCOMES, SERVICE_OUTCOMES } from './copy'
-import { faqKeys } from './faqs'
+import { faqKeys, industryFaqKeys, platformFaqKeys } from './faqs'
+import { INDUSTRY_COPY } from './industries-copy'
 import { industryImageRef, serviceImageRef } from './media'
+import { PLATFORM_COPY } from './platforms-copy'
 import { SERVICE_COPY } from './services-copy'
 
 /* Services, platforms and industries. Structure, titles, groups and slugs come from the live-site recon and
    proposed-ia.md; navigation summaries come from the approved style guide. The one-line copy (outcome, summary) is in copy.ts;
-   the long copy for each service (signs, deliverables, steps, engagement options, SEO) is in services-copy.ts and its FAQs in faqs.ts. */
+   the long copy for each service (signs, deliverables, steps, engagement options, SEO) is in services-copy.ts, for each
+   platform in platforms-copy.ts and for each industry in industries-copy.ts. All the FAQs are in faqs.ts. */
 
 type ServiceGroup = 'consulting-delivery' | 'managed-services'
 type Need = 'build-new' | 'improve' | 'keep-running' | 'skill-up'
@@ -283,34 +286,62 @@ export function buildTaxonomy(inputs: Inputs): { services: SeedDoc[]; platforms:
     }
   })
 
-  const platforms = PLATFORM_DEFS.map<SeedDoc>((p, index) => ({
-    key: `platform:${p.slug}`,
-    data: {
-      title: p.title,
-      slug: p.slug,
-      family: p.family,
-      icon: p.icon,
-      outcome: PLATFORM_OUTCOMES[p.slug],
-      navSummary: p.navSummary,
-      order: index + 1,
-      ...(p.alsoCovers ? { alsoCovers: p.alsoCovers } : {}),
-      provenance,
-    },
-    refs: {
-      ...(p.parent ? { parent: refOne('platforms', `platform:${p.parent}`) } : {}),
-      services: refMany('services', (servicesByPlatform.get(p.slug) ?? []).map((s) => `service:${s}`)),
-    },
-  }))
+  const platforms = PLATFORM_DEFS.map<SeedDoc>((p, index) => {
+    const copy = PLATFORM_COPY[p.slug]
+    if (!copy) throw new Error(`platforms-copy.ts has no copy for the platform "${p.slug}"`)
+    return {
+      key: `platform:${p.slug}`,
+      data: {
+        title: p.title,
+        slug: p.slug,
+        family: p.family,
+        icon: p.icon,
+        outcome: PLATFORM_OUTCOMES[p.slug],
+        navSummary: p.navSummary,
+        order: index + 1,
+        uses: copy.uses,
+        whatWeDo: copy.whatWeDo.map(({ service, ...row }) => ({ ...row, service: token('services', `service:${service}`) })),
+        whereToStart: copy.whereToStart,
+        ...(p.alsoCovers ? { alsoCovers: p.alsoCovers } : {}),
+        seo: copy.seo,
+        provenance,
+      },
+      refs: {
+        ...(p.parent ? { parent: refOne('platforms', `platform:${p.parent}`) } : {}),
+        services: refMany('services', (servicesByPlatform.get(p.slug) ?? []).map((s) => `service:${s}`)),
+        faqs: refMany('faqs', platformFaqKeys(p.slug)),
+        ...(copy.courses.length ? { courses: refMany('courses', copy.courses.map((c) => `course:${c}`)) } : {}),
+        ...(copy.articles.length ? { articles: refMany('articles', copy.articles.map((a) => `article:${a}`)) } : {}),
+      },
+    }
+  })
 
-  const industries = INDUSTRY_DEFS.map<SeedDoc>((i, index) => ({
-    key: `industry:${i.slug}`,
-    data: { title: i.title, slug: i.slug, group: i.group, summary: INDUSTRY_SUMMARIES[i.slug], icon: i.icon, order: index + 1, provenance },
-    refs: {
-      services: refMany('services', (servicesByIndustry.get(i.slug) ?? []).map((s) => `service:${s}`)),
-      platforms: refMany('platforms', (platformsByIndustry.get(i.slug) ?? []).map((p) => `platform:${p}`)),
-      ...(industryImageRef(i.slug) ? { image: industryImageRef(i.slug)! } : {}),
-    },
-  }))
+  const industries = INDUSTRY_DEFS.map<SeedDoc>((i, index) => {
+    const copy = INDUSTRY_COPY[i.slug]
+    if (!copy) throw new Error(`industries-copy.ts has no copy for the industry "${i.slug}"`)
+    return {
+      key: `industry:${i.slug}`,
+      data: {
+        title: i.title,
+        slug: i.slug,
+        group: i.group,
+        summary: INDUSTRY_SUMMARIES[i.slug],
+        icon: i.icon,
+        order: index + 1,
+        challenges: copy.challenges,
+        scenarios: copy.scenarios,
+        compliance: copy.compliance.map((c) => ({ ...c, requiresClientReview: true })),
+        seo: copy.seo,
+        provenance,
+      },
+      refs: {
+        services: refMany('services', (servicesByIndustry.get(i.slug) ?? []).map((s) => `service:${s}`)),
+        platforms: refMany('platforms', (platformsByIndustry.get(i.slug) ?? []).map((p) => `platform:${p}`)),
+        faqs: refMany('faqs', industryFaqKeys(i.slug)),
+        ...(industryImageRef(i.slug) ? { image: industryImageRef(i.slug)! } : {}),
+      },
+    }
+  })
 
   return { services, platforms, industries }
 }
