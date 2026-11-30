@@ -1,6 +1,7 @@
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-export type RuledItem = { key: string; title: string; line?: string | null; icon?: ReactNode }
+export type RuledItem = { key: string; title: string; line?: string | null; icon?: ReactNode; href?: string }
 
 /** Columns that fill every row (never a lone item): 4, 7 and 8 sit four across, others three. */
 const fullRows = (n: number) => ([4, 7, 8].includes(n) ? 'lg:grid-cols-4' : 'lg:grid-cols-3')
@@ -10,9 +11,18 @@ const fullRows = (n: number) => ([4, 7, 8].includes(n) ? 'lg:grid-cols-4' : 'lg:
  * Variants:
  * - `index` (default): three or four across, title at h4 — a service's deliverables;
  * - `pairs`: two across with titles at h3 and room for a longer paragraph — an industry's challenges;
- * - `icons`: as `index` with an accent icon tile in place of the number.
+ * - `icons`: as `index` with an accent icon tile in place of the number; each item may link (`href`), and `links`
+ *   adds a caps label and a row of square tag links under the grid (an industry's platforms under its services).
  */
-export function RuledGrid({ items, variant = 'index' }: { items: RuledItem[]; variant?: 'index' | 'pairs' | 'icons' }) {
+export function RuledGrid({
+  items,
+  variant = 'index',
+  links,
+}: {
+  items: RuledItem[]
+  variant?: 'index' | 'pairs' | 'icons'
+  links?: { label?: string; items: { key: string; label: string; href: string }[] } | null
+}) {
   if (variant === 'pairs') {
     return (
       <ol className="grid gap-x-12 gap-y-12 md:grid-cols-2">
@@ -30,7 +40,7 @@ export function RuledGrid({ items, variant = 'index' }: { items: RuledItem[]; va
       </ol>
     )
   }
-  return (
+  const grid = (
     <ol className={`grid gap-x-8 gap-y-10 sm:grid-cols-2 ${fullRows(items.length)}`}>
       {items.map((d, i) => (
         <li key={d.key} className="min-w-0 border-t hairline pt-5">
@@ -43,10 +53,36 @@ export function RuledGrid({ items, variant = 'index' }: { items: RuledItem[]; va
               {String(i + 1).padStart(2, '0')}
             </span>
           )}
-          <h3 className="mt-4 text-h4">{d.title}</h3>
+          <h3 className="mt-4 text-h4">
+            {d.href ? (
+              <Link href={d.href} className="hover:underline underline-offset-4 decoration-1" data-nav-name={d.title}>
+                {d.title}
+              </Link>
+            ) : (
+              d.title
+            )}
+          </h3>
           {d.line && <p className="mt-3 text-[15px] muted leading-relaxed max-w-[38ch]">{d.line}</p>}
         </li>
       ))}
     </ol>
+  )
+  if (!links?.items.length) return grid
+  return (
+    <>
+      {grid}
+      <div className="mt-14 pt-6 border-t hairline flex flex-wrap items-center gap-x-5 gap-y-3">
+        {links.label && <p className="caps-micro muted">{links.label}</p>}
+        <ul className="flex flex-wrap gap-2">
+          {links.items.map((l) => (
+            <li key={l.key}>
+              <Link href={l.href} className="tag tag--outline tag-link" data-nav-name={l.label}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   )
 }
