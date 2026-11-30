@@ -419,7 +419,7 @@ export default async function PatternKitPage() {
       </P>
 
       {/* GT — group tiles */}
-      <P bar={{ id: 'pk-gt', code: 'GT', name: 'Group tiles', variant: 'photo', role: 'signature', isNew: true, job: 'The Industries hub: one row per group, its one photo under its name, tiles that fill every row.' }}>
+      <P bar={{ id: 'pk-gt', code: 'GT', name: 'Group tiles', variant: 'photo', role: 'signature', isNew: true, job: 'The Industries hub: one row per group, its one photo in the first cell, tiles that fill every row.' }}>
         <Band surface="paper" id="gt-photo">
           <GroupTiles
             variant="photo"
