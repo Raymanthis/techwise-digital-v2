@@ -63,6 +63,18 @@ describe('industry sequences', () => {
     }
   })
 
+  it('without rules, no two sectors open alike and no section is lost but the rules', () => {
+    // The openings are compared by pattern, so the variants of one pattern (rows or icons) still count as the same.
+    const kind = (x: { code: string; variant: string }) => (x.code === 'fit' ? (x.variant === 'icons' ? 'RG' : 'IX') : x.code === 'challenges' ? (x.variant === 'pairs' ? 'RG' : x.variant === 'answer' ? 'PR' : 'SA') : `${x.code}:${x.variant}`)
+    const openings = SLUGS.map((s) => {
+      const q = industrySequence(s, null, { rules: false })
+      assert.ok(!q.some((x) => x.code === 'compliance'), s)
+      assert.deepEqual(q.map((x) => x.code).sort(), industrySequence(s).map((x) => x.code).filter((c) => c !== 'compliance').sort(), s)
+      return q.slice(0, 2).map(kind).join('|')
+    })
+    assert.equal(new Set(openings).size, SLUGS.length, openings.join(' / '))
+  })
+
   it('an unknown industry takes its group default, else the commerce default', () => {
     assert.equal(industrySequence('x', 'public-social'), GROUP_DEFAULTS['public-social'])
     assert.equal(industrySequence('x', 'financial-professional'), GROUP_DEFAULTS['financial-professional'])
