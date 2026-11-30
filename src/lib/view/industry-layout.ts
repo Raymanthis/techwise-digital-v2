@@ -46,11 +46,28 @@ export const GROUP_DEFAULTS: Record<string, IndustrySection[]> = {
   'public-social': [L('boxed'), C('answer'), X('ledger'), V('lists'), R, Q, E],
 }
 
+/**
+ * The sequences for a page that shows no rules (the live site while every note is flagged for the client's review).
+ * Taking the rules out of the plan alone would leave several sectors opening alike, so those four are re-ordered;
+ * every other sector simply loses the rules band.
+ */
+export const INDUSTRY_SEQUENCES_WITHOUT_RULES: Record<string, IndustrySection[]> = {
+  'legal-professional': [X('switch'), C('answer'), V('lists'), Q, E],
+  manufacturing: [C('answer'), V('lists'), X('ledger'), R, Q, E],
+  'energy-utilities': [V('lists'), X('ledger'), C('answer'), Q, E],
+  'public-sector-government': [C('answer'), V('icons'), X('ledger'), Q, E],
+}
+
 const FALLBACK: IndustrySection[] = GROUP_DEFAULTS['commerce-industry']
 
-/** The planned sequence for an industry: its own, else its group's default, else the commerce default. */
-export function industrySequence(slug: string, group?: string | null): IndustrySection[] {
-  return INDUSTRY_SEQUENCES[slug] ?? (group ? GROUP_DEFAULTS[group] : undefined) ?? FALLBACK
+/**
+ * The planned sequence for an industry: its own, else its group's default, else the commerce default. With
+ * `rules: false` (nothing in the compliance list may be shown) the rules-free version.
+ */
+export function industrySequence(slug: string, group?: string | null, { rules = true }: { rules?: boolean } = {}): IndustrySection[] {
+  if (!rules && INDUSTRY_SEQUENCES_WITHOUT_RULES[slug]) return INDUSTRY_SEQUENCES_WITHOUT_RULES[slug]
+  const full = INDUSTRY_SEQUENCES[slug] ?? (group ? GROUP_DEFAULTS[group] : undefined) ?? FALLBACK
+  return rules ? full : full.filter((s) => s.code !== 'compliance')
 }
 
 /** The sequence reduced to the sections that have something to show. */
