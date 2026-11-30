@@ -49,6 +49,7 @@ for (const p of paths) {
       else if (has('.icon-tile') && has('ol')) code = 'SR'
       else if (has('.text-statement')) code = 'ST'
       else if (has('.btn') && has('h2.text-h1')) code = 'CB'
+      else if (has('.photo') && has('.btn')) code = 'FS:photo'
       return `${code}/${surface}`
     }),
   )
