@@ -1,4 +1,5 @@
 import { ArticleCard } from '@/components/patterns/Cards'
+import { RelatedList } from '@/components/patterns/RelatedList'
 import { SectionHead } from '@/components/patterns/SectionHead'
 import { listArticles } from '@/lib/cms'
 import { dayMonthYear, isoDate } from '@/lib/view/format'
@@ -10,8 +11,9 @@ import type { LatestArticlesBlock as LatestArticlesData } from '@/payload-types'
 import { sectionHeading } from './shared'
 
 /**
- * Latest insights (paper): three article cards, newest first, with an "All …" link named after the Insights item
- * in the main menu. No published articles → no section.
+ * RC — latest insights (paper): three article cards, newest first, with an "All …" link named after the Insights
+ * item in the main menu; `layout: list` sets them as ruled rows (topic tag, title, date · read time) for a page
+ * that already has its one card grid. No published articles → no section.
  */
 export async function LatestArticlesBlock({ block }: { block: LatestArticlesData }) {
   const [articles, header, copy] = await Promise.all([listArticles({ limit: block.limit ?? 3 }), siteHeader(), siteCopy()])
@@ -31,6 +33,17 @@ export async function LatestArticlesBlock({ block }: { block: LatestArticlesData
             className="mb-12 lg:mb-16"
           />
         )}
+        {block.layout === 'list' ? (
+          <RelatedList
+            items={articles.map((a) => ({
+              key: String(a.id),
+              kind: typeof a.topic === 'object' && a.topic ? a.topic.title : '',
+              title: a.title,
+              href: `/insights/${a.slug}`,
+              meta: [a.publishedAt ? dayMonthYear(a.publishedAt) : null, a.readingTime ? fill(copy.labels?.readTime, { n: a.readingTime }) : null].filter(Boolean).join(' · ') || null,
+            }))}
+          />
+        ) : (
         <div className={`grid gap-4 ${articles.length >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'}`}>
           {articles.map((a) => {
             const topic = typeof a.topic === 'object' && a.topic ? a.topic.title : undefined
@@ -54,6 +67,7 @@ export async function LatestArticlesBlock({ block }: { block: LatestArticlesData
             )
           })}
         </div>
+        )}
       </div>
     </section>
   )
