@@ -3,7 +3,7 @@
 // Per path at 1440×900 and 390×844 (reduced motion, consent preset, ?preloader=off): status 200, one <h1>, no horizontal
 // overflow, axe 0 serious/critical, footer ends "Powered by Raymanthis" linked, no stand-in text, no photo fallback,
 // first section heading above the fold (1440), surface rhythm (no two neighbouring bands on one surface, no two dark
-// bands touching), at most one card grid (the ink case-study pair is not a grid), every internal link resolves (1440), no console errors.
+// bands touching), at most one card-grid section (a grouped directory's per-group grids count once; the ink case-study pair is not a grid), every internal link resolves (1440), no console errors.
 import { createRequire } from 'node:module'
 const require = createRequire(new URL('../../package.json', import.meta.url))
 const { chromium } = require('@playwright/test')
@@ -42,7 +42,7 @@ for (const p of paths) {
     const dark = (s) => s === 'ink' || s === 'photo'
     const clash = bands.map((s, i) => (i && (s === bands[i - 1] || (dark(s) && dark(bands[i - 1]))) ? `${i}:${bands[i - 1]}→${s}` : null)).filter(Boolean)
     check(`${n}: surface rhythm`, !clash.length, `${bands.join(' ')}${clash.length ? ` | clash ${clash.join(', ')}` : ''}`)
-    const grids = await page.evaluate(() => [...document.querySelectorAll('main ul, main ol, main div')].filter((el) => [...el.children].filter((c) => c.matches('.card, li:has(> .card), li:has(> article.card), div:has(> article.card)')).length >= 2).filter((el) => !el.querySelector(':scope > .card--ink, :scope > * > .card--ink')).filter((el) => !el.parentElement?.closest('[data-card-grid]') && (el.setAttribute('data-card-grid', ''), true)).length)
+    const grids = await page.evaluate(() => [...document.querySelectorAll('main ul, main ol, main div')].filter((el) => [...el.children].filter((c) => c.matches('.card, li:has(> .card), li:has(> article.card), div:has(> article.card)')).length >= 2).filter((el) => !el.querySelector(':scope > .card--ink, :scope > * > .card--ink')).filter((el) => !el.parentElement?.closest('[data-card-grid]') && (el.setAttribute('data-card-grid', ''), true)).map((el) => el.closest('section')).filter((sec, i, all) => all.indexOf(sec) === i).length)
     check(`${n}: at most one card grid`, grids <= 1, String(grids))
     if (w === 1440) {
       const fold = await page.evaluate(() => { const h = document.querySelector('main > section:nth-of-type(2) h2'); const r = h?.getBoundingClientRect(); return r ? Math.round(r.bottom) : null })
