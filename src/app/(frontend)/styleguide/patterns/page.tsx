@@ -278,10 +278,14 @@ export default async function PatternKitPage() {
           <RuledGrid items={challenges} variant="pairs" />
         </Band>
       </P>
-      <P bar={{ code: 'RG', name: 'Ruled grid', variant: 'icons', role: 'workhorse', isNew: true, job: 'Services that fit a sector: each service’s own icon tile, name and short line.' }}>
+      <P bar={{ code: 'RG', name: 'Ruled grid', variant: 'icons', role: 'workhorse', isNew: true, job: 'Services that fit a sector: each service’s icon, name and line; its platforms as tag links underneath.' }}>
         <Band surface="paper" id="rg-icons" headingId="rg-icons-title">
           <SectionHead heading={ip.servicesHeading ?? ''} id="rg-icons-title" className="mb-12" />
-          <RuledGrid variant="icons" items={financeServices.slice(0, 6).map((s) => ({ key: String(s.id), title: s.title, line: s.navSummary, icon: <LucideIcon icon={s.icon} /> }))} />
+          <RuledGrid
+            variant="icons"
+            items={financeServices.slice(0, 6).map((s) => ({ key: String(s.id), title: s.title, line: s.navSummary, href: `/services/${s.slug}`, icon: <LucideIcon icon={s.icon} /> }))}
+            links={{ label: label(ip.platformsHeading), items: financePlatforms.map((x) => ({ key: String(x.id), label: x.title, href: `/platforms/${x.slug}` })) }}
+          />
         </Band>
       </P>
 
