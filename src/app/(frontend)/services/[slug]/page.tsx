@@ -15,7 +15,7 @@ import { OptionCards } from '@/components/patterns/OptionCards'
 import { SectionHead } from '@/components/patterns/SectionHead'
 import { SignList } from '@/components/patterns/SignList'
 import { StickySplit, stickySplitGrid } from '@/components/patterns/StickySplit'
-import { TiersTable, type TierRow } from '@/components/patterns/TiersTable'
+import { TiersTable } from '@/components/patterns/TiersTable'
 import { LucideIcon } from '@/components/ui/LucideIcon'
 import { getSeoDefaults, getServiceBySlug, listServices } from '@/lib/cms'
 import { mediaSrc } from '@/lib/cms/media'
@@ -24,9 +24,10 @@ import { caseCard } from '@/lib/view/case-study'
 import { fill, label } from '@/lib/view/copy'
 import { enquiryCopy, interestOptions } from '@/lib/view/enquiry'
 import { toImage } from '@/lib/view/image'
+import { tierRows } from '@/lib/view/tiers'
 import { optionLabel, OPTIONS } from '@/lib/view/options'
 import { siteCopy, siteFacts, sitePlatforms, siteServices } from '@/lib/view/site'
-import type { CaseStudy, Faq, Industry, Platform, SiteCopy, SupportTier } from '@/payload-types'
+import type { CaseStudy, Faq, Industry, Platform, SupportTier } from '@/payload-types'
 
 type Params = { slug: string }
 
@@ -57,34 +58,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     alternates: { canonical: `/services/${service.slug}` },
     ...(image ? { openGraph: { images: [{ url: image }] } } : {}),
   }
-}
-
-/** Support plans: the Site copy row names, the tiers' values; rows whose figures are all hidden are left out. */
-function tierRows(tiers: SupportTier[], names: NonNullable<NonNullable<SiteCopy['servicePage']>['tierRows']>): { rows: TierRow[]; figuresHidden: boolean } {
-  const rows: TierRow[] = []
-  let figuresHidden = false
-  const text = (name: string | null | undefined, values: (string | null | undefined)[], sub = false) => {
-    if (!label(name)) return
-    if (values.every((v) => !v)) return void (figuresHidden = true)
-    rows.push({ kind: 'text', label: name!, values: values.map((v) => v ?? null), sub })
-  }
-  const check = (name: string | null | undefined, values: (boolean | null | undefined)[]) => {
-    if (label(name)) rows.push({ kind: 'check', label: name!, values: values.map(Boolean) })
-  }
-  text(names.hoursOfCover, tiers.map((t) => t.hoursOfCover))
-  const targets = (['p1', 'p2', 'p3'] as const).map((p) => ({ name: names[p], values: tiers.map((t) => t.responseTargets?.[p]) }))
-  const shown = targets.filter((t) => label(t.name) && t.values.some(Boolean))
-  if (targets.some((t) => t.values.every((v) => !v))) figuresHidden = true
-  if (shown.length && label(names.responseTargets)) {
-    rows.push({ kind: 'group', label: names.responseTargets! })
-    shown.forEach((t) => text(t.name, t.values, true))
-  }
-  check(names.accountManagement, tiers.map((t) => t.accountManagement))
-  check(names.quarterlyReview, tiers.map((t) => t.quarterlyReview))
-  check(names.proactiveMonitoring, tiers.map((t) => t.proactiveMonitoring))
-  check(names.securityAudit, tiers.map((t) => t.securityAudit))
-  text(names.priceFrom, tiers.map((t) => t.priceFrom))
-  return { rows, figuresHidden }
 }
 
 type Section = { key: string; ink?: boolean; render: (surface: 'paper' | 'white' | 'ink') => ReactNode }
