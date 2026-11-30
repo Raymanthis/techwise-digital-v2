@@ -14,6 +14,22 @@ export const heroBlock: Block = {
         { label: 'Split', value: 'split' },
       ],
     },
+    {
+      name: 'jump',
+      type: 'select',
+      label: 'Jump list',
+      defaultValue: 'none',
+      options: [
+        { label: 'None', value: 'none' },
+        { label: 'Service groups', value: 'serviceGroups' },
+        { label: 'Platform families', value: 'platformFamilies' },
+        { label: 'Industry groups', value: 'industryGroups' },
+      ],
+      admin: {
+        description: 'Plain and split heroes only: a short list beside the title that jumps to each group further down, with how many pages it holds.',
+        condition: (_, siblingData) => siblingData?.variant !== 'photo',
+      },
+    },
     { name: 'eyebrow', type: 'text' },
     { name: 'heading', type: 'text', required: true },
     { name: 'lead', type: 'textarea' },
