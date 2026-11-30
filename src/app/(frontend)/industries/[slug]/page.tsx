@@ -92,7 +92,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
   const ids = { challenges: 'challenges', scenarios: 'scenarios', compliance: 'compliance', services: 'services', platforms: 'platforms', work: 'related-work', faqs: 'faqs', enquire: 'enquire' }
   const h = (key: keyof typeof ids) => `${ids[key]}-title`
 
-  const sequence = industrySequence(industry.slug, industry.group)
+  const sequence = industrySequence(industry.slug, industry.group, { rules: rules.length > 0 && Boolean(label(ip.complianceHeading)) })
   const sections: Section[] = []
 
   for (const item of sequence) {
