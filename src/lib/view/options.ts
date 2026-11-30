@@ -26,8 +26,11 @@ function findField(fields: Field[], name: string): Field | undefined {
   return undefined
 }
 
+/** A select's options; `name` may be a path into a named array or group, e.g. `whatWeDo.verb`. */
 function optionsOf(collection: CollectionConfig, name: string): Option[] {
-  const field = findField(collection.fields, name)
+  const [head, ...rest] = name.split('.')
+  let field = findField(collection.fields, head)
+  for (const part of rest) field = field && 'fields' in field && Array.isArray(field.fields) ? findField(field.fields, part) : undefined
   if (!field || field.type !== 'select') return []
   return field.options.map((o) => (typeof o === 'string' ? { label: o, value: o } : { label: String(o.label), value: o.value }))
 }
@@ -38,6 +41,8 @@ function optionsOf(collection: CollectionConfig, name: string): Option[] {
  */
 export const OPTIONS = {
   serviceGroup: optionsOf(Services, 'group'),
+  serviceNeed: optionsOf(Services, 'needs'),
+  platformVerb: optionsOf(Platforms, 'whatWeDo.verb'),
   platformFamily: optionsOf(Platforms, 'family'),
   industryGroup: optionsOf(Industries, 'group'),
   courseTopic: optionsOf(Courses, 'topic'),
