@@ -17,6 +17,39 @@ export function CtaBandBlock({ block, surface = 'paper' }: { block: CtaBandData;
   if (!block.heading && !primary) return null
   const image = toImage(block.image, 'hero')
   const headingId = block.id ? `cta-${block.id}` : undefined
+  const buttons = (primary || secondary) && (
+    <div className="mt-10 flex flex-wrap gap-3">
+      {primary && <ButtonLink href={primary.href}>{primary.label}</ButtonLink>}
+      {secondary && (
+        <ButtonLink href={secondary.href} variant={image ? 'ghost' : 'outline'}>
+          {secondary.label}
+        </ButtonLink>
+      )}
+    </div>
+  )
+
+  // Without a photo there is nothing to fill the right half, so the band splits: the heading on the left, the line
+  // and the buttons on the right, both resting on the same baseline.
+  if (!image) {
+    return (
+      <section className={`surface-${surface} border-b hairline`} aria-labelledby={block.heading ? headingId : undefined}>
+        <div className="wrap py-[clamp(5rem,3.5rem+6vw,9rem)] grid gap-8 lg:grid-cols-12 lg:gap-x-10 lg:items-end" data-reveal>
+          <div className="lg:col-span-7">
+            {block.eyebrow && <Eyebrow className="mb-6">{block.eyebrow}</Eyebrow>}
+            {block.heading && (
+              <h2 id={headingId} className="text-h1 max-w-[16ch]">
+                {block.heading}
+              </h2>
+            )}
+          </div>
+          <div className="lg:col-span-5 [&>div]:mt-8">
+            {block.body && <p className="text-lead muted max-w-[46ch]">{block.body}</p>}
+            {buttons}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className={`relative overflow-hidden ${image ? 'surface-photo bg-ink-900 text-on-dark' : `surface-${surface} border-b hairline`}`} aria-labelledby={block.heading ? headingId : undefined}>
@@ -34,16 +67,7 @@ export function CtaBandBlock({ block, surface = 'paper' }: { block: CtaBandData;
             </h2>
           )}
           {block.body && <p className={`mt-6 text-lead max-w-[46ch] ${image ? 'text-on-dark-muted' : 'muted'}`}>{block.body}</p>}
-          {(primary || secondary) && (
-            <div className="mt-10 flex flex-wrap gap-3">
-              {primary && <ButtonLink href={primary.href}>{primary.label}</ButtonLink>}
-              {secondary && (
-                <ButtonLink href={secondary.href} variant={image ? 'ghost' : 'outline'}>
-                  {secondary.label}
-                </ButtonLink>
-              )}
-            </div>
-          )}
+          {buttons}
         </div>
       </div>
     </section>
