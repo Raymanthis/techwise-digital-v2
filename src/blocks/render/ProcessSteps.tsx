@@ -1,5 +1,6 @@
 import { LifeBuoy, Search, Wrench, type LucideIcon } from 'lucide-react'
 
+import { DeliveryTrack } from '@/components/patterns/DeliveryTrack'
 import { SectionHead } from '@/components/patterns/SectionHead'
 import { StepsRow } from '@/components/patterns/StepsRow'
 import { fill } from '@/lib/view/copy'
@@ -12,7 +13,8 @@ import { sectionHeading } from './shared'
 const STEP_ICONS: LucideIcon[] = [Search, Wrench, LifeBuoy]
 
 /**
- * How we work (white): the style guide's principles row with the three steps from the How we work global. The
+ * SR / DT — how we work: the three steps from the How we work global, as the style guide's principles row (white)
+ * or, with `layout: track`, the numbered delivery track (ink; light when the page's rhythm puts it on paper). The
  * square prev/next buttons only appear when there are more steps than fit, which three never are; the action
  * link to the How we work page (named by that page's title) takes their place top-right.
  */
@@ -24,7 +26,7 @@ export async function ProcessStepsBlock({ block }: { block: ProcessStepsData }) 
   const head = sectionHeading(block)
   const headingId = block.id ? `steps-${block.id}` : undefined
   return (
-    <section className="surface-white" aria-labelledby={head ? headingId : undefined}>
+    <section className={block.layout === 'track' ? 'surface-ink' : 'surface-white'} aria-labelledby={head ? headingId : undefined}>
       <div className="wrap section" data-reveal>
         {head && (
           <SectionHead
@@ -35,12 +37,16 @@ export async function ProcessStepsBlock({ block }: { block: ProcessStepsData }) 
             className="mb-14 lg:mb-20"
           />
         )}
-        <StepsRow
-          items={steps.map((s, i) => {
-            const Icon = STEP_ICONS[i] ?? Wrench
-            return { key: s.id ?? String(i), icon: <Icon />, label: fill(copy.labels?.step, { n: i + 1 }) ?? '', title: s.title, body: s.summary }
-          })}
-        />
+        {block.layout === 'track' ? (
+          <DeliveryTrack steps={steps.map((s, i) => ({ key: s.id ?? String(i), title: s.title, body: s.summary }))} />
+        ) : (
+          <StepsRow
+            items={steps.map((s, i) => {
+              const Icon = STEP_ICONS[i] ?? Wrench
+              return { key: s.id ?? String(i), icon: <Icon />, label: fill(copy.labels?.step, { n: i + 1 }) ?? '', title: s.title, body: s.summary }
+            })}
+          />
+        )}
       </div>
     </section>
   )
