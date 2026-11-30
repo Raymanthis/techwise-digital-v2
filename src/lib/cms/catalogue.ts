@@ -123,3 +123,53 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
   })
   return docs[0] ?? null
 }
+
+/**
+ * One platform by its slug, with what its page draws filled in: parent, services (its "what we do" rows), courses,
+ * articles and FAQs. Null when there is none, or when the live site may not show it.
+ */
+export async function getPlatformBySlug(slug: string): Promise<Platform | null> {
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) return null
+  const payload = await getCms()
+  const { docs } = await payload.find({
+    collection: 'platforms',
+    where: publishedOnly({ slug: { equals: slug } }),
+    limit: 1,
+    depth: 2,
+    ...readOptions(),
+  })
+  return docs[0] ?? null
+}
+
+/**
+ * One industry by its slug, with services, platforms, FAQs and case studies filled in. Null when there is none, or
+ * when the live site may not show it. Compliance notes still flagged for the client's review are the page's to
+ * leave out on the live site.
+ */
+export async function getIndustryBySlug(slug: string): Promise<Industry | null> {
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) return null
+  const payload = await getCms()
+  const { docs } = await payload.find({
+    collection: 'industries',
+    where: publishedOnly({ slug: { equals: slug } }),
+    limit: 1,
+    depth: 2,
+    ...readOptions(),
+  })
+  return docs[0] ?? null
+}
+
+/** Industries that list a platform (its "Where we see it used"), in menu order. */
+export async function listIndustriesUsing(platformId: number): Promise<Industry[]> {
+  const payload = await getCms()
+  const { docs } = await payload.find({
+    collection: 'industries',
+    where: publishedOnly({ platforms: { contains: platformId } }),
+    sort: 'order',
+    limit: 100,
+    pagination: false,
+    depth: 0,
+    ...readOptions(),
+  })
+  return docs
+}
