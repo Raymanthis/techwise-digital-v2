@@ -1,32 +1,32 @@
-import { Mail, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Fragment, type ReactNode } from 'react'
 
-import { EnquiryForm, type EnquiryCopy } from '@/components/forms/EnquiryForm'
 import { allocateSurfaces, Band } from '@/components/page/Band'
 import { absoluteUrl, Breadcrumb, jsonLd } from '@/components/page/Breadcrumb'
 import { PageHeader } from '@/components/page/PageHeader'
 import { CaseStudyCard, TestimonialCard } from '@/components/patterns/Cards'
 import { Deliverables } from '@/components/patterns/Deliverables'
 import { DeliveryTrack } from '@/components/patterns/DeliveryTrack'
+import { EnquiryBand } from '@/components/patterns/EnquiryBand'
 import { FaqList, faqStructuredData } from '@/components/patterns/FaqList'
-import { IndexRow } from '@/components/patterns/IndexRow'
+import { IndexColumns, type IndexGroup } from '@/components/patterns/IndexColumns'
+import { OptionCards } from '@/components/patterns/OptionCards'
 import { SectionHead } from '@/components/patterns/SectionHead'
 import { SignList } from '@/components/patterns/SignList'
+import { StickySplit, stickySplitGrid } from '@/components/patterns/StickySplit'
 import { TiersTable, type TierRow } from '@/components/patterns/TiersTable'
-import { ButtonLink } from '@/components/ui/Button'
 import { LucideIcon } from '@/components/ui/LucideIcon'
-import type { SelectOption } from '@/components/ui/Select'
 import { getSeoDefaults, getServiceBySlug, listServices } from '@/lib/cms'
 import { mediaSrc } from '@/lib/cms/media'
 import { isStaging } from '@/lib/site-mode'
 import { caseCard } from '@/lib/view/case-study'
 import { fill, label } from '@/lib/view/copy'
+import { enquiryCopy, interestOptions } from '@/lib/view/enquiry'
 import { toImage } from '@/lib/view/image'
 import { optionLabel, OPTIONS } from '@/lib/view/options'
 import { siteCopy, siteFacts, sitePlatforms, siteServices } from '@/lib/view/site'
-import type { CaseStudy, Faq, Industry, Platform, Service, SiteCopy, SupportTier } from '@/payload-types'
+import type { CaseStudy, Faq, Industry, Platform, SiteCopy, SupportTier } from '@/payload-types'
 
 type Params = { slug: string }
 
@@ -87,40 +87,6 @@ function tierRows(tiers: SupportTier[], names: NonNullable<NonNullable<SiteCopy[
   return { rows, figuresHidden }
 }
 
-/** The enquiry form's choices: services and platforms in groups, then training and "something else". */
-function interestOptions(services: Service[], platforms: Platform[], ef: NonNullable<SiteCopy['enquiryForm']>): SelectOption[] {
-  return [
-    ...(label(ef.interestServices) ? services.map((s) => ({ value: `service:${s.slug}`, label: s.title, group: ef.interestServices! })) : []),
-    ...(label(ef.interestPlatforms) ? platforms.map((p) => ({ value: `platform:${p.slug}`, label: p.title, group: ef.interestPlatforms! })) : []),
-    ...(label(ef.interestTraining) ? [{ value: 'training', label: ef.interestTraining! }] : []),
-    ...(label(ef.interestOther) ? [{ value: 'other', label: ef.interestOther! }] : []),
-  ]
-}
-
-function enquiryCopy(ef: NonNullable<SiteCopy['enquiryForm']>): EnquiryCopy {
-  const pick = <K extends keyof typeof ef>(k: K) => (typeof ef[k] === 'string' ? label(ef[k] as string) : undefined)
-  const e = ef.errors ?? {}
-  return {
-    nameLabel: pick('nameLabel'),
-    companyLabel: pick('companyLabel'),
-    emailLabel: pick('emailLabel'),
-    phoneLabel: pick('phoneLabel'),
-    interestLabel: pick('interestLabel'),
-    interestPlaceholder: pick('interestPlaceholder'),
-    messageLabel: pick('messageLabel'),
-    messagePlaceholder: pick('messagePlaceholder'),
-    optional: pick('optional'),
-    consent: pick('consent'),
-    privacyLabel: pick('privacyLabel'),
-    privacyHref: pick('privacyHref'),
-    button: pick('button'),
-    sending: pick('sending'),
-    successHeading: pick('successHeading'),
-    successBody: pick('successBody'),
-    errors: Object.fromEntries(Object.entries(e).filter(([k, v]) => k !== 'id' && typeof v === 'string' && v.trim())),
-  }
-}
-
 type Section = { key: string; ink?: boolean; render: (surface: 'paper' | 'white' | 'ink') => ReactNode }
 
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
@@ -158,15 +124,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     sections.push({
       key: 'signs',
       render: (surface) => (
-        <Band surface={surface} id={ids.signs} headingId={h('signs')} className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-4">
-            <h2 id={h('signs')} className="text-h2 max-w-[12ch] lg:sticky lg:top-[96px]">
-              {sp.signsHeading}
-            </h2>
-          </div>
-          <div className="lg:col-span-8">
+        <Band surface={surface} id={ids.signs} headingId={h('signs')} className={stickySplitGrid}>
+          <StickySplit heading={sp.signsHeading!} headingId={h('signs')}>
             <SignList items={signs.map((s, i) => ({ key: s.id ?? String(i), text: s.text }))} />
-          </div>
+          </StickySplit>
         </Band>
       ),
     })
@@ -207,39 +168,27 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const platformCol = platforms.length > 0 && label(sp.platformsHeading)
   const industryCol = industries.length > 0 && label(sp.industriesHeading)
   if (platformCol || industryCol) {
-    const both = platformCol && industryCol
+    const lists: IndexGroup[] = []
+    if (platformCol)
+      lists.push({
+        key: 'platforms',
+        label: sp.platformsHeading!,
+        headingId: h('platforms'),
+        items: platforms.map((p) => ({ key: p.id, href: `/platforms/${p.slug}`, icon: p.icon, title: p.title, line: p.navSummary })),
+      })
+    if (industryCol)
+      lists.push({
+        key: 'industries',
+        label: sp.industriesHeading!,
+        headingId: h('industries'),
+        id: platformCol ? ids.industries : undefined,
+        items: industries.map((i) => ({ key: i.id, href: `/industries/${i.slug}`, icon: i.icon, title: i.title })),
+      })
     sections.push({
       key: 'links',
       render: (surface) => (
-        <Band surface={surface} id={platformCol ? ids.platforms : ids.industries} headingId={platformCol ? h('platforms') : h('industries')} className={`grid gap-x-10 gap-y-16 ${both ? 'lg:grid-cols-2' : ''}`}>
-          {platformCol && (
-            <div className={`min-w-0 ${both ? '' : 'lg:w-2/3'}`}>
-              <h2 id={h('platforms')} className="text-h2 mb-10">
-                {sp.platformsHeading}
-              </h2>
-              <ul className="border-t hairline">
-                {platforms.map((p) => (
-                  <li key={p.id} className="border-b hairline">
-                    <IndexRow href={`/platforms/${p.slug}`} icon={p.icon} title={p.title} line={p.navSummary} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {industryCol && (
-            <div id={platformCol ? ids.industries : undefined} className={`min-w-0 ${both ? '' : 'lg:w-2/3'}`}>
-              <h2 id={h('industries')} className="text-h2 mb-10">
-                {sp.industriesHeading}
-              </h2>
-              <ul className="border-t hairline">
-                {industries.map((i) => (
-                  <li key={i.id} className="border-b hairline">
-                    <IndexRow href={`/industries/${i.slug}`} icon={i.icon} title={i.title} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        <Band surface={surface} id={platformCol ? ids.platforms : ids.industries} headingId={platformCol ? h('platforms') : h('industries')}>
+          <IndexColumns variant="lists" groups={lists} />
         </Band>
       ),
     })
@@ -269,24 +218,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       render: (surface) => (
         <Band surface={surface} id={ids.ways} headingId={h('ways')}>
           <SectionHead heading={sp.engagementHeading!} id={h('ways')} className="mb-12 lg:mb-16" />
-          <ul className={`grid gap-4 ${options.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
-            {options.map((o, i) => (
-              <li key={o.id ?? i} className="card p-7 lg:p-8 flex flex-col">
-                <span className="caps-micro muted tabular-nums" aria-hidden>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-8 text-h3">{o.title}</h3>
-                {o.body && <p className="mt-4 text-[15px] muted leading-relaxed">{o.body}</p>}
-                {o.cta && (
-                  <div className="mt-auto pt-8">
-                    <ButtonLink href={`#${ids.enquire}`} variant="outline" size="sm" data-engagement={o.title}>
-                      {o.cta}
-                    </ButtonLink>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+          <OptionCards items={options.map((o, i) => ({ key: o.id ?? String(i), title: o.title, body: o.body, cta: o.cta, href: `#${ids.enquire}` }))} />
         </Band>
       ),
     })
@@ -311,15 +243,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     sections.push({
       key: 'faqs',
       render: (surface) => (
-        <Band surface={surface} id={ids.faqs} headingId={h('faqs')} className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-4">
-            <h2 id={h('faqs')} className="text-h2 max-w-[12ch] lg:sticky lg:top-[96px]">
-              {sp.faqHeading}
-            </h2>
-          </div>
-          <div className="lg:col-span-8">
+        <Band surface={surface} id={ids.faqs} headingId={h('faqs')} className={stickySplitGrid}>
+          <StickySplit heading={sp.faqHeading!} headingId={h('faqs')}>
             <FaqList faqs={faqs} />
-          </div>
+          </StickySplit>
         </Band>
       ),
     })
@@ -331,48 +258,18 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     sections.push({
       key: 'enquire',
       render: (surface) => (
-        <Band surface={surface} id={ids.enquire} headingId={ctaHeading ? h('enquire') : undefined} className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-5 flex flex-col">
-            {ctaHeading && (
-              <h2 id={h('enquire')} className="text-h2 max-w-[18ch]">
-                {ctaHeading}
-              </h2>
-            )}
-            {sp.ctaBody && <p className="mt-6 text-lead muted max-w-[40ch]">{sp.ctaBody}</p>}
-            {bookCall && (
-              <div className="mt-10">
-                <ButtonLink href={bookCall.href} variant="outline">
-                  {bookCall.label}
-                </ButtonLink>
-              </div>
-            )}
-            {(facts.phoneMain || facts.emailEnquiries) && (
-              <ul className="mt-auto pt-12 grid gap-3 text-[15px]">
-                {facts.phoneMain && (
-                  <li>
-                    <a href={`tel:${facts.phoneMain.replace(/[^\d+]/g, '')}`} className="inline-flex items-center gap-3 prose-link no-underline hover:underline">
-                      <Phone size={16} aria-hidden /> {facts.phoneMain}
-                    </a>
-                  </li>
-                )}
-                {facts.emailEnquiries && (
-                  <li>
-                    <a href={`mailto:${facts.emailEnquiries}`} className="inline-flex items-center gap-3 prose-link no-underline hover:underline">
-                      <Mail size={16} aria-hidden /> {facts.emailEnquiries}
-                    </a>
-                  </li>
-                )}
-              </ul>
-            )}
-          </div>
-          {form && (
-            <div className="lg:col-span-7">
-              <div className="enquiry-card">
-                <EnquiryForm copy={form} options={interest} defaultInterest={`service:${service.slug}`} />
-              </div>
-            </div>
-          )}
-        </Band>
+        <EnquiryBand
+          surface={surface}
+          id={ids.enquire}
+          heading={ctaHeading}
+          body={sp.ctaBody}
+          bookCall={bookCall}
+          phone={facts.phoneMain}
+          email={facts.emailEnquiries}
+          form={form}
+          options={interest}
+          defaultInterest={`service:${service.slug}`}
+        />
       ),
     })
   }
