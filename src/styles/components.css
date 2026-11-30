@@ -913,6 +913,10 @@
     .need-seg .seg-btn:first-child { grid-column: 1 / -1; }
   }
 
+  /* ---------- RG · icons: tag links under the grid ---------- */
+  .tag-link { transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out); }
+  .tag-link:hover, .tag-link:focus-visible { background: var(--ink-900); color: var(--on-dark); box-shadow: none; }
+
   /* ---------- RC · list: related courses and guides ---------- */
   .rel-list { border-top: 1px solid var(--tone-line); }
   .rel-list > li { border-bottom: 1px solid var(--tone-line); }
