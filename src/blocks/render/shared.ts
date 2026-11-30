@@ -4,6 +4,9 @@ import type { Media } from '@/payload-types'
 import { toImage, type ImageData } from '@/lib/view/image'
 import { internalPath, sitePage } from '@/lib/view/site'
 
+/** The page a block sits on, for blocks that name it (the opener's breadcrumb). */
+export type BlockPage = { title: string; path: string }
+
 /** A CMS button group as a link, or null when either half is missing (the button is then left out). */
 export function cta(group: { label?: string | null; href?: string | null } | null | undefined): { label: string; href: string } | null {
   return group?.label && group.href ? { label: group.label, href: group.href } : null
