@@ -1,10 +1,12 @@
-import { IndexRow } from '@/components/patterns/IndexRow'
+import { IndexColumns, type IndexItem } from '@/components/patterns/IndexColumns'
 import { SectionHead } from '@/components/patterns/SectionHead'
 import { OPTIONS } from '@/lib/view/options'
 import { siteMegaMenus, sitePlatforms } from '@/lib/view/site'
 import type { Platform, PlatformRowBlock as PlatformRowData } from '@/payload-types'
 
 import { sectionHeading } from './shared'
+
+const indexItem = (p: Platform): IndexItem => ({ key: p.id, href: `/platforms/${p.slug}`, icon: p.icon, title: p.title, line: p.navSummary })
 
 const parentId = (p: Platform) => (typeof p.parent === 'object' && p.parent ? p.parent.id : (p.parent ?? null))
 
@@ -35,29 +37,16 @@ export async function PlatformRowBlock({ block }: { block: PlatformRowData }) {
         {head && (
           <SectionHead {...head} id={headingId} action={hub ? { label: hub.hubLabel, href: hub.hubHref } : null} className="mb-12 lg:mb-16" />
         )}
-        <div className={`grid gap-x-10 gap-y-12 ${families.length >= 3 ? 'lg:grid-cols-3' : families.length === 2 ? 'md:grid-cols-2' : ''}`}>
-          {families.map((f) => (
-            <div key={f.value} className="min-w-0">
-              <h3 className="caps-micro muted mb-4">{f.label}</h3>
-              <ul className="border-t hairline">
-                {f.rows.map(({ platform, children }) => (
-                  <li key={platform.id} className="border-b hairline">
-                    <IndexRow href={`/platforms/${platform.slug}`} icon={platform.icon} title={platform.title} line={platform.navSummary} />
-                    {children.length > 0 && (
-                      <ul className="index-children">
-                        {children.map((c) => (
-                          <li key={c.id}>
-                            <IndexRow href={`/platforms/${c.slug}`} icon={c.icon} title={c.title} line={c.navSummary} child />
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <IndexColumns
+          groups={families.map((f) => ({
+            key: f.value,
+            label: f.label,
+            items: f.rows.map(({ platform, children }) => ({
+              ...indexItem(platform),
+              children: children.map(indexItem),
+            })),
+          }))}
+        />
       </div>
     </section>
   )
