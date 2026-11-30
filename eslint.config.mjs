@@ -8,6 +8,7 @@ const eslintConfig = [
     ignores: [
       '_local/**',
       '.next/**',
+      '.next-*/**',
       'media/**',
       'public/',
       'src/payload-types.ts',
