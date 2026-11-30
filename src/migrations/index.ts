@@ -4,6 +4,7 @@ import * as migration_20261128_221936_home_block_fields from './20261128_221936_
 import * as migration_20261128_233039_block_eyebrows from './20261128_233039_block_eyebrows';
 import * as migration_20261128_233127_site_copy from './20261128_233127_site_copy';
 import * as migration_20261129_224018_enquiry_form from './20261129_224018_enquiry_form';
+import * as migration_20261130_043620_pattern_kit from './20261130_043620_pattern_kit';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261129_224018_enquiry_form.up,
     down: migration_20261129_224018_enquiry_form.down,
-    name: '20261129_224018_enquiry_form'
+    name: '20261129_224018_enquiry_form',
+  },
+  {
+    up: migration_20261130_043620_pattern_kit.up,
+    down: migration_20261130_043620_pattern_kit.down,
+    name: '20261130_043620_pattern_kit'
   },
 ];
