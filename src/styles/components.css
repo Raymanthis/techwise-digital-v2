@@ -898,6 +898,9 @@
     .gt-group { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; padding-block: 48px; }
   }
   .gt-tile { height: 100%; padding: 24px; }
+  /* The group's photo fills its cell without setting the row's height. */
+  .gt-photo { min-height: 180px; }
+  .gt-photo img { position: absolute; inset: 0; }
   .gt-tile .card-chip { background: var(--paper-200); }
   .surface-white .gt-tile .card-chip { background: var(--color-white); }
 
