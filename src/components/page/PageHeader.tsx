@@ -1,11 +1,13 @@
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-import { ButtonLink } from '@/components/ui/Button'
+import { ButtonLink, Prompt } from '@/components/ui/Button'
 import { Picture } from '@/components/ui/Picture'
 import { Eyebrow } from '@/components/ui/Tag'
 import type { ImageData } from '@/lib/view/image'
 
 export type PageHeaderAction = { label: string; href: string; variant?: 'primary' | 'ghost' }
+export type PageHeaderJump = { label: string; href: string; count?: string }
 
 /**
  * The inner-page opener, shared by every template after Home. It continues the solid ink header (PRD §5) as one
@@ -15,7 +17,10 @@ export type PageHeaderAction = { label: string; href: string; variant?: 'primary
  *   to the band's edge and off the right of the screen; on phones it follows the text, full width.
  * - Without: an editorial split — the title large on the left, lead, buttons and `aside` (a course's price card,
  *   say) bottom-aligned on the right.
+ * - `jump` (hubs, the editorial form): a short ruled list under the lead that jumps to each group further down,
+ *   with how many pages it holds — the hub's contents at a glance.
  * Short titles are set at display size, long ones (product and service names run to 35 characters) at h1.
+ * `titleAs` is for the pattern previews only, where several openers share one page.
  */
 export function PageHeader({
   breadcrumb,
@@ -26,6 +31,9 @@ export function PageHeader({
   actions = [],
   media,
   aside,
+  jump,
+  jumpLabel,
+  titleAs: Title = 'h1',
   id = 'page-title',
 }: {
   breadcrumb?: ReactNode
@@ -37,6 +45,10 @@ export function PageHeader({
   actions?: PageHeaderAction[]
   media?: ImageData | null
   aside?: ReactNode
+  jump?: PageHeaderJump[]
+  /** The jump list's name, read out. Without it the list is left out. */
+  jumpLabel?: string
+  titleAs?: 'h1' | 'h2'
   id?: string
 }) {
   const titleSize = title.length > 24 ? 'text-h1' : 'text-display'
@@ -62,6 +74,22 @@ export function PageHeader({
     </div>
   )
   const leadLine = lead && <p className="text-lead text-on-dark-muted max-w-[46ch]">{lead}</p>
+  const jumps =
+    jump && jump.length > 0 && jumpLabel ? (
+      <nav aria-label={jumpLabel} className="head-jump">
+        <ul>
+          {jump.map((j) => (
+            <li key={j.href}>
+              <Link href={j.href} className="head-jump-row">
+                <span className="caps-label">{j.label}</span>
+                {j.count && <span className="caps-micro text-on-dark-muted tabular-nums">{j.count}</span>}
+                <Prompt />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ) : null
 
   return (
     <section className={`page-head surface-ink ${media ? 'page-head--media' : ''}`} aria-labelledby={id}>
@@ -71,9 +99,9 @@ export function PageHeader({
           <div className="page-head-main grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-6 grid gap-6">
               {kicker}
-              <h1 id={id} className={titleSize}>
+              <Title id={id} className={titleSize}>
                 {title}
-              </h1>
+              </Title>
               {leadLine}
               {buttons && <div className="mt-2">{buttons}</div>}
               {aside}
@@ -83,15 +111,16 @@ export function PageHeader({
           <div className="page-head-main grid lg:grid-cols-12 gap-x-10 gap-y-8 lg:items-end">
             <div className="lg:col-span-7 grid gap-7">
               {kicker}
-              <h1 id={id} className={`${titleSize} max-w-[15ch]`}>
+              <Title id={id} className={`${titleSize} max-w-[15ch]`}>
                 {title}
-              </h1>
+              </Title>
             </div>
-            {(leadLine || buttons || aside) && (
+            {(leadLine || buttons || aside || jumps) && (
               <div className="lg:col-span-5 grid gap-8 lg:pb-2">
                 {leadLine}
                 {buttons}
                 {aside}
+                {jumps}
               </div>
             )}
           </div>
