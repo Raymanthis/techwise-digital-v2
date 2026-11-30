@@ -8,11 +8,19 @@ import { sectionHeading } from './shared'
 import type { ProblemRowsBlock as ProblemRowsData } from '@/payload-types'
 
 /**
- * "Sound familiar?" (paper): the problem rows from the style guide, each with the fix's own icon. A problem
- * without a fix is not shown (it would lead nowhere).
+ * PR — "Sound familiar?" (paper): the problem rows from the style guide, each with the fix's own icon. A problem
+ * without a fix is not shown (it would lead nowhere). `source`: the ones marked for Home, or every problem a
+ * service (or a platform) fixes — a hub's own set.
  */
 export async function ProblemRowsBlock({ block }: { block: ProblemRowsData }) {
-  const [problems, services, platforms] = await Promise.all([listProblems({ home: true, limit: block.limit ?? 6 }), siteServices(), sitePlatforms()])
+  const source = block.source ?? 'home'
+  const [all, services, platforms] = await Promise.all([
+    source === 'home' ? listProblems({ home: true, limit: block.limit ?? 6 }) : listProblems(),
+    siteServices(),
+    sitePlatforms(),
+  ])
+  const kind = source === 'services' ? 'service' : source === 'platforms' ? 'platform' : null
+  const problems = kind ? all.filter((p) => p.fix?.kind === kind).slice(0, block.limit ?? 6) : all
   const items = problems.flatMap((p) => {
     if (!p.fix) return []
     const { kind, slug, title, href } = p.fix
