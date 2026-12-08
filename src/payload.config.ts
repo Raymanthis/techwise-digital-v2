@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -12,11 +13,17 @@ import { trainingCollections } from './collections/training'
 import { Users } from './collections/Users'
 import { globals } from './globals'
 import { siteMode } from './lib/site-mode'
+import { bunnyAdapter, bunnyConfig } from './lib/storage/bunny'
 
 // Fail the boot on a bad SITE_MODE value.
 siteMode()
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
+
+// Production uploads live on Bunny: Media goes to the storage zone under media/ and every doc and size URL points at
+// the CDN. Only production builds and servers use it, so `next dev` keeps files on disk at /api/media/file/….
+const bunny = bunnyConfig()
+const mediaOnBunny = process.env.NODE_ENV === 'production' && Boolean(bunny.cdnURL)
 
 export default buildConfig({
   admin: {
@@ -64,4 +71,18 @@ export default buildConfig({
     migrationDir: path.resolve(dirname, 'migrations'),
   }),
   sharp,
+  plugins: [
+    // `alwaysInsertFields` keeps the schema (the `prefix` column) the same with the plugin on or off.
+    cloudStoragePlugin({
+      enabled: mediaOnBunny,
+      alwaysInsertFields: true,
+      collections: {
+        media: {
+          adapter: mediaOnBunny ? bunnyAdapter('media/', bunny) : null,
+          disableLocalStorage: true,
+          disablePayloadAccessControl: true,
+        },
+      },
+    }),
+  ],
 })

@@ -1,7 +1,22 @@
-_local
+# Dependencies and build output are produced inside the image
 node_modules
 .next
-media
-.env*
+.next-*
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets and local environment: never baked into an image
+.env
+.env.*
 !.env.example
 private/
+
+# Local stores (uploads live on Bunny Storage in production)
+media
+
+# Local-only material, tests and reports
+_local
+.git
+tests
+test-results
+playwright-report

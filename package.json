@@ -24,18 +24,20 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off tsx src/seed/cli.ts",
     "seed:cmstest": "createdb techwise_cms_test 2>/dev/null; cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_cms_test NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off payload migrate && cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_cms_test NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off tsx src/seed/cli.ts",
     "seed:validate": "tsx src/seed/validate.ts",
-    "seed:fresh": "createdb techwise_seedcheck 2>/dev/null; cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_seedcheck NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off payload migrate:fresh --forceAcceptWarning && cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_seedcheck NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off tsx src/seed/cli.ts"
+    "seed:fresh": "createdb techwise_seedcheck 2>/dev/null; cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_seedcheck NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off payload migrate:fresh --forceAcceptWarning && cross-env DATABASE_URI=postgres://bigtank@localhost:5432/techwise_seedcheck NODE_OPTIONS=--no-deprecation PAYLOAD_DB_PUSH=off tsx src/seed/cli.ts",
+    "bunny:upload": "node --experimental-strip-types scripts/bunny-upload.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.92.1",
     "@payloadcms/next": "3.92.1",
+    "@payloadcms/plugin-cloud-storage": "3.92.1",
     "@payloadcms/richtext-lexical": "3.92.1",
     "@payloadcms/ui": "3.92.1",
     "cross-env": "7.0.3",
     "dotenv": "16.4.7",
     "graphql": "16.11.0",
     "leaflet": "1.9.4",
-    "lucide-react": "latest",
+    "lucide-react": "1.82.0",
     "next": "16.3.3",
     "payload": "3.92.1",
     "react": "19.2.6",
