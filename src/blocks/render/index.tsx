@@ -18,6 +18,15 @@ import { ProofBandBlock } from './ProofBand'
 import { ProofStripBlock } from './ProofStrip'
 import { ScenarioSpotlightBlock } from './ScenarioSpotlight'
 import { ServiceAccordionBlock } from './ServiceAccordion'
+import { RichTextBlock } from './RichText'
+import { MediaTextBlock } from './MediaText'
+import { FactsGridBlock } from './FactsGrid'
+import { TimelineBlock } from './Timeline'
+import { TeamGridBlock } from './TeamGrid'
+import { CertificationsStripBlock } from './CertificationsStrip'
+import { MapBlock } from './Map'
+import { FormEmbedBlock } from './FormEmbed'
+import { TiersTableBlock } from './TiersTable'
 import type { BlockPage } from './shared'
 import { UpcomingSessionsBlock } from './UpcomingSessions'
 
@@ -60,6 +69,24 @@ function RenderBlock({ block, page }: { block: LayoutBlock; page?: BlockPage }) 
       return <ScenarioSpotlightBlock block={block} />
     case 'faq':
       return <FaqBlock block={block} />
+    case 'richText':
+      return <RichTextBlock block={block} />
+    case 'mediaText':
+      return <MediaTextBlock block={block} />
+    case 'factsGrid':
+      return <FactsGridBlock block={block} />
+    case 'timeline':
+      return <TimelineBlock block={block} />
+    case 'teamGrid':
+      return <TeamGridBlock block={block} />
+    case 'certificationsStrip':
+      return <CertificationsStripBlock block={block} />
+    case 'map':
+      return <MapBlock block={block} />
+    case 'formEmbed':
+      return <FormEmbedBlock block={block} />
+    case 'tiersTable':
+      return <TiersTableBlock block={block} />
     default:
       return null
   }
