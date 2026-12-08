@@ -1,4 +1,5 @@
 import { token } from '../../core'
+import { trainingFaqKeys } from '../faqs'
 import { mediaKey } from '../media'
 
 /*
@@ -29,7 +30,14 @@ function trainingHub(): Record<string, unknown>[] {
       primaryCta: { label: 'See the courses', href: '#courses' },
       secondaryCta: { label: 'Training for your team', href: '/training/teams' },
     },
-    { blockType: 'upcomingSessions', limit: 6, eyebrow: 'Upcoming dates', heading: 'The next sessions, earliest first.' },
+    { blockType: 'faq', heading: 'Questions about booking and training', faqs: trainingFaqKeys().map((k) => token('faqs', k)) },
+    {
+      blockType: 'formEmbed',
+      blockName: 'Register interest',
+      form: 'register-interest',
+      heading: 'Can’t see a date that works?',
+      intro: 'Tell us which course you are interested in and we will let you know as soon as a new date opens, before it goes on the site.',
+    },
     {
       blockType: 'ctaBand',
       eyebrow: 'Team and private training',

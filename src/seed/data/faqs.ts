@@ -849,7 +849,7 @@ export const INDUSTRY_FAQ_COPY: Record<string, FaqCopy[]> = {
 
 export const faqKey = (slug: string, index: number) => `faq:${slug}:${index + 1}`
 
-type FaqScope = 'service' | 'platform' | 'industry'
+type FaqScope = 'service' | 'platform' | 'industry' | 'training'
 
 /** Services keep the plain `faq:<slug>:<n>` key they were seeded with; platforms and industries are prefixed. */
 export const scopedFaqKey = (scope: FaqScope, slug: string, index: number) =>
@@ -866,7 +866,7 @@ function faqDocs(scope: FaqScope, copy: Record<string, FaqCopy[]>): SeedDoc[] {
         order: index + 1,
         provenance: {
           origin: 'new',
-          note: `Written for the launch site in the PRD section ${scope === 'service' ? '6.2' : scope === 'platform' ? '6.3' : '6.4'} style.`,
+          note: `Written for the launch site in the PRD section ${scope === 'service' ? '6.2' : scope === 'platform' ? '6.3' : scope === 'training' ? '6.5' : '6.4'} style.`,
         },
       },
     })),
@@ -878,8 +878,51 @@ export function buildFaqs(): SeedDoc[] {
     ...faqDocs('service', FAQ_COPY),
     ...faqDocs('platform', PLATFORM_FAQ_COPY),
     ...faqDocs('industry', INDUSTRY_FAQ_COPY),
+    ...faqDocs('training', TRAINING_FAQ_COPY),
   ]
 }
+
+/*
+ * Training questions (PRD section 6.5: booking, refunds, joining links, equipment, certificates, invoices for companies).
+ * They state no refund figures or deadlines: those are the client's to set, in the training terms, so the answers point there.
+ */
+export const TRAINING_FAQ_COPY: Record<string, FaqCopy[]> = {
+  booking: [
+    {
+      question: 'How do I book a place?',
+      answer:
+        'Pick a date on the course page and choose Enrol now. Enter the name and email of everyone who is coming, then confirm. We hold the places straight away and email you the payment details and joining instructions. You can book for yourself or for several people from your team in one go.',
+    },
+    {
+      question: 'What if I need to cancel or change my date?',
+      answer:
+        'Tell us as soon as you can and we will move you to another date where there is space, or send someone else in your place. Refunds depend on how much notice you give, as set out in our [training terms](/training-terms). If we ever have to cancel a session, you choose between a new date and a full refund.',
+    },
+    {
+      question: 'How do I join a live online session?',
+      answer:
+        'We email your joining link and anything to prepare a few days before the session, and again on the morning it starts. Sessions run on Microsoft Teams, so you can join from the desktop app or a browser. If the link has not arrived the day before, email us and we will resend it.',
+    },
+    {
+      question: 'What do I need on the day?',
+      answer:
+        'A laptop or desktop computer, a reliable internet connection, a headset or speakers with a microphone, and ideally a second screen so you can follow along and practise at the same time. If a course needs a Microsoft account or a trial licence, we tell you in advance and explain how to set it up.',
+    },
+    {
+      question: 'Will I get a certificate?',
+      answer:
+        'Yes. Everyone who completes a course receives a TechWise certificate of completion by email. It shows what you covered and when. Our courses prepare you for Microsoft exams where they are relevant, but the exams themselves are booked separately with Microsoft.',
+    },
+    {
+      question: 'Can my company pay by invoice?',
+      answer:
+        'Yes. Add your company name and tick the invoice option when you book, and give us a purchase order number if your finance team needs one. We send a VAT invoice to the address you give us. If you are booking a whole team, a private session may work out better: see [team training](/training/teams).',
+    },
+  ],
+}
+
+/** The seed keys of the training questions, in order. */
+export const trainingFaqKeys = (): string[] => (TRAINING_FAQ_COPY.booking ?? []).map((_, index) => scopedFaqKey('training', 'booking', index))
 
 /** The seed keys of a service's FAQs, in order. */
 export const faqKeys = (slug: string): string[] => (FAQ_COPY[slug] ?? []).map((_, index) => faqKey(slug, index))
