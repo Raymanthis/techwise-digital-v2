@@ -109,7 +109,7 @@ ${f.company} (trading as ${f.trading}) is the controller of the personal data de
 We follow the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.
 ## What we collect
 - Enquiries and call-back requests: your name, email address, phone number, company, the topic you choose and your message.
-- Training bookings: the name, email and company of each delegate, the booker’s billing details, and anything you tell us about access needs. Card payments are taken by Stripe; we never see or store your full card number.
+- Training bookings: the name, email and company of each delegate, the booker’s billing details, and anything you tell us about access needs. We do not take card payments on this site.
 - Team training and register-interest requests: your contact details, the course and the details of your team’s needs.
 - Job applications: your contact details, CV and anything else you choose to send.
 - Newsletter: your email address, if you sign up.
@@ -121,7 +121,7 @@ We follow the UK General Data Protection Regulation (UK GDPR) and the Data Prote
 - To send the newsletter: consent, which you can withdraw at any time using the link in every email.
 - To keep the site secure and free of spam: legitimate interests.
 ## Who we share it with
-We use trusted suppliers to run the site and our services, under contracts that require them to protect your data: our website host and storage provider, our email provider, and Stripe for payments. The office map on our Contact page loads map tiles from OpenStreetMap, which receives your network address to send them. We do not sell your data, and we only share it with others where the law requires us to.
+We use trusted suppliers to run the site and our services, under contracts that require them to protect your data: our website host and storage provider, and our email provider. The office map on our Contact page loads map tiles from OpenStreetMap, which receives your network address to send them. We do not sell your data, and we only share it with others where the law requires us to.
 ## International transfers
 Some suppliers may process data outside the UK. Where they do, we rely on UK adequacy regulations or the UK International Data Transfer Agreement or Addendum to keep it protected.
 ## How long we keep it
@@ -154,7 +154,6 @@ These are strictly necessary for the site to work, so they do not need your cons
 Our cookie panel has settings for analytics, embedded media and marketing. At the time of writing we do not run analytics or marketing tools. If we add any, they will stay off until you allow them, and we will list them on this page.
 ## Other sites
 - Map: the office map on our Contact page loads map tiles from OpenStreetMap. It does not set cookies, but OpenStreetMap receives your network address to send the tiles.
-- Payments: when you pay for training you go to Stripe’s secure checkout, which sets its own cookies to process the payment and prevent fraud. See [Stripe’s cookie policy](https://stripe.com/cookies-policy/legal).
 ## Changing your choice
 Use the “Manage cookies” link in the footer of any page to change your choice at any time. You can also clear cookies and site data in your browser’s settings.
 ## Questions
@@ -199,17 +198,14 @@ These terms apply when you book a place on a course run by ${f.company} (trading
 - Please give us the correct name and email for each delegate. Joining details and certificates are sent to those addresses.
 ## Prices and payment
 - Prices are shown on each course page, with VAT shown where it applies.
-- Card payments are taken securely by Stripe when you book. A VAT invoice is sent with your confirmation.
+- When you book, we hold your places and email you the payment details. A VAT invoice is sent when you pay.
 - For team bookings arranged with us, we confirm the price and how to pay in writing before the course.
 ## If you need to cancel
-- More than 14 days before the course starts: a full refund.
-- Between 14 and 7 days before: a 50% refund, or move to a later date at no charge.
-- Less than 7 days before, or if the delegate does not attend: no refund, but you may send a colleague in your place.
-Tell us by email at [${f.training}](mailto:${f.training}). Refunds go back to the card you paid with, usually within 10 working days.
+Tell us by email at [${f.training}](mailto:${f.training}) as soon as you know. Before the course we will always offer to move you to another date or let you send a colleague in your place. Whether you get a refund, and how much, depends on how much notice you give; we confirm it in writing when you cancel. Refunds are paid back the way you paid.
 ## Your right to cancel as a consumer
 If you book as a private individual, you have 14 days from booking to cancel and receive a full refund under the Consumer Contracts Regulations 2013. If the course starts within those 14 days and you asked us to begin, we may keep a proportionate amount for any part already delivered.
 ## Transfers and substitutions
-You can send a colleague in your place at any time at no cost: just tell us their name and email before the course. You can move to another date of the same course once, free of charge, if you tell us more than 7 days before the start.
+You can send a colleague in your place at any time at no cost: just tell us their name and email before the course. You can move to another date of the same course where there is space: tell us as early as you can.
 ## If we change or cancel a course
 We may need to change a trainer, venue or time, or cancel a course if too few people book or for reasons outside our control. If we cancel, we will offer you another date or a full refund. We are not responsible for other costs, such as travel or accommodation, so please book refundable options.
 ## Online courses and joining links
