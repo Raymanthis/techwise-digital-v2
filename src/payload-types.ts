@@ -214,6 +214,8 @@ export interface Media {
   licence?: string | null;
   sourceUrl?: string | null;
   isSample?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -2012,6 +2014,8 @@ export interface MediaSelect<T extends boolean = true> {
   licence?: T;
   sourceUrl?: T;
   isSample?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -3896,6 +3900,29 @@ export interface SiteCopy {
     ctaHeading?: string | null;
     ctaBody?: string | null;
   };
+  caseStudyPage?: {
+    challengeHeading?: string | null;
+    approachHeading?: string | null;
+    outcomeHeading?: string | null;
+    resultsHeading?: string | null;
+    relatedHeading?: string | null;
+    ctaHeading?: string | null;
+    ctaBody?: string | null;
+  };
+  rolePage?: {
+    summaryHeading?: string | null;
+    responsibilitiesHeading?: string | null;
+    requirementsHeading?: string | null;
+    locationLabel?: string | null;
+    salaryLabel?: string | null;
+    closingLabel?: string | null;
+    applyHeading?: string | null;
+    applyBody?: string | null;
+    /**
+     * The button goes to the Contact page.
+     */
+    applyCta?: string | null;
+  };
   /**
    * Words in {braces} are filled in by the site.
    */
@@ -4473,6 +4500,30 @@ export interface SiteCopySelect<T extends boolean = true> {
         faqHeading?: T;
         ctaHeading?: T;
         ctaBody?: T;
+      };
+  caseStudyPage?:
+    | T
+    | {
+        challengeHeading?: T;
+        approachHeading?: T;
+        outcomeHeading?: T;
+        resultsHeading?: T;
+        relatedHeading?: T;
+        ctaHeading?: T;
+        ctaBody?: T;
+      };
+  rolePage?:
+    | T
+    | {
+        summaryHeading?: T;
+        responsibilitiesHeading?: T;
+        requirementsHeading?: T;
+        locationLabel?: T;
+        salaryLabel?: T;
+        closingLabel?: T;
+        applyHeading?: T;
+        applyBody?: T;
+        applyCta?: T;
       };
   hubs?:
     | T

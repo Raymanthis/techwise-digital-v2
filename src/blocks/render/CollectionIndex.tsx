@@ -10,6 +10,7 @@ import { OPTIONS } from '@/lib/view/options'
 import { siteCopy, siteIndustries, sitePlatforms, siteServices } from '@/lib/view/site'
 import type { CollectionIndexBlock as CollectionIndexData, Platform } from '@/payload-types'
 
+import { companyIndexBody } from './CompanyIndex'
 import { sectionHeading } from './shared'
 
 const parentId = (p: Platform) => (typeof p.parent === 'object' && p.parent ? p.parent.id : (p.parent ?? null))
@@ -93,6 +94,8 @@ export async function CollectionIndexBlock({ block }: { block: CollectionIndexDa
           }))}
         />
       )
+  } else if (block.collection === 'case-studies' || block.collection === 'roles') {
+    body = await companyIndexBody(block)
   }
   if (!body) return null
 

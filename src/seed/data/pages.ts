@@ -2,6 +2,7 @@ import { refOne, token, type SeedDoc } from '../core'
 import { buildHomeLayout } from './home'
 import { buildHubLayout, HUB_SEO, isHubSlug } from './hubs'
 import { PAGE_LAYOUTS } from './layouts'
+import { UTILITY_PROVENANCE } from './layouts/utility'
 import { mediaKey, pageImageSlot } from './media'
 
 type PageDef = { slug: string; title: string; parent?: string }
@@ -62,7 +63,7 @@ export function buildPages(): SeedDoc[] {
         ...(Object.keys(seo).length ? { seo } : {}),
         provenance: {
           origin: 'new',
-          note: def.slug === 'home' ? 'Home page layout, written for the launch site (PRD section 6.1).' : hub ? 'Hub page layout and copy, written for the launch site (inner-pages plan, sections 1 to 3).' : PAGE_LAYOUTS[def.slug] ? 'Page layout and copy, written for the launch site (Phase 3 company, training and utility pages).' : 'Page shell. The content is written in a later phase.',
+          note: UTILITY_PROVENANCE[def.slug] ? UTILITY_PROVENANCE[def.slug] : def.slug === 'home' ? 'Home page layout, written for the launch site (PRD section 6.1).' : hub ? 'Hub page layout and copy, written for the launch site (inner-pages plan, sections 1 to 3).' : PAGE_LAYOUTS[def.slug] ? 'Page layout and copy, written for the launch site (Phase 3 company, training and utility pages).' : 'Page shell. The content is written in a later phase.',
         },
       },
       refs: def.parent ? { parent: refOne('pages', `page:${def.parent}`) } : undefined,
